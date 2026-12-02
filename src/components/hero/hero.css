@@ -1,191 +1,610 @@
-.hero {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    min-height: 100vh;
-    padding: 1.5rem 0rem;
-    overflow: visible;
-    isolation: isolate;
-    z-index: 1;
+/* ==========================================================================
+   HERO: a stack of real postcard backs (see Hero.jsx)
+   The postcards are drawn at a fixed size (landscape 1248x740, portrait
+   744x1064) and scaled as a whole, so sizes inside them are plain px on
+   the spacing scale (4 8 12 16 20 24 32 40 48 64). The phone layout is
+   fluid.
+   Paper rules: light from above; objects rest flat and only lift on hover.
+   ========================================================================== */
+
+.hero.hero-postcards {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
 }
 
-.hero__main {
-    position: relative;
-    display: grid;
-    align-items: center;
-    justify-items: start;
-    min-height: clamp(34rem, 62vh, 42rem);
-    max-width: 1500px;
-    margin: auto;
+/* ink and paper per reader */
+.postcard--hiring,
+.hero-phone--hiring {
+  --postcard-paper: #FCFBF7;
+  --postcard-ink: #3c3489;
+  --burn-a: rgb(196 156 70 / 30%);
+  --burn-b: rgb(224 186 96 / 28%);
+  --burn-c: rgb(236 208 140 / 16%);
+}
+.postcard--building,
+.hero-phone--building {
+  --postcard-paper: #fbf5ee;
+  --postcard-ink: #7A2333;
+  --burn-a: rgb(176 104 74 / 30%);
+  --burn-b: rgb(196 122 92 / 26%);
+  --burn-c: rgb(210 150 118 / 14%);
 }
 
-.hero__content {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    /* The reference keeps the hero's text anchored to the left edge. */
-    align-items: flex-start;
-    width: min(60rem, calc(100% - 3rem));
-    /* Match the visible left inset to the hero's top breathing room. */
-    margin-left: 0;
-    text-align: left;
-    transform: translateY(-2.25rem);
-    z-index: 2;
+/* ---------- the stack ---------- */
+/* the header pill floats above the page, so the card starts below it */
+.postcard-frame {
+  position: relative;
+  width: 100%;
+  margin-top: 4.5rem;
+}
+.postcard-frame--portrait { margin-top: 3.5rem; }
+.postcard-stack {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: top center;
+}
+/* the blank under-sheet below both cards */
+.postcard-stack__sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: #eeeadf;
+  box-shadow: 0 1px 2px rgb(40 30 50 / 7%), 0 10px 22px -10px rgb(76 58 92 / 16%);
+  transform: translate(-16px, 34px) rotate(-1.4deg);
+}
+.postcard-stack__card {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgb(40 30 50 / 7%),
+    0 18px 40px -12px rgb(76 58 92 / 18%),
+    0 40px 80px -30px rgb(76 58 92 / 16%);
+}
+.postcard-stack__card.is-top { z-index: 3; transform: rotate(-.4deg); }
+.postcard-stack__card.is-under { z-index: 1; transform: translate(22px, 26px) rotate(1.6deg); pointer-events: none; }
+.postcard-frame--portrait .postcard-stack__sheet { transform: translate(-14px, 22px) rotate(-1.2deg); }
+.postcard-frame--portrait .postcard-stack__card.is-under { transform: translate(14px, 18px) rotate(1.2deg); }
+
+/* ---------- card stock ---------- */
+.postcard {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: var(--postcard-paper);
+  color: var(--text-primary);
+  font-family: var(--font-family-body);
+  --burn-band: 26px;
+  --burn-wide: 90px;
+}
+.postcard p { margin: 0; }
+.card-paper__sheen,
+.card-paper__frame,
+.card-paper__burn,
+.card-paper__stock { position: absolute; pointer-events: none; }
+.card-paper__sheen { inset: 0; border-radius: inherit; background: linear-gradient(160deg, rgb(255 255 255 / 55%), transparent 55%); }
+/* the printed frame, dashed */
+.card-paper__frame { inset: 12px; border: 1.2px dashed rgb(74 61 122 / 26%); border-radius: 8px; }
+/* browned edges: an inset burn that follows the rectangle */
+.card-paper__burn {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 2px var(--burn-a), inset 0 0 var(--burn-band) var(--burn-b), inset 0 0 var(--burn-wide) var(--burn-c);
+}
+/* the real cardstock scan: fine tooth and short fibers, multiplied at 40% */
+.card-paper__stock {
+  inset: 0;
+  border-radius: inherit;
+  background: url("../../assets/textures/cardstock.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .4;
 }
 
-.hero__content::before,
-.hero__content::after {
-    position: absolute;
-    z-index: -1;
-    color: var(--ambient-star-color);
-    font-family: var(--font-family-display);
-    line-height: 1;
-    pointer-events: none;
-    animation: hero-ambient-star-pulse 7.4s ease-in-out infinite var(--ambient-star-delay, 0s);
+/* ---------- printed and hand-drawn marks ---------- */
+.postcard__title {
+  font-size: 13px;
+  font-weight: var(--font-medium);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #2e2a33;
+}
+.postcard__name p {
+  font-size: 13px;
+  font-weight: var(--font-medium);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #2e2a33;
+}
+.hero-squiggle { display: block; overflow: visible; }
+
+.hero-stamp {
+  --perf-hole: 2.3px;
+  --perf-edge: 2.6px;
+  --perf-step: 8px;
+  --perf-pad: 5px;
+  position: absolute;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  padding: var(--perf-pad);
+  background: #FFFDF8;
+  -webkit-mask: conic-gradient(#000 0 0) content-box, radial-gradient(circle, transparent var(--perf-hole), #000 var(--perf-edge)) 50% 50% / var(--perf-step) var(--perf-step);
+  mask: conic-gradient(#000 0 0) content-box, radial-gradient(circle, transparent var(--perf-hole), #000 var(--perf-edge)) 50% 50% / var(--perf-step) var(--perf-step);
+  filter: drop-shadow(0 .5px .5px rgb(40 30 50 / 18%));
+  transform: rotate(2deg);
+}
+.hero-stamp__inner { display: block; box-sizing: border-box; width: 100%; height: 100%; padding: 4px; background: #FFFDF8; }
+.hero-stamp svg { display: block; width: 100%; height: 100%; }
+.hero-stamp__az { font: 700 7px var(--font-family-body); letter-spacing: .06em; fill: #FFFCF0; }
+
+.hero-postmark {
+  --date-size: 9.5px;
+  position: absolute;
+  z-index: 2;
+  display: block;
+  color: rgb(74 61 122 / 40%);
+  transform: rotate(-12deg);
+}
+.hero-postmark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero-postmark circle { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.hero-postmark__ring { fill: currentColor; font: 700 8.5px var(--font-family-body); }
+.hero-postmark__date {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 var(--date-size) / 1.12 var(--font-family-body);
+  letter-spacing: .04em;
+  text-align: center;
 }
 
-.hero__content::before {
-    content: "✦";
-    top: 23%;
-    left: 9%;
-    --ambient-star-color: rgb(129 112 200 / 20%);
-    --ambient-star-delay: -1.8s;
-    font-size: 1.2rem;
+/* ---------- words ---------- */
+.postcard__headline {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-medium);
+  letter-spacing: -.01em;
+  color: var(--text-primary);
+}
+.postcard__subtitle { color: #4a4550; }
+
+.hero-ps__mark { margin: 0; font: 600 34px / 1 var(--font-family-personal); color: var(--postcard-ink); }
+.hero-ps__text { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #4a4550; }
+
+.postcard__to {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  height: 44px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #d9d0c0;
+  font: var(--font-medium) 26px var(--font-family-personal);
+  white-space: nowrap;
+  color: var(--postcard-ink);
+  transform: rotate(-1deg);
+  transform-origin: left bottom;
+}
+.postcard__see-all { display: flex; align-items: flex-end; box-sizing: border-box; height: 44px; padding-bottom: 4px; }
+.hero-see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font: var(--font-medium) 15px var(--font-family-body);
+  color: var(--postcard-ink);
+  text-decoration: none;
+}
+.hero-see-all:hover { color: #5B3FFF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.hero-arrow { flex: none; }
+
+/* ---------- buttons ---------- */
+/* primary: an airmail label */
+.airmail {
+  display: inline-block;
+  color: #26215C;
+  text-decoration: none;
+  transform: rotate(-1deg);
+  transition: transform 140ms ease-out;
+}
+.airmail__paper {
+  display: inline-block;
+  padding: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, #5B3FFF 0 9px, #FFFCF0 9px 14px, #FF3D7F 14px 23px, #FFFCF0 23px 28px);
+  box-shadow: 0 1px 1.5px rgb(40 30 50 / 16%);
+  transition: box-shadow 140ms ease-out;
+}
+.airmail__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 14px 24px 14px 16px;
+  background: #FFFCF0;
+  font: var(--font-medium) 15px var(--font-family-body);
+  white-space: nowrap;
+}
+.airmail__tag {
+  padding-right: 12px;
+  border-right: 1px solid rgb(91 63 255 / 35%);
+  font: 700 10px / 1.15 var(--font-family-body);
+  letter-spacing: .14em;
+  text-align: center;
+  color: #5B3FFF;
+}
+@media (hover: hover) {
+  .airmail:hover { transform: rotate(0) translateY(-1.5px); }
+  .airmail:hover .airmail__paper { box-shadow: 0 1px 2px rgb(23 23 23 / 6%), 0 10px 22px rgb(76 58 92 / 18%); }
+}
+.airmail:active { transform: translateY(1px) scale(.985); }
+.airmail:active .airmail__paper { box-shadow: none; }
+.airmail:focus-visible { outline: 2px solid #3c3489; outline-offset: 5px; }
+.airmail--block,
+.airmail--block .airmail__paper { display: block; }
+.airmail--block .airmail__label { justify-content: center; padding-inline: 16px; }
+
+/* secondary: a pen link */
+.hero-pen {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font: var(--font-medium) 15px var(--font-family-body);
+  color: #26215C;
+  text-decoration: none;
+}
+.hero-pen__line { position: absolute; right: 0; bottom: 7px; left: 0; width: 100%; height: 8px; overflow: visible; pointer-events: none; }
+.hero-pen__line path { fill: none; stroke-linecap: round; }
+.hero-pen__pencil { stroke: #7569E3; stroke-opacity: .35; stroke-width: 1.6; }
+.hero-pen__ink {
+  stroke: #5a4fc8;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 280ms var(--ease-launch, cubic-bezier(.22, 1, .36, 1));
+}
+.hero-pen:hover .hero-pen__ink,
+.hero-pen:focus-visible .hero-pen__ink { stroke-dashoffset: 0; }
+.hero-pen:focus-visible { outline: 2px solid #3c3489; outline-offset: 4px; border-radius: 2px; }
+
+/* ---------- picture cards ---------- */
+.picture-stack { position: relative; }
+.picture-stack__blank,
+.picture-stack__under,
+.picture-stack__top { position: absolute; inset: 0; border-radius: 4px; }
+.picture-stack__blank {
+  background: #FFFCF0;
+  box-shadow: 0 .5px 0 rgb(40 30 50 / 10%), 0 6px 18px rgb(76 58 92 / 10%);
+  transform: translate(34px, 44px) rotate(4deg);
+}
+.picture-stack__under {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--card-bg);
+  box-shadow: 0 .5px 0 rgb(40 30 50 / 10%), 0 6px 18px rgb(76 58 92 / 12%);
+  cursor: pointer;
+}
+.picture-stack--pile .picture-stack__under--back { transform: translate(-18px, 16px) rotate(-3deg); }
+.picture-stack--pile .picture-stack__under--mid { transform: translate(24px, -12px) rotate(3.5deg); }
+.picture-stack--fan { --fan-x: 112px; --fan-y: 14px; --fan-y-back: 22px; }
+.picture-stack--fan .picture-stack__under--back { transform: translate(calc(var(--fan-x) * -1), var(--fan-y-back)) rotate(-8deg); }
+.picture-stack--fan .picture-stack__under--mid { transform: translate(var(--fan-x), var(--fan-y)) rotate(7deg); }
+.picture-stack__under:focus-visible { outline: 2px solid #3c3489; outline-offset: 4px; }
+
+.picture-stack__top {
+  box-shadow: 0 .5px 0 rgb(40 30 50 / 10%), 0 10px 26px rgb(76 58 92 / 16%);
+  transform: rotate(-1deg);
+  transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+}
+@media (hover: hover) {
+  .picture-stack__top:hover {
+    box-shadow: 0 1px 2px rgb(23 23 23 / 6%), 0 16px 34px rgb(76 58 92 / 22%);
+    transform: translateY(-1.5px) rotate(-1deg);
+  }
+}
+.picture-stack__link { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 4px; background: var(--card-bg); }
+.picture-stack__link:focus-visible { outline: 2px solid #3c3489; outline-offset: 4px; }
+/* a faint inner edge that frames the image (Craft: image outlines) */
+.picture-stack__outline { position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%); pointer-events: none; }
+
+.picture-stack__clip {
+  position: absolute;
+  top: -15px;
+  left: 36px;
+  width: 22px;
+  height: 44px;
+  overflow: visible;
+  filter: drop-shadow(0 1px .5px rgb(30 20 40 / 30%));
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+.picture-stack__clip path { fill: none; stroke-linecap: round; }
+.picture-stack__clip-back { stroke: var(--material-wire-back); stroke-width: 2; }
+.picture-stack__clip-wire { stroke: var(--material-wire); stroke-width: 2; }
+.picture-stack__clip-shine { stroke: var(--material-wire-shine); stroke-width: .7; }
+.picture-stack__note {
+  position: absolute;
+  bottom: -24px;
+  left: 26px;
+  padding: 6px 14px 7px;
+  border-radius: 2px;
+  background: #FFFCF0;
+  box-shadow: 0 .5px 0 rgb(40 30 50 / 12%), 0 4px 10px rgb(76 58 92 / 12%);
+  font: var(--font-medium) 13px var(--font-family-body);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  color: #2e2a33;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+.picture-stack--fan .picture-stack__clip { top: -12px; left: 28px; width: 18px; height: 36px; }
+.picture-stack--fan .picture-stack__note { bottom: -22px; left: 20px; padding: 5px 12px 6px; }
+
+.card-face { position: absolute; inset: 0; display: block; }
+.card-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the real emblem, about 60% of the card's height, centered */
+.card-face--wedding .card-face__emblem { position: absolute; top: 50%; left: 50%; width: auto; height: 60%; object-fit: contain; transform: translate(-50%, -50%); }
+.card-face__dim,
+.card-face__lamp { position: absolute; inset: 0; pointer-events: none; }
+.card-face__dim { background: rgb(20 12 30 / 28%); }
+.card-face__lamp {
+  background: radial-gradient(circle at 61.7% 50%, rgb(255 214 130 / 95%) 0%, rgb(255 196 110 / 45%) 12%, rgb(255 180 90 / 0%) 34%);
+  mix-blend-mode: screen;
+  opacity: .78;
 }
 
-.hero__content::after {
-    content: "✶";
-    top: 56%;
-    left: 42%;
-    --ambient-star-color: rgb(239 106 158 / 17%);
-    --ambient-star-delay: -5.1s;
-    font-size: 1.8rem;
+/* prev / next */
+.stack-arrows { display: flex; align-items: center; }
+.stack-arrows__btn {
+  position: relative;
+  z-index: 15;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(40 30 50 / 20%);
+  border-radius: 50%;
+  background: #FFFCF0;
+  color: #26215C;
+  box-shadow: 0 .5px 0 rgb(40 30 50 / 8%);
+  cursor: pointer;
+}
+.stack-arrows__btn:hover { border-color: #5B3FFF; color: #5B3FFF; }
+.stack-arrows__btn:active { transform: translateY(1px); }
+.stack-arrows__btn:focus-visible { outline: 2px solid #3c3489; outline-offset: 3px; }
+.hero-sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ==========================================================================
+   LANDSCAPE POSTCARD (1248 x 740)
+   ========================================================================== */
+.postcard--landscape { padding: 64px 48px 48px; }
+.postcard--landscape .postcard__title { position: absolute; top: 40px; right: 0; left: 0; }
+.postcard--landscape .postcard__name { position: absolute; top: 80px; left: 48px; }
+.postcard--landscape .postcard__name .hero-squiggle { position: absolute; top: 20px; left: -4px; width: 170px; height: 34px; }
+/* the center divider, shorter than the card */
+.postcard__divider { position: absolute; top: 152px; bottom: 112px; left: 624px; width: 1px; background: #d9d0c0; }
+/* the small caption running up beside it; changes with the arrows */
+.postcard__caption {
+  position: absolute;
+  bottom: 120px;
+  left: 632px;
+  font-size: 11px;
+  font-weight: var(--font-medium);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #6b6670;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.postcard__message { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 528px; height: 100%; padding-top: 64px; }
+.postcard--landscape .postcard__headline { margin-top: auto; max-width: 510px; font-size: 50px; line-height: 1.04; }
+.postcard--landscape .postcard__subtitle { margin-top: 32px; max-width: 500px; font-size: 18px; line-height: 1.55; }
+.postcard__actions { display: flex; align-items: center; gap: 32px; margin-top: 40px; }
+.postcard--landscape .postcard__ps { max-width: 510px; margin-top: auto; }
+
+.postcard--landscape .postcard__stamp { top: 48px; right: 64px; width: 88px; height: 106px; }
+/* her site postmark, overlapping the stamp: only the star and the start of
+   her name cross it; the date stays clear */
+.postcard--landscape .postcard__postmark { top: 64px; right: 136px; width: 90px; height: 90px; }
+.postcard--landscape .postcard__address { position: absolute; top: 128px; left: 704px; width: 312px; }
+.postcard--landscape .postcard__stack { position: absolute; top: 264px; left: 704px; z-index: 10; width: 432px; height: 324px; }
+.postcard--landscape .postcard__arrows { position: absolute; top: 640px; left: 704px; z-index: 12; gap: 12px; }
+
+/* ==========================================================================
+   PORTRAIT POSTCARD (744 x 1064), tablets held upright
+   ========================================================================== */
+.postcard--portrait {
+  --burn-band: 24px;
+  --burn-wide: 80px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 48px 48px;
+}
+.postcard--portrait .card-paper__stock { background-image: url("../../assets/textures/cardstock-portrait.webp"); }
+.postcard--portrait > :not(.card-paper__sheen, .card-paper__frame, .card-paper__burn, .card-paper__stock, .hero-stamp, .hero-postmark) { position: relative; }
+.postcard--portrait .postcard__stamp { --perf-hole: 2.1px; --perf-edge: 2.4px; --perf-step: 7px; top: 40px; right: 44px; width: 72px; height: 88px; }
+.postcard--portrait .postcard__postmark { --date-size: 7.8px; top: 54px; right: 103px; width: 74px; height: 74px; }
+.postcard--portrait .postcard__title { margin-bottom: 40px; padding-top: 4px; font-size: 12px; }
+.postcard--portrait .postcard__name { height: 56px; }
+.postcard--portrait .postcard__name .hero-squiggle { position: absolute; top: 20px; left: -4px; width: 160px; height: 32px; }
+.postcard--portrait .postcard__headline { margin-top: 32px; max-width: 560px; font-size: 44px; line-height: 1.06; }
+.postcard--portrait .postcard__subtitle { margin-top: 24px; max-width: 540px; font-size: 18px; line-height: 1.55; }
+.postcard--portrait .postcard__actions { margin-top: 32px; }
+/* a short line, the case-study title, a short line */
+.postcard__rule { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; padding-top: 32px; }
+.postcard__rule span { flex: none; width: 56px; height: 1px; background: #d9d0c0; }
+.postcard__rule p { font-size: 11px; font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: #6b6670; }
+.postcard--portrait .postcard__arrows { justify-content: space-between; margin-top: 32px; }
+.postcard--portrait .postcard__stack { flex: none; width: 300px; height: 225px; margin: 16px 0 24px; }
+.postcard__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 40px; }
+.postcard--portrait .postcard__ps { max-width: 300px; }
+.postcard--portrait .hero-ps__mark { font-size: 32px; }
+.postcard--portrait .postcard__address { flex: none; width: 280px; }
+.postcard--portrait .postcard__to { font-size: 24px; }
+.postcard--portrait .postcard__see-all { padding-bottom: 2px; }
+.postcard--portrait .hero-see-all { font-size: 14px; }
+
+/* ==========================================================================
+   PHONE (600px and down): no card, the page itself
+   ========================================================================== */
+.hero-phone { position: relative; padding: 64px 0 32px; } /* clears the header pill */
+.hero-phone p { margin: 0; }
+.hero-phone__title { font-size: 11px; font-weight: var(--font-medium); letter-spacing: .2em; text-transform: uppercase; color: #2e2a33; }
+.hero-phone__squiggle { width: 120px; height: 24px; margin: 4px 0 0 -3px; }
+.hero-phone__stack { --fan-x: 52px; --fan-y: 10px; --fan-y-back: 16px; width: 236px; height: 177px; margin: 24px auto 0; }
+.hero-phone__stack .picture-stack__note { left: 16px; font-size: 12px; }
+.hero-phone__arrows { gap: 12px; margin-top: 40px; }
+.hero-phone__case { flex: 1; font-size: 11px; font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: #2e2a33; }
+.hero-phone__rule { display: block; height: 1px; margin: 12px 56px 0; background: #d9d0c0; }
+.hero-phone__years { margin-top: 8px !important; font-size: 11px; font-weight: var(--font-medium); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: #6b6670; }
+.hero-phone__headline {
+  margin: 24px 0 0;
+  font: var(--font-medium) 23px / 1.15 var(--font-family-display);
+  letter-spacing: -.01em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+.hero-phone .airmail--block { margin-top: 24px; }
+
+/* the small cardstock note under the fold */
+.hero-phone__note {
+  --burn-band: 14px;
+  --burn-wide: 40px;
+  position: relative;
+  margin-top: 48px;
+  padding: 24px 20px;
+  border-radius: 10px;
+  background: var(--postcard-paper);
+  box-shadow: 0 1px 2px rgb(40 30 50 / 7%), 0 12px 28px -12px rgb(76 58 92 / 20%);
+  transform: rotate(-.6deg);
+}
+.hero-phone__note .card-paper__frame { inset: 8px; border-width: 1px; border-radius: 5px; }
+.hero-phone__stamp { --perf-hole: 1.6px; --perf-edge: 1.9px; --perf-step: 5px; --perf-pad: 3px; top: 16px; right: 16px; width: 58px; height: 70px; }
+.hero-phone__stamp .hero-stamp__inner { padding: 2px; }
+.hero-phone__postmark { --date-size: 6.5px; top: 27px; right: 64px; width: 60px; height: 60px; }
+.hero-phone__ps { position: relative; max-width: 196px; }
+.hero-phone__ps .hero-ps__mark { font-size: 28px; }
+.hero-phone__ps .hero-ps__text { font-size: 15px; }
+.hero-phone__secondary { margin-top: 12px; }
+
+/* ==========================================================================
+   MOTION (LaunchKit rules: one easing, arrival plays once, rests after a
+   few cycles, pauses off screen, reduced motion shows the settled frame).
+   The headline never animates.
+   ========================================================================== */
+.hero-postcards { --ease-deal: var(--ease-launch, cubic-bezier(.22, 1, .36, 1)); }
+
+/* arrival: the picture cards are dealt (~120ms apart), the clip closes last */
+@keyframes hero-deal { from { opacity: 0; translate: 14px -34px; rotate: 4deg; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+@keyframes hero-clip-in { 0%, 60% { opacity: 0; translate: 0 -10px; scale: 1.12; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+.picture-stack__blank,
+.picture-stack__under,
+.picture-stack__link { animation: hero-deal 760ms var(--ease-deal) both; }
+.picture-stack__blank { animation-delay: 0ms; }
+.picture-stack__under--back { animation-delay: 80ms; }
+.picture-stack__under--mid { animation-delay: 200ms; }
+.picture-stack__link { animation-delay: 320ms; }
+.picture-stack__clip,
+.picture-stack__note { animation: hero-clip-in 1100ms var(--ease-deal) both; }
+.picture-stack.has-arrived :is(.picture-stack__blank, .picture-stack__under, .picture-stack__link, .picture-stack__clip, .picture-stack__note) { animation: none; }
+
+/* toggle: the bottom card is pulled out to the side and dealt on top */
+.postcard-stack__card { --under-x: 22px; --under-y: 26px; --under-r: 1.6deg; --pull-x: 200px; --pull-y: 40px; }
+.postcard-frame--portrait .postcard-stack__card { --under-x: 14px; --under-y: 18px; --under-r: 1.2deg; --pull-x: 140px; --pull-y: 28px; }
+@keyframes hero-rise {
+  0% { z-index: 1; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
+  45% { z-index: 1; transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); }
+  55% { z-index: 3; }
+  100% { z-index: 3; transform: rotate(-.4deg); }
+}
+@keyframes hero-sink {
+  0% { z-index: 2; transform: rotate(-.4deg); }
+  45% { z-index: 2; transform: translate(-30px, 18px) rotate(-2deg); }
+  100% { z-index: 2; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
+}
+/* the same keyframes under two names, so every flip restarts them */
+@keyframes hero-rise-b { from { z-index: 1; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } 45% { z-index: 1; transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); } 55% { z-index: 3; } to { z-index: 3; transform: rotate(-.4deg); } }
+@keyframes hero-sink-b { from { z-index: 2; transform: rotate(-.4deg); } 45% { z-index: 2; transform: translate(-30px, 18px) rotate(-2deg); } to { z-index: 2; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } }
+.postcard-stack__card.is-rising-a { animation: hero-rise 640ms var(--ease-deal) both; }
+.postcard-stack__card.is-rising-b { animation: hero-rise-b 640ms var(--ease-deal) both; }
+.postcard-stack__card.is-sinking-a { animation: hero-sink 640ms var(--ease-deal) both; }
+.postcard-stack__card.is-sinking-b { animation: hero-sink-b 640ms var(--ease-deal) both; }
+
+/* "placed on the page": the slot starts empty, then the real component
+   drops in with a big soft shadow, overshoots a hair and settles flat */
+@keyframes hero-place {
+  0% { opacity: 0; transform: translate(10px, -22px) scale(1.06) rotate(-2deg); box-shadow: 0 24px 44px rgb(20 30 50 / 30%); }
+  62% { opacity: 1; transform: translateY(1px) scale(.995); box-shadow: 0 2px 5px rgb(20 30 50 / 14%); }
+  100% { opacity: 1; transform: none; box-shadow: 0 1px 2px rgb(20 30 50 / 10%); }
+}
+.placed-slot,
+.placed-piece { position: absolute; pointer-events: none; }
+.placed-piece { background-repeat: no-repeat; animation: hero-place 900ms var(--ease-deal) both; }
+
+/* Sultry Tips: a gummy drop-in (squash, stretch, wobble), and a jelly
+   wiggle on hover, three times, then it rests */
+@keyframes hero-gummy {
+  0% { transform: translateY(-22px) scale(.97, 1.04); }
+  36% { transform: translateY(0) scale(1.12, .86); }
+  52% { transform: scale(.93, 1.08); }
+  68% { transform: scale(1.05, .96); }
+  82% { transform: scale(.98, 1.02); }
+  100% { transform: none; }
+}
+@keyframes hero-jelly {
+  0%, 100% { transform: none; }
+  20% { transform: scale(1.07, .93); }
+  40% { transform: scale(.95, 1.05); }
+  60% { transform: scale(1.03, .97); }
+  80% { transform: scale(.99, 1.01); }
+}
+.card-face--sultry.is-live img { transform-origin: 50% 100%; animation: hero-gummy 950ms cubic-bezier(.3, 1.3, .5, 1) 500ms both; }
+@media (hover: hover) {
+  .picture-stack__top:hover .card-face--sultry.is-live img { animation: hero-jelly 800ms ease-in-out 3; }
 }
 
-@keyframes hero-ambient-star-pulse {
-    0%, 100% { opacity: .5; transform: translate3d(0, 0, 0) rotate(-2deg) scale(.96); }
-    50% { opacity: .9; transform: translate3d(1px, -2px, 0) rotate(1deg) scale(1.04); }
+/* wedding: each path traces its outline, then fills, center outward */
+@keyframes hero-em-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hero-em-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+.card-face__emblem--live { display: block; aspect-ratio: 1052 / 1495; }
+.card-face__emblem--live svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.card-face__emblem--live path {
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation: hero-em-draw 700ms var(--ease-deal) both, hero-em-fill 600ms ease-out both;
 }
 
-.hero__eyebrow {
+/* illustration: the lamp flickers on (under 3 flashes a second), then a
+   slow glow for two breaths, then it rests */
+@keyframes hero-lamp-on { 0% { opacity: 0; } 14% { opacity: .55; } 24% { opacity: .12; } 40% { opacity: .62; } 52% { opacity: .22; } 72%, 100% { opacity: .78; } }
+@keyframes hero-lamp-glow { 0%, 100% { opacity: .78; } 50% { opacity: .6; } }
+.card-face--visual.is-live .card-face__lamp { animation: hero-lamp-on 1400ms linear 700ms both, hero-lamp-glow 5s ease-in-out 2100ms 2; }
 
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    margin: 0 0 1.45rem;
-    color: var(--text-secondary);
-    font-family: var(--font-family-display);
-    font-size: .78rem;
-    font-weight: var(--font-medium);
-    letter-spacing: .18em;
-    text-transform: uppercase;
-}
+/* the pen link and button transitions already live above */
 
-.hero__eyebrow-star {
-    color: var(--color-lavender-500);
-    font-size: 1.1rem;
-    letter-spacing: 0;
-}
+/* rest while off screen */
+.hero-postcards.is-offscreen *,
+.hero-postcards.is-offscreen *::before,
+.hero-postcards.is-offscreen *::after { animation-play-state: paused !important; }
 
-.hero__highlight {
-
-    display: inline-block;
-    padding: .02em .23em .20em;
-    border-radius: 24px;
-    background:
-        linear-gradient(90deg,
-            rgba(214, 197, 255, .45),
-            rgba(255, 211, 190, .45));
-
-}
-
-.hero__title {
-
-    margin: 0;
-    font-family: var(--font-family-display);
-    font-size: clamp(2.75rem, 4vw, 4.25rem);
-    font-weight: var(--font-medium);
-    line-height: .94;
-    letter-spacing: -.021em;
-    color: var(--text-primary);
-}
-
-.hero__title span { display: block; }
-
-.hero__description {
-
-    max-width: 33rem;
-    margin: 1.55rem 0 0;
-    color: var(--text-secondary);
-    font-family: var(--font-family-body);
-    font-size: 1.1rem;
-    line-height: 1.5;
-}
-
-.hero__button {
-
-    margin-top: 1.7rem;
-}
-
-.hero__button.button--primary {
-    background: var(--gradient-brand-primary);
-    border-color: var(--color-lavender-500);
-    color: var(--text-on-brand);
-}
-
-@media (max-width: 1100px) {
-
-    .hero {
-
-        padding-top: 5rem;
-
-    }
-
-    .hero__content {
-
-        width: min(52rem, calc(100% - 2.5rem));
-    }
-
-}
-
-/* Desktop master canvas: calibrated to the approved 1600 × 980 composition. */
-@media (min-width: 1200px) {
-    .hero {
-        min-height: auto;
-        margin-top: calc(-1 * var(--space-8));
-        padding-top: 0;
-    }
-
-    .hero__main {
-        width: min(calc(100% - 4rem), 1500px);
-        min-height: clamp(31rem, 48vh, 35rem);
-    }
-}
-
-@media (max-width: 700px) {
-    .hero {
-        min-height: 0;
-        padding: 1.5rem 0 0;
-    }
-    .hero__main {
-        min-height: 0;
-        padding: 6rem 0 2.5rem;
-        justify-items: center;
-    }
-    .hero__content {
-        margin-left: 0;
-        align-items: center;
-        text-align: center;
-        transform: none;
-    }
-    .hero__title { font-size: clamp(3.3rem, 14vw, 4.8rem); }
-    .hero__eyebrow { font-size: .65rem; letter-spacing: .13em; }
-    .hero__description { color: var(--text-primary); font-size: 1rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero__content::before,
-    .hero__content::after { animation: none; }
-}
+/* reduced motion: the settled frame, no movement */
+html[data-motion="reduce"] .hero-postcards *,
+html[data-motion="reduce"] .hero-postcards *::before,
+html[data-motion="reduce"] .hero-postcards *::after { animation: none !important; transition: none !important; }
+html[data-motion="reduce"] .card-face__emblem--live path { stroke-dashoffset: 0; fill-opacity: 1; }

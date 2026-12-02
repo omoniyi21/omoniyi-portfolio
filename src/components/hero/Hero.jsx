@@ -1,40 +1,104 @@
-import HeroContent from "./HeroContent";
-import WorkSlider from "../work/WorkSlider";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ProcessSection from "../process/ProcessSection";
-import Postmark from "./Postmark";
-import "./hero.css";
+import useMediaQuery from "../../lib/useMediaQuery";
+import HeroPhone from "./HeroPhone";
+import { LandscapePostcard, PortraitPostcard } from "./Postcards";
 import "../../styles/pages/hero-journal.css";
-import "./hero-desk.css";
+import "./hero.css";
+
+// The hero is a stack of real postcard backs, one per reader. The card for
+// the current reader (the header's reading toggle) is on top; the other one
+// peeks out underneath, with a blank sheet below both.
+//   1024px and up: the landscape card, scaled to fit the width and the screen height
+//   601 to 1023px: the portrait card (tablets held upright)
+//   600px and down: no card, see HeroPhone
+const CARDS = {
+  landscape: { width: 1248, height: 740, Card: LandscapePostcard },
+  portrait: { width: 744, height: 1064, Card: PortraitPostcard },
+};
+const PERSONAS = ["hiring", "building"];
 
 export default function Hero({ persona }) {
-  // Persona lives on the homepage so the copy, the work pile and the
-  // LaunchKit popup all follow it.
+  const phone = useMediaQuery("(max-width: 600px)");
+  const wide = useMediaQuery("(min-width: 1024px)");
+  // Which picture card is on top, remembered per reader.
+  const [tops, setTops] = useState({ hiring: 0, building: 0 });
+  const pick = (who) => (index) => setTops((current) => ({ ...current, [who]: index }));
+
+  // Motion rests while the hero is off screen.
+  const sectionRef = useRef(null);
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting));
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="hero hero-journal hero-desk">
-      <div className="hero__main">
-        {/* The hero is a pile of papers on a desk: a landscape postcard at
-            the bottom (with two more sheets under it for the other spaces),
-            the words on its left, and the work prints laid on its right
-            side, running a little past its edge. */}
-        <div className="desk-surface desk-surface--postcard">
-          <div className="postcard" aria-hidden="true">
-            <div className="postcard__under postcard__under--two" />
-            <div className="postcard__under postcard__under--one" />
-            <div className="postcard__card" />
-            <Postmark className="postcard__postmark" />
-          </div>
-          <div className="desk-surface__grid">
-            <div className="desk-surface__paper">
-              <HeroContent persona={persona} />
-            </div>
-            <div className="desk-surface__work desk-surface__work--photos">
-              <WorkSlider persona={persona} />
-            </div>
-          </div>
-        </div>
-      </div>
+    <section ref={sectionRef} className={`hero hero-postcards${offscreen ? " is-offscreen" : ""}`} aria-label="Introduction">
+      {phone
+        ? <HeroPhone persona={persona} top={tops[persona]} onPick={pick(persona)} />
+        : <CardStack shape={wide ? "landscape" : "portrait"} persona={persona} tops={tops} pick={pick} />}
       <ProcessSection />
     </section>
+  );
+}
+
+function CardStack({ shape, persona, tops, pick }) {
+  const { width, height, Card } = CARDS[shape];
+  const frameRef = useRef(null);
+  const [scale, setScale] = useState(1);
+
+  // Fit the card to the column, and on landscape screens also to the
+  // window height (minus the header and a margin), so the whole card is in
+  // view. On a phone-sized height it never shrinks below 55%.
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return undefined;
+    const measure = () => {
+      const byWidth = (frame.clientWidth - 24) / width;
+      const byHeight = shape === "landscape" ? (window.innerHeight - 176) / height : Infinity;
+      setScale(Math.max(0.55, Math.min(byWidth, byHeight, shape === "portrait" ? 1 : 1.4)));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [shape, width, height]);
+
+  // The reader's card goes last in the DOM so it paints on top.
+  const order = PERSONAS.filter((who) => who !== persona).concat(persona);
+
+  // Flipping the reading toggle pulls the bottom card out to the side and
+  // deals it on top (~640ms, silent: the pill's snap is the only sound).
+  // Two alternating class names let the animation restart on every flip.
+  const [flips, setFlips] = useState(0);
+  const [shownFor, setShownFor] = useState(persona);
+  if (shownFor !== persona) {
+    setShownFor(persona);
+    setFlips((count) => count + 1);
+  }
+  const shuffle = (onTop) => {
+    if (flips === 0) return "";
+    return ` is-${onTop ? "rising" : "sinking"}-${flips % 2 ? "a" : "b"}`;
+  };
+
+  return (
+    <div ref={frameRef} className={`postcard-frame postcard-frame--${shape}`} style={{ height: `${Math.round((height + 56) * scale)}px` }}>
+      <div className="postcard-stack" style={{ width: `${width}px`, height: `${height}px`, transform: `translateX(-50%) scale(${scale})` }}>
+        <span className="postcard-stack__sheet" aria-hidden="true" />
+        {order.map((who) => (
+          <div key={who} className={`postcard-stack__card${who === persona ? " is-top" : " is-under"}${shuffle(who === persona)}`}>
+            <Card persona={who} onTop={who === persona} top={tops[who]} onPick={pick(who)} />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
