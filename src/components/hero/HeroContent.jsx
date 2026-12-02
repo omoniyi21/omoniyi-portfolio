@@ -1,14 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
-import { createPortal } from "react-dom";
 import StampButton from "../shared/paper/StampButton";
 import TagButton from "../shared/paper/TagButton";
 import { useSpaceTransition } from "../shared/spaceTransitionContext";
 import MotionToggle from "../shared/MotionToggle";
-import PenMark from "../shared/pen-mark/PenMark";
+import SoundToggle from "../shared/SoundToggle";
 
 const PERSONAS = {
   hiring: {
-    tabLabel: "someone hiring",
     eyebrow: "Senior Product Designer",
     title: ["I find clarity", "inside complex", "systems and design", "from there."],
     description:
@@ -20,7 +18,6 @@ const PERSONAS = {
     ps: "I shape products, homes, ideas, relationships, and communities around one purpose: helping people feel more deeply human.",
   },
   building: {
-    tabLabel: "someone building",
     eyebrow: "Design partner & creator of LaunchKit UI",
     title: ["Bring me the rough idea.", "I’ll turn it into", "something real."],
     description:
@@ -35,29 +32,7 @@ const PERSONAS = {
   },
 };
 
-// "reading this as:" — the reading-mode toggle for the homepage
-function PersonaToggle({ persona, onPersonaChange, className }) {
-  return (
-    <div className={`desk-persona ${className}`} role="group" aria-label="Read this page as">
-      <span className="desk-persona__label">reading this as:<PenMark color="#7569e3" /></span>
-      <div className="desk-persona__options">
-        {Object.entries(PERSONAS).map(([key, value]) => (
-          <button
-            key={key}
-            type="button"
-            className={`desk-persona__pill${persona === key ? " is-active" : ""}`}
-            aria-pressed={persona === key}
-            onClick={() => onPersonaChange(key)}
-          >
-            {value.tabLabel}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export default function HeroContent({ persona, onPersonaChange }) {
+export default function HeroContent({ persona }) {
   const copy = PERSONAS[persona];
   const columnRef = useRef(null);
   const actionsRef = useRef(null);
@@ -101,18 +76,6 @@ export default function HeroContent({ persona, onPersonaChange }) {
 
   return (
     <div className="hero__content desk-surface__text" ref={columnRef}>
-      {/* Phones and tablets: the toggle stays at the top of the reading card. */}
-      <PersonaToggle persona={persona} onPersonaChange={onPersonaChange} className="desk-persona--inline" />
-      {/* Desktop: the same toggle sits in the header, between the logo and
-          the Menu button. Homepage only, since it only changes this page.
-          CSS shows exactly one of the two, and display:none keeps the
-          hidden one out of the accessibility tree. */}
-      {typeof document !== "undefined" &&
-        createPortal(
-          <PersonaToggle persona={persona} onPersonaChange={onPersonaChange} className="desk-persona--header" />,
-          document.body,
-        )}
-
       <p className="desk-letterhead">From the desk of Omoniyi</p>
 
       <p className="hero__eyebrow">
@@ -144,6 +107,7 @@ export default function HeroContent({ persona, onPersonaChange }) {
 
       <div className="desk-surface__motion-controls">
         <MotionToggle className="desk-surface__motion-toggle" />
+        <SoundToggle className="desk-surface__motion-toggle" />
       </div>
     </div>
   );

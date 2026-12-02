@@ -7,6 +7,7 @@ import Header from "./components/shared/header/Header";
 import Footer from "./components/shared/footer/Footer";
 import ScrollManager from "./components/shared/ScrollManager";
 import { SpaceTransitionProvider } from "./components/shared/SpaceTransition";
+import PersonaProvider from "./components/shared/PersonaProvider";
 import { PERSONAL_ORIGIN, isStudioHost, isStudioPath } from "./lib/siteHost";
 import { watchPageRead } from "./lib/analytics";
 
@@ -113,6 +114,7 @@ export default function App() {
   }, []);
   return (
     <SpaceTransitionProvider>
+      <PersonaProvider>
       <ScrollManager />
       <PageMetadata />
       {!hideChrome && <Header />}
@@ -147,6 +149,7 @@ export default function App() {
       </Routes>}
       </Suspense>
       {!hideChrome && <Footer />}
+      </PersonaProvider>
     </SpaceTransitionProvider>
   );
 }

@@ -1,69 +1,113 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./header.css";
 
-
-
-
-import BrandSignature from "../BrandSignature";
-
 import Navigation from "./Navigation";
-import alimiMenu from "../../../assets/branding/marks/alimi-menu.png";
-import { X } from "lucide-react";
+import ReadingToggle from "./ReadingToggle";
+import PaperTape from "./PaperTape";
+import WaxSeal from "./WaxSeal";
+import wordmark from "../../../assets/branding/marks/omoniyi..svg";
+import monogram from "../../../assets/branding/marks/alimi.svg";
+
+// The header is one strip of paper taped to the page: the wordmark, the
+// homepage's reading-mode toggle, and the menu, sealed with wax.
+// It lies flat until hovered (then it lifts and the tape curls back).
+// Once you scroll down a screen, it slims to the monogram version.
+const SLIM_AFTER = 0.6; // fraction of the window height
 
 export default function Header() {
-    const [open, setOpen] = useState(false);
-    const menuId = useId();
-    const headerRef = useRef(null);
-    const triggerRef = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [slim, setSlim] = useState(false);
+  const [radius, setRadius] = useState(29);
+  const menuId = useId();
+  const headerRef = useRef(null);
+  const triggerRef = useRef(null);
+  const { pathname } = useLocation();
+  const onHome = pathname === "/";
 
-    useEffect(() => {
-        const handlePointerDown = (event) => {
-            if (!headerRef.current?.contains(event.target)) setOpen(false);
-        };
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) setOpen(false);
+    };
 
-        const handleKeyDown = (event) => {
-            if (event.key === "Escape" && open) {
-                setOpen(false);
-                triggerRef.current?.focus();
-            }
-        };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
 
-        document.addEventListener("pointerdown", handlePointerDown);
-        document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
 
-        return () => {
-            document.removeEventListener("pointerdown", handlePointerDown);
-            document.removeEventListener("keydown", handleKeyDown);
-        };
-    }, [open]);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
 
-    return (
+  // Slim down after the first part of the page. setSlim only re-renders
+  // when the answer actually changes, so scrolling stays cheap.
+  useEffect(() => {
+    const check = () => setSlim(window.scrollY > window.innerHeight * SLIM_AFTER);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
 
-        <>
-        <div className="portfolio-signature"><BrandSignature space="portfolio" /></div>
-        <header
-          className={`portfolio-floating-menu ${open ? "is-open" : ""}`}
-          ref={headerRef}
-        >
-          <button
-            ref={triggerRef}
-            className="portfolio-menu-toggle"
-            type="button"
-            onClick={() => setOpen((isOpen) => !isOpen)}
-            aria-expanded={open}
-            aria-controls={menuId}
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          >
-            <span className="portfolio-menu-blur" aria-hidden="true" />
-            <span className="portfolio-menu-label">{open ? "Close" : "Menu"}</span>
-            <span className="portfolio-menu-orb">{open ? <X size={22} aria-hidden="true" /> : <img src={alimiMenu} alt="" aria-hidden="true" />}</span>
-          </button>
+  // The tape's paper impression follows the pill's rounded end, so it
+  // needs the pill's real height (it changes with the screen size).
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const measure = () => setRadius(header.clientHeight / 2);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
-            <Navigation id={menuId} open={open} onNavigate={() => setOpen(false)} />
+  return (
+    <header
+      ref={headerRef}
+      className={`paper-pill${slim ? " is-slim" : ""}${open ? " is-open" : ""}${onHome ? " has-toggle" : ""}`}
+    >
+      <span className="paper-pill__grain" aria-hidden="true">
+        <svg width="100%" height="100%">
+          <filter id="paper-pill-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#paper-pill-grain)" />
+        </svg>
+      </span>
+      {!slim && <PaperTape radius={radius} />}
 
-        </header>
-        </>
+      <Link className="paper-pill__brand" to="/" aria-label="Omoniyi Alimi, portfolio home">
+        <img className="paper-pill__wordmark" src={wordmark} width="139" height="36" alt="" />
+        <img className="paper-pill__monogram" src={monogram} width="49" height="36" alt="" />
+      </Link>
 
-    );
+      {onHome && <ReadingToggle />}
 
+      <button
+        ref={triggerRef}
+        className="paper-pill__menu"
+        type="button"
+        onClick={() => setOpen((isOpen) => !isOpen)}
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+      >
+        <span className="paper-pill__menu-label">{open ? "Close" : "Menu"}</span>
+        <WaxSeal open={open} />
+      </button>
+
+      <Navigation id={menuId} open={open} onNavigate={() => setOpen(false)} />
+    </header>
+  );
 }

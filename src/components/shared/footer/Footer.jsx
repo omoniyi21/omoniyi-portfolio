@@ -3,6 +3,7 @@ import SleepingStardust from "../../../assets/branding/sd-variants/sd-sleeping.w
 import { GithubIcon, PinterestIcon, LinkedInIcon } from "../icons/BrandIcons";
 import { contact } from "../../../data/contact";
 import MotionToggle from "../MotionToggle";
+import SoundToggle from "../SoundToggle";
 
 const PINTEREST_URL = "https://www.pinterest.com/omoniyi21/product-design-ui-omoniyi/";
 const GITHUB_URL = "https://github.com/omoniyi21";
@@ -28,6 +29,7 @@ export default function Footer() {
           Icons: <a href="https://github.com/webalys-hq/streamline-vectors" target="_blank" rel="noreferrer">Guidance by Streamline</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
         </p>
         <MotionToggle className="site-footer__motion" />
+        <SoundToggle className="site-footer__motion" />
       </div>
       <p>Omoniyi Alimi <span aria-hidden="true">©</span></p>
       </div>

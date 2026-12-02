@@ -52,3 +52,24 @@
 
 
 }
+/* Materials: the physical objects on the paper (header pill and beyond).
+   Light comes from above; objects rest flat and only lift when touched. */
+:root {
+    --material-paper: #FFFCF0;
+
+    /* wax seal */
+    --material-seal-light: #A982D1;
+    --material-seal: #75499D;
+    --material-seal-deep: #4F2B6D;
+    --material-seal-drip: #5A3179;
+
+    /* tape: see-through where it lies flat, solid where it folds back */
+    --material-tape: rgb(245 199 166 / 74%);
+    --material-tape-bend: rgb(233 176 140 / 90%);
+    --material-tape-fold: rgb(245 210 184);
+
+    /* paper clip wire */
+    --material-wire: #77718F;
+    --material-wire-back: #6C6684;
+    --material-wire-shine: #F3F0FA;
+}

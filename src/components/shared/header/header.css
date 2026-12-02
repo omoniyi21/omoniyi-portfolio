@@ -1,15 +1,296 @@
-.portfolio-signature{position:absolute;top:2rem;left:clamp(1.25rem,4vw,4rem);z-index:30}
-.portfolio-floating-menu{position:fixed;right:clamp(1rem,3vw,2.5rem);top:1.5rem;z-index:1000;color:#17151d}
-.portfolio-menu-toggle{position:relative;display:flex;align-items:center;gap:.6rem;border:0;padding:4px;background:transparent;color:inherit;cursor:pointer;float:right}
-.portfolio-menu-label{font:500 .8rem var(--font-family-display);background:#fffbed;padding:.35rem .6rem;border-radius:99px}
-.portfolio-menu-orb{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#171717;color:#fff;box-shadow:0 0 0 5px #fffdf3,0 8px 24px #21172820}
-.portfolio-menu-orb img{display:block;width:52px;height:52px}
-.portfolio-menu-toggle:focus-visible,.portfolio-floating-menu a:focus-visible{outline:3px solid #7569e3;outline-offset:5px;border-radius:6px}
-.portfolio-menu-panel{display:none}
-.portfolio-floating-menu.is-open .portfolio-menu-panel{clear:both;display:flex;flex-direction:column;gap:.15rem;position:absolute;right:0;top:calc(100% + .75rem);width:min(23rem,calc(100vw - 2rem));max-height:calc(100dvh - 115px);overflow:auto;box-sizing:border-box;padding:1.2rem;background:#fffdf4;border:1px solid #17151d26;border-radius:1.25rem;box-shadow:0 16px 36px #271f2b20}
-.portfolio-menu-panel>a{color:inherit;font:400 1rem var(--font-family-display);padding:.8rem .4rem;text-decoration:none;border-radius:.35rem}
-.portfolio-menu-panel>a:hover{background:#7569e310}
-.portfolio-menu-panel .ecosystem-switcher{border-top:1px solid #17151d26;margin-top:.6rem;padding:.8rem .25rem 0;font-size:.8rem}
-@media(max-width:600px){.portfolio-signature{top:1.55rem;left:1.25rem}.portfolio-floating-menu{top:1rem}.portfolio-menu-orb,.portfolio-menu-orb img{width:46px;height:46px}.portfolio-menu-toggle{gap:.25rem}.portfolio-menu-label{font-size:.72rem;padding:.3rem .4rem}.portfolio-signature .ecosystem-signature{gap:.35rem}.portfolio-signature .ecosystem-wordmark{font-size:1.4rem}.portfolio-signature .ecosystem-space{font-size:.7rem}}
+/* ==========================================================================
+   HEADER: one strip of paper taped to the page (see Header.jsx)
+   Sizes live in custom properties so the tablet, phone and slim (scrolled)
+   versions only change numbers, not rules. rem units scale with the
+   widescreen/TV root size in responsive.css.
+   ========================================================================== */
 
-.portfolio-menu-blur{position:absolute;inset:-20px;z-index:-1;border-radius:999px;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.paper-pill {
+  --pill-h: 3.75rem;
+  --pill-gap: 1.375rem;
+  --pill-pad: 1.5rem;
+  --wordmark-h: 1.5rem;
+  --seal: 3.5rem;
+  --slip-size: .875rem;
+  --slip-pad: .4375rem .875rem;
+  --clip-h: 2.5rem;
+
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  z-index: 1000;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--pill-gap);
+  box-sizing: border-box;
+  height: var(--pill-h);
+  padding: 0 0 0 var(--pill-pad);
+  border: 1px solid rgb(40 30 50 / 9%);
+  border-radius: 999px;
+  background: var(--material-paper);
+  color: var(--text-primary);
+  font-family: var(--font-family-body);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  /* resting: flat on the page, just a hairline of contact */
+  box-shadow: 0 .5px 0 rgb(40 30 50 / 8%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  transition:
+    transform 140ms ease-out,
+    box-shadow 140ms ease-out,
+    height var(--motion-productive-long) var(--ease-productive),
+    gap var(--motion-productive-long) var(--ease-productive),
+    padding var(--motion-productive-long) var(--ease-productive);
+}
+
+/* paper grain (Craft: Noise), kept inside the pill's rounded shape */
+.paper-pill__grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: .09;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.paper-pill__grain svg { display: block; }
+
+/* ---------- wordmark ---------- */
+.paper-pill__brand { display: flex; align-items: center; border-radius: 6px; }
+.paper-pill__wordmark { display: block; width: auto; height: var(--wordmark-h); }
+.paper-pill__monogram { display: none; width: auto; height: 1.25rem; }
+.paper-pill__brand:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 5px; }
+
+/* ---------- reading-mode toggle ---------- */
+.reading-toggle { display: flex; align-self: stretch; align-items: center; gap: .25rem; }
+.reading-toggle__label {
+  position: relative;
+  margin-right: .375rem;
+  color: var(--text-secondary);
+  font-family: var(--font-family-personal);
+  font-size: 1.19rem;
+  font-weight: var(--font-medium);
+  transform: rotate(-3deg);
+}
+/* Each option spans the pill's full height, so the clip can be placed
+   against the pill's top edge rather than the slip's. */
+.reading-toggle__option { position: relative; display: flex; align-self: stretch; align-items: center; }
+.reading-toggle__slip {
+  position: relative;
+  padding: var(--slip-pad);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #66616B;
+  font: inherit;
+  font-size: var(--slip-size);
+  font-weight: var(--font-medium);
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.reading-toggle__slip:hover { color: var(--text-primary); }
+.reading-toggle__slip.is-active {
+  background: var(--color-white);
+  color: var(--text-primary);
+  box-shadow: 0 .5px 1px rgb(40 30 50 / 14%), 0 2px 5px rgb(76 58 92 / 8%);
+  transform: rotate(-1.2deg);
+}
+.reading-toggle__slip:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 3px; }
+.reading-toggle__short { display: none; }
+
+/* the paper clip: a third of it rises above the pill's top edge */
+.paper-clip {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--clip-h) * -.33);
+  width: calc(var(--clip-h) / 2);
+  height: var(--clip-h);
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px .5px rgb(30 20 40 / 30%));
+}
+.paper-clip--left { left: .5625rem; transform: rotate(-4deg); }
+.paper-clip--right { right: .5625rem; transform: rotate(4deg); }
+.paper-clip path { fill: none; stroke-linecap: round; }
+.paper-clip__back { stroke: var(--material-wire-back); stroke-width: 2; }
+.paper-clip__wire { stroke: var(--material-wire); stroke-width: 2; }
+.paper-clip__shine { stroke: var(--material-wire-shine); stroke-width: .7; }
+
+/* ---------- menu + wax seal ---------- */
+.paper-pill__menu {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  /* the seal hangs a little past the pill's right end */
+  margin-right: calc(var(--seal) * -.16);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.paper-pill__menu-label { font: var(--font-medium) .94rem var(--font-family-display); }
+.paper-pill__menu:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 4px; }
+
+.wax-seal { position: relative; display: grid; place-items: center; width: var(--seal); height: var(--seal); transition: width var(--motion-productive-long) var(--ease-productive), height var(--motion-productive-long) var(--ease-productive); }
+.wax-seal__drip {
+  position: absolute;
+  bottom: -4px;
+  left: 22%;
+  width: 13px;
+  height: 10px;
+  border-radius: 50% 45% 55% 50%;
+  background: var(--material-seal-drip);
+  box-shadow: inset 0 -1px 2px rgb(30 10 45 / 40%);
+}
+.wax-seal__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 47% 53% 51% 46% / 52% 44% 56% 48%;
+  background: radial-gradient(circle at 34% 28%, var(--material-seal-light) 0%, var(--material-seal) 46%, var(--material-seal-deep) 100%);
+  box-shadow: inset 0 -3px 5px rgb(30 10 45 / 38%), inset 0 2px 3px rgb(255 255 255 / 30%), 0 1px 1.5px rgb(40 18 60 / 35%);
+}
+.wax-seal__press { position: absolute; inset: 15%; border-radius: 50%; box-shadow: inset 0 1px 2px rgb(30 10 45 / 45%), 0 1px 0 rgb(255 255 255 / 22%); }
+.wax-seal__mark { position: relative; width: 50%; height: auto; opacity: .9; filter: brightness(0) invert(1) drop-shadow(0 -1px 0 rgb(40 15 60 / 50%)); }
+.wax-seal__mark--close { width: 42%; color: var(--color-white); filter: drop-shadow(0 -1px 0 rgb(40 15 60 / 50%)); }
+
+/* ---------- tape ---------- */
+.paper-tape {
+  position: absolute;
+  top: -2px;
+  left: -12px;
+  z-index: 3;
+  width: 60px;
+  height: 19px;
+  transform: rotate(-9deg);
+  transform-origin: left center;
+  perspective: 90px;
+  pointer-events: none;
+  filter: drop-shadow(0 .5px .4px rgb(90 45 20 / 14%));
+}
+.paper-tape svg { display: block; overflow: visible; }
+.paper-tape__base { position: absolute; top: 0; left: 0; }
+.paper-tape__ridge { fill: none; stroke: #7A3D1C; stroke-opacity: .22; stroke-width: 1.5; stroke-linecap: round; }
+.paper-tape__press { fill: none; stroke: #FFFFFF; stroke-opacity: .45; stroke-width: .9; stroke-linecap: round; }
+.paper-tape__flap {
+  position: absolute;
+  top: 0;
+  left: 36px;
+  width: 24px;
+  height: 19px;
+  transform-origin: left center;
+  transition: transform 180ms cubic-bezier(.2, .8, .2, 1), filter 180ms ease;
+}
+.paper-tape__flap-fill { fill: var(--material-tape); transition: fill 180ms ease; }
+/* the rounded roll where the tape lifts (never a sharp crease) */
+.paper-tape__curl {
+  position: absolute;
+  top: -.5px;
+  left: 33px;
+  width: 7px;
+  height: 20px;
+  border-radius: 50% / 18%;
+  background: linear-gradient(90deg, rgb(233 170 132 / 95%) 0%, rgb(255 236 222 / 98%) 45%, rgb(238 184 150 / 95%) 100%);
+  box-shadow: 0 1px 1.5px rgb(70 35 15 / 22%);
+  opacity: 0;
+  transform: scaleX(.3);
+  transform-origin: left center;
+  transition: opacity 120ms ease, transform 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* hover: only on devices that really hover (not phones and tablets) */
+@media (hover: hover) {
+  .paper-pill:hover {
+    transform: translateX(-50%) translateY(-1.5px);
+    box-shadow: 0 1px 2px rgb(23 23 23 / 6%), 0 12px 28px rgb(76 58 92 / 17%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  }
+  .paper-pill:hover .paper-tape__flap { transform: translateX(3px) rotateY(132deg); filter: drop-shadow(-1px 1.5px 1.5px rgb(70 35 15 / 20%)); }
+  .paper-pill:hover .paper-tape__flap-fill { fill: var(--material-tape-fold); }
+  .paper-pill:hover .paper-tape__flap-impression { opacity: 0; }
+  .paper-pill:hover .paper-tape__curl { opacity: 1; transform: scaleX(1); }
+}
+
+/* ---------- slim (after scrolling) ---------- */
+.paper-pill.is-slim {
+  --pill-h: 2.875rem;
+  --pill-gap: .875rem;
+  --pill-pad: 1rem;
+  --seal: 2.75rem;
+  --slip-size: .8125rem;
+  --slip-pad: .25rem .6875rem;
+  --clip-h: 1.8rem;
+}
+.paper-pill.is-slim .paper-pill__wordmark,
+.paper-pill.is-slim .reading-toggle__label,
+.paper-pill.is-slim .paper-pill__menu-label { display: none; }
+.paper-pill.is-slim .paper-pill__monogram { display: block; }
+
+/* ---------- menu panel ---------- */
+.portfolio-menu-panel { display: none; }
+.paper-pill.is-open .portfolio-menu-panel {
+  position: absolute;
+  top: calc(100% + .75rem);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  box-sizing: border-box;
+  width: min(23rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 115px);
+  overflow: auto;
+  padding: 1.2rem;
+  border: 1px solid #17151D26;
+  border-radius: 1.25rem;
+  background: #FFFDF4;
+  box-shadow: 0 16px 36px #271F2B20;
+  white-space: normal;
+}
+.portfolio-menu-panel > a { padding: .8rem .4rem; border-radius: .35rem; color: inherit; font: 400 1rem var(--font-family-display); text-decoration: none; }
+.portfolio-menu-panel > a:hover { background: #7569E310; }
+.portfolio-menu-panel > a:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 2px; }
+.portfolio-menu-panel .ecosystem-switcher { margin-top: .6rem; padding: .8rem .25rem 0; border-top: 1px solid #17151D26; font-size: .8rem; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 980px) {
+  .paper-pill {
+    --pill-h: 3.5rem;
+    --pill-gap: 1.125rem;
+    --pill-pad: 1.375rem;
+    --wordmark-h: 1.3125rem;
+    --seal: 3.25rem;
+    --slip-size: .84rem;
+    --slip-pad: .375rem .75rem;
+    --clip-h: 2.25rem;
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 600px) {
+  .paper-pill {
+    --pill-h: 3.25rem;
+    --pill-gap: .75rem;
+    --pill-pad: 1rem;
+    --wordmark-h: 1.125rem;
+    --seal: 3rem;
+    --slip-size: .8125rem;
+    --slip-pad: .375rem .625rem;
+    --clip-h: 2.0625rem;
+    top: 1rem;
+  }
+  .paper-pill.is-slim { --pill-h: 2.75rem; --seal: 2.625rem; --pill-gap: .625rem; --pill-pad: .8rem; }
+  .reading-toggle__label,
+  .paper-pill__menu-label,
+  .reading-toggle__full { display: none; }
+  .reading-toggle__short { display: inline; }
+}
+@media (max-width: 360px) {
+  .paper-pill { --pill-gap: .5rem; --pill-pad: .75rem; --slip-pad: .375rem .5rem; }
+}
+
+/* ---------- reduced motion: changes happen instantly ---------- */
+html[data-motion="reduce"] .paper-pill,
+html[data-motion="reduce"] .paper-pill *,
+html[data-motion="reduce"] .paper-pill *::before { transition: none !important; }
