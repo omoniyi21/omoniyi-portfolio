@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import useSectionReveal from "../lib/useSectionReveal";
 import "../lib/reveal.css";
 
@@ -8,12 +8,14 @@ import Hero from "../components/hero/Hero";
 import WriteMe from "../components/contact/WriteMe";
 import LaunchKitPopup from "../components/popup/LaunchKitPopup";
 import RecommendationQuote from "../components/shared/RecommendationQuote";
+import { usePersona } from "../lib/personaContext";
 
 
 function Home() {
   const homeRef = useRef(null);
   useSectionReveal(homeRef);
-  const [persona, setPersona] = useState("hiring");
+  // The reading-mode toggle lives in the header; the page follows it.
+  const { persona } = usePersona();
   return (
     <main ref={homeRef} className="section home-journal">
       <div
@@ -25,7 +27,7 @@ function Home() {
       >
         
       <div className="home-journal__opening">
-        <Hero persona={persona} onPersonaChange={setPersona} />
+        <Hero persona={persona} />
 
       </div>
       <RecommendationQuote />

@@ -6,7 +6,7 @@ import "./hero.css";
 import "../../styles/pages/hero-journal.css";
 import "./hero-desk.css";
 
-export default function Hero({ persona, onPersonaChange }) {
+export default function Hero({ persona }) {
   // Persona lives on the homepage so the copy, the work pile and the
   // LaunchKit popup all follow it.
 
@@ -26,7 +26,7 @@ export default function Hero({ persona, onPersonaChange }) {
           </div>
           <div className="desk-surface__grid">
             <div className="desk-surface__paper">
-              <HeroContent persona={persona} onPersonaChange={onPersonaChange} />
+              <HeroContent persona={persona} />
             </div>
             <div className="desk-surface__work desk-surface__work--photos">
               <WorkSlider persona={persona} />

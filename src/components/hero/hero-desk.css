@@ -71,54 +71,6 @@
     margin-top: 1.7rem;
 }
 
-/* ---------- persona toggle ---------- */
-.desk-persona {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .65rem;
-    margin: 0 0 1.5rem;
-}
-
-.desk-persona__label {
-    position: relative;
-    font-family: var(--font-family-personal);
-    font-size: 1.2rem;
-    color: var(--text-secondary);
-    transform: rotate(-3deg);
-}
-
-.desk-persona__options {
-    display: inline-flex;
-    gap: .4rem;
-    padding: .25rem;
-    border-radius: var(--radius-pill);
-    background: rgb(255 255 255 / 55%);
-    border: 1px solid rgb(117 105 227 / 25%);
-}
-
-.desk-persona__pill {
-    border: 0;
-    border-radius: var(--radius-pill);
-    padding: .4rem .95rem;
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: var(--font-family-body);
-    font-size: .78rem;
-    font-weight: var(--font-medium);
-    letter-spacing: .01em;
-    cursor: pointer;
-    transition: background var(--motion-productive) ease, color var(--motion-productive) ease, box-shadow var(--motion-productive) ease;
-}
-
-.desk-persona__pill:hover { color: var(--text-primary); }
-
-.desk-persona__pill.is-active {
-    background: var(--color-lavender-500);
-    color: var(--color-white);
-    box-shadow: 0 3px 9px rgb(117 105 227 / 35%);
-}
-
 /* ---------- work column: the case-study card, floating free on the page ---------- */
 .desk-surface__work {
     position: relative;
@@ -353,16 +305,9 @@
 }
 
 @media (max-width: 600px) {
-    .desk-persona { flex-direction: column; align-items: flex-start; gap: .4rem; }
     .desk-surface { padding: 2.25rem 1.5rem; }
     .desk-surface__work .hero-projects { min-height: 14rem; }
     .hero-desk .desk-surface__work .hero-project { padding: 1.8rem 1.4rem 1.6rem; gap: 1.1rem; }
-}
-
-@media (max-width: 600px) {
-    .desk-persona__pill.is-active {
-        box-shadow: 0 1px 3px rgba(17, 17, 17, .12);
-    }
 }
 
 /* the motion switch sits under the P.S. */
@@ -375,33 +320,6 @@
    longer stretches to match the text column's height. */
 .desk-surface__work--photos { height: auto; }
 
-/* ---------- reading-mode toggle placement ----------
-   Desktop: centred in the header row, between the logo and the Menu
-   button, on the graph paper above the sheet. It scrolls away with the
-   logo rather than following the page. Below 981px it stays at the top
-   of the reading card, as before. */
-.desk-persona--header {
-    position: absolute;
-    top: 2.15rem;
-    left: 50%;
-    z-index: 30;
-    transform: translateX(-50%);
-    flex-wrap: nowrap;
-    white-space: nowrap;
-}
-
-.desk-persona--header .desk-persona__options {
-    background: rgb(255 255 255 / 78%);
-    box-shadow: 0 1px 2px rgb(23 23 23 / 6%), 0 6px 18px rgb(76 58 92 / 10%);
-}
-
-@media (min-width: 981px) {
-    .desk-persona--inline { display: none; }
-}
-
-@media (max-width: 980px) {
-    .desk-persona--header { display: none; }
-}
 
 /* ---------- the hero as a postcard ---------- */
 
