@@ -28,6 +28,9 @@ dist-ssr
 .claude-preview-tmp/
 Claude outputs/
 _to_delete/
+generated_images/
+.tmp-claude/
+.preview-tmp/
 
 # Local env files (secrets)
 .env

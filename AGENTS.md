@@ -24,6 +24,16 @@ Omoniyi reviews and merges every change herself.
   - `npm run build`
   - `node --test scripts/tests/*.mjs`
 
+## Scratch files
+
+- Keep this folder for the site only. Screenshots, preview builds, patches,
+  archives, generated images and any other working files go in the system
+  temp folder (`$TMPDIR` or `/tmp`), never inside the repo.
+- Delete them when the task is done. If Omoniyi needs to see one, show it in
+  the chat instead of saving it here.
+- Never commit anything that isn't part of the site. Check `git status`
+  before every commit and leave out anything you didn't mean to change.
+
 ## Skills to follow
 
 Both live in `.claude/skills/` and are copied unchanged from their sources
