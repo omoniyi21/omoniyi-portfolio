@@ -711,7 +711,7 @@ function StudioFooter() {
         <div className="studio-footer__meta">
           <StudioEye size={40} className="studio-footer__eye" />
           <p className="studio-footer__wordmark">Omoniyi Studio</p>
-          <p>Dallas, TX → Worldwide</p>
+          <p>Phoenix, AZ → Worldwide</p>
         </div>
 
         <div className="studio-footer__cta">

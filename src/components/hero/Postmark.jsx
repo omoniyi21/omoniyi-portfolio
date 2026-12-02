@@ -13,7 +13,7 @@ export default function Postmark({ className = "" }) {
       <circle cx="50" cy="50" r="46" />
       <circle cx="50" cy="50" r="27" />
       <text className="postmark__ring">
-        <textPath href="#postmark-arc" textLength="224" lengthAdjust="spacing">DALLAS TX ✦ OMONIYI ALIMI ✦</textPath>
+        <textPath href="#postmark-arc" textLength="224" lengthAdjust="spacing">PHOENIX AZ ✦ OMONIYI ALIMI ✦</textPath>
       </text>
       <text className="postmark__date" x="50" y="49" textAnchor="middle">{DAY}</text>
       <text className="postmark__date" x="50" y="61" textAnchor="middle">{YEAR}</text>
