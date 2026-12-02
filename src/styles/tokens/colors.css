@@ -56,6 +56,9 @@
    Light comes from above; objects rest flat and only lift when touched. */
 :root {
     --material-paper: #FFFCF0;
+    /* header pill paper: the sky from the Antelope Canyon stamp, so the pill
+       lifts off the butter page */
+    --material-pill-sky: #E6F5FB;
 
     /* wax seal */
     --material-seal-light: #A982D1;
