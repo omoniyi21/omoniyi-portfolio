@@ -6,6 +6,7 @@ import Navigation from "./Navigation";
 import ReadingToggle from "./ReadingToggle";
 import PaperTape from "./PaperTape";
 import WaxSeal from "./WaxSeal";
+import useTooltip from "../../../lib/useTooltip";
 import wordmark from "../../../assets/branding/marks/omoniyi..svg";
 import monogram from "../../../assets/branding/marks/alimi.svg";
 
@@ -22,6 +23,7 @@ export default function Header() {
   const menuId = useId();
   const headerRef = useRef(null);
   const triggerRef = useRef(null);
+  const tip = useTooltip();
   const { pathname } = useLocation();
   const onHome = pathname === "/";
 
@@ -98,13 +100,26 @@ export default function Header() {
         ref={triggerRef}
         className="paper-pill__menu"
         type="button"
-        onClick={() => setOpen((isOpen) => !isOpen)}
+        onClick={() => {
+          tip.hide();
+          setOpen((isOpen) => !isOpen);
+        }}
+        // The seal has no visible label, so a tooltip names it: on hover
+        // (not on touch, where it would stick) and on keyboard focus.
+        onPointerEnter={(event) => { if (event.pointerType !== "touch") tip.show(); }}
+        onPointerLeave={tip.hide}
+        onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) tip.show(); }}
+        onBlur={tip.hide}
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
       >
-        <span className="paper-pill__menu-label">{open ? "Close" : "Menu"}</span>
         <WaxSeal open={open} />
+        {/* Hidden from screen readers: the aria-label already names the button.
+            Not shown while the menu is open, where it would cover the panel. */}
+        <span className={`paper-pill__tip${tip.visible && !open ? " is-visible" : ""}`} aria-hidden="true">
+          Menu
+        </span>
       </button>
 
       <Navigation id={menuId} open={open} onNavigate={() => setOpen(false)} />

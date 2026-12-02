@@ -28,7 +28,7 @@
   padding: 0 0 0 var(--pill-pad);
   border: 1px solid rgb(40 30 50 / 9%);
   border-radius: 999px;
-  background: var(--material-paper);
+  background: var(--material-pill-sky);
   color: var(--text-primary);
   font-family: var(--font-family-body);
   white-space: nowrap;
@@ -120,9 +120,9 @@
 
 /* ---------- menu + wax seal ---------- */
 .paper-pill__menu {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: .625rem;
   /* the seal hangs a little past the pill's right end */
   margin-right: calc(var(--seal) * -.16);
   padding: 0;
@@ -132,7 +132,29 @@
   color: inherit;
   cursor: pointer;
 }
-.paper-pill__menu-label { font: var(--font-medium) .94rem var(--font-family-display); }
+
+/* tooltip under the seal: a small white slip, like the active reading slip */
+.paper-pill__tip {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 50%;
+  padding: .25rem .5rem;
+  border-radius: .3125rem;
+  background: var(--color-white);
+  color: var(--text-primary);
+  font: var(--font-medium) .8125rem/1.25 var(--font-family-body);
+  box-shadow: 0 .5px 1px rgb(40 30 50 / 14%), 0 2px 5px rgb(76 58 92 / 8%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -2px);
+  transition: opacity 120ms ease-out, transform 120ms ease-out, visibility 0s linear 120ms;
+}
+.paper-pill__tip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
+}
 .paper-pill__menu:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 4px; }
 
 .wax-seal { position: relative; display: grid; place-items: center; width: var(--seal); height: var(--seal); transition: width var(--motion-productive-long) var(--ease-productive), height var(--motion-productive-long) var(--ease-productive); }
@@ -224,8 +246,7 @@
   --clip-h: 1.8rem;
 }
 .paper-pill.is-slim .paper-pill__wordmark,
-.paper-pill.is-slim .reading-toggle__label,
-.paper-pill.is-slim .paper-pill__menu-label { display: none; }
+.paper-pill.is-slim .reading-toggle__label { display: none; }
 .paper-pill.is-slim .paper-pill__monogram { display: block; }
 
 /* ---------- menu panel ---------- */
@@ -282,7 +303,6 @@
   }
   .paper-pill.is-slim { --pill-h: 2.75rem; --seal: 2.625rem; --pill-gap: .625rem; --pill-pad: .8rem; }
   .reading-toggle__label,
-  .paper-pill__menu-label,
   .reading-toggle__full { display: none; }
   .reading-toggle__short { display: inline; }
   /* phones keep plain paper behind text (AGENTS.md) */
