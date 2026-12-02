@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ProcessSection from "../process/ProcessSection";
 import useMediaQuery from "../../lib/useMediaQuery";
 import HeroPhone from "./HeroPhone";
@@ -25,8 +25,19 @@ export default function Hero({ persona }) {
   const [tops, setTops] = useState({ hiring: 0, building: 0 });
   const pick = (who) => (index) => setTops((current) => ({ ...current, [who]: index }));
 
+  // Motion rests while the hero is off screen.
+  const sectionRef = useRef(null);
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting));
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="hero hero-postcards" aria-label="Introduction">
+    <section ref={sectionRef} className={`hero hero-postcards${offscreen ? " is-offscreen" : ""}`} aria-label="Introduction">
       {phone
         ? <HeroPhone persona={persona} top={tops[persona]} onPick={pick(persona)} />
         : <CardStack shape={wide ? "landscape" : "portrait"} persona={persona} tops={tops} pick={pick} />}
@@ -64,12 +75,26 @@ function CardStack({ shape, persona, tops, pick }) {
   // The reader's card goes last in the DOM so it paints on top.
   const order = PERSONAS.filter((who) => who !== persona).concat(persona);
 
+  // Flipping the reading toggle pulls the bottom card out to the side and
+  // deals it on top (~640ms, silent: the pill's snap is the only sound).
+  // Two alternating class names let the animation restart on every flip.
+  const [flips, setFlips] = useState(0);
+  const [shownFor, setShownFor] = useState(persona);
+  if (shownFor !== persona) {
+    setShownFor(persona);
+    setFlips((count) => count + 1);
+  }
+  const shuffle = (onTop) => {
+    if (flips === 0) return "";
+    return ` is-${onTop ? "rising" : "sinking"}-${flips % 2 ? "a" : "b"}`;
+  };
+
   return (
     <div ref={frameRef} className={`postcard-frame postcard-frame--${shape}`} style={{ height: `${Math.round((height + 56) * scale)}px` }}>
       <div className="postcard-stack" style={{ width: `${width}px`, height: `${height}px`, transform: `translateX(-50%) scale(${scale})` }}>
         <span className="postcard-stack__sheet" aria-hidden="true" />
         {order.map((who) => (
-          <div key={who} className={`postcard-stack__card${who === persona ? " is-top" : " is-under"}`}>
+          <div key={who} className={`postcard-stack__card${who === persona ? " is-top" : " is-under"}${shuffle(who === persona)}`}>
             <Card persona={who} onTop={who === persona} top={tops[who]} onPick={pick(who)} />
           </div>
         ))}

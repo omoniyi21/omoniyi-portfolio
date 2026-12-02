@@ -500,3 +500,111 @@
 .hero-phone__ps .hero-ps__mark { font-size: 28px; }
 .hero-phone__ps .hero-ps__text { font-size: 15px; }
 .hero-phone__secondary { margin-top: 12px; }
+
+/* ==========================================================================
+   MOTION (LaunchKit rules: one easing, arrival plays once, rests after a
+   few cycles, pauses off screen, reduced motion shows the settled frame).
+   The headline never animates.
+   ========================================================================== */
+.hero-postcards { --ease-deal: var(--ease-launch, cubic-bezier(.22, 1, .36, 1)); }
+
+/* arrival: the picture cards are dealt (~120ms apart), the clip closes last */
+@keyframes hero-deal { from { opacity: 0; translate: 14px -34px; rotate: 4deg; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+@keyframes hero-clip-in { 0%, 60% { opacity: 0; translate: 0 -10px; scale: 1.12; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+.picture-stack__blank,
+.picture-stack__under,
+.picture-stack__link { animation: hero-deal 760ms var(--ease-deal) both; }
+.picture-stack__blank { animation-delay: 0ms; }
+.picture-stack__under--back { animation-delay: 80ms; }
+.picture-stack__under--mid { animation-delay: 200ms; }
+.picture-stack__link { animation-delay: 320ms; }
+.picture-stack__clip,
+.picture-stack__note { animation: hero-clip-in 1100ms var(--ease-deal) both; }
+.picture-stack.has-arrived :is(.picture-stack__blank, .picture-stack__under, .picture-stack__link, .picture-stack__clip, .picture-stack__note) { animation: none; }
+
+/* toggle: the bottom card is pulled out to the side and dealt on top */
+.postcard-stack__card { --under-x: 22px; --under-y: 26px; --under-r: 1.6deg; --pull-x: 200px; --pull-y: 40px; }
+.postcard-frame--portrait .postcard-stack__card { --under-x: 14px; --under-y: 18px; --under-r: 1.2deg; --pull-x: 140px; --pull-y: 28px; }
+@keyframes hero-rise {
+  0% { z-index: 1; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
+  45% { z-index: 1; transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); }
+  55% { z-index: 3; }
+  100% { z-index: 3; transform: rotate(-.4deg); }
+}
+@keyframes hero-sink {
+  0% { z-index: 2; transform: rotate(-.4deg); }
+  45% { z-index: 2; transform: translate(-30px, 18px) rotate(-2deg); }
+  100% { z-index: 2; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
+}
+/* the same keyframes under two names, so every flip restarts them */
+@keyframes hero-rise-b { from { z-index: 1; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } 45% { z-index: 1; transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); } 55% { z-index: 3; } to { z-index: 3; transform: rotate(-.4deg); } }
+@keyframes hero-sink-b { from { z-index: 2; transform: rotate(-.4deg); } 45% { z-index: 2; transform: translate(-30px, 18px) rotate(-2deg); } to { z-index: 2; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } }
+.postcard-stack__card.is-rising-a { animation: hero-rise 640ms var(--ease-deal) both; }
+.postcard-stack__card.is-rising-b { animation: hero-rise-b 640ms var(--ease-deal) both; }
+.postcard-stack__card.is-sinking-a { animation: hero-sink 640ms var(--ease-deal) both; }
+.postcard-stack__card.is-sinking-b { animation: hero-sink-b 640ms var(--ease-deal) both; }
+
+/* "placed on the page": the slot starts empty, then the real component
+   drops in with a big soft shadow, overshoots a hair and settles flat */
+@keyframes hero-place {
+  0% { opacity: 0; transform: translate(10px, -22px) scale(1.06) rotate(-2deg); box-shadow: 0 24px 44px rgb(20 30 50 / 30%); }
+  62% { opacity: 1; transform: translateY(1px) scale(.995); box-shadow: 0 2px 5px rgb(20 30 50 / 14%); }
+  100% { opacity: 1; transform: none; box-shadow: 0 1px 2px rgb(20 30 50 / 10%); }
+}
+.placed-slot,
+.placed-piece { position: absolute; pointer-events: none; }
+.placed-piece { background-repeat: no-repeat; animation: hero-place 900ms var(--ease-deal) both; }
+
+/* Sultry Tips: a gummy drop-in (squash, stretch, wobble), and a jelly
+   wiggle on hover, three times, then it rests */
+@keyframes hero-gummy {
+  0% { transform: translateY(-22px) scale(.97, 1.04); }
+  36% { transform: translateY(0) scale(1.12, .86); }
+  52% { transform: scale(.93, 1.08); }
+  68% { transform: scale(1.05, .96); }
+  82% { transform: scale(.98, 1.02); }
+  100% { transform: none; }
+}
+@keyframes hero-jelly {
+  0%, 100% { transform: none; }
+  20% { transform: scale(1.07, .93); }
+  40% { transform: scale(.95, 1.05); }
+  60% { transform: scale(1.03, .97); }
+  80% { transform: scale(.99, 1.01); }
+}
+.card-face--sultry.is-live img { transform-origin: 50% 100%; animation: hero-gummy 950ms cubic-bezier(.3, 1.3, .5, 1) 500ms both; }
+@media (hover: hover) {
+  .picture-stack__top:hover .card-face--sultry.is-live img { animation: hero-jelly 800ms ease-in-out 3; }
+}
+
+/* wedding: each path traces its outline, then fills, center outward */
+@keyframes hero-em-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hero-em-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+.card-face__emblem--live { display: block; aspect-ratio: 1052 / 1495; }
+.card-face__emblem--live svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.card-face__emblem--live path {
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation: hero-em-draw 700ms var(--ease-deal) both, hero-em-fill 600ms ease-out both;
+}
+
+/* illustration: the lamp flickers on (under 3 flashes a second), then a
+   slow glow for two breaths, then it rests */
+@keyframes hero-lamp-on { 0% { opacity: 0; } 14% { opacity: .55; } 24% { opacity: .12; } 40% { opacity: .62; } 52% { opacity: .22; } 72%, 100% { opacity: .78; } }
+@keyframes hero-lamp-glow { 0%, 100% { opacity: .78; } 50% { opacity: .6; } }
+.card-face--visual.is-live .card-face__lamp { animation: hero-lamp-on 1400ms linear 700ms both, hero-lamp-glow 5s ease-in-out 2100ms 2; }
+
+/* the pen link and button transitions already live above */
+
+/* rest while off screen */
+.hero-postcards.is-offscreen *,
+.hero-postcards.is-offscreen *::before,
+.hero-postcards.is-offscreen *::after { animation-play-state: paused !important; }
+
+/* reduced motion: the settled frame, no movement */
+html[data-motion="reduce"] .hero-postcards *,
+html[data-motion="reduce"] .hero-postcards *::before,
+html[data-motion="reduce"] .hero-postcards *::after { animation: none !important; transition: none !important; }
+html[data-motion="reduce"] .card-face__emblem--live path { stroke-dashoffset: 0; fill-opacity: 1; }

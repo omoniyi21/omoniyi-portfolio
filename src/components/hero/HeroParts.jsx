@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../shared/icons/Icon";
 import { useSpaceTransition } from "../shared/spaceTransitionContext";
@@ -169,18 +170,15 @@ export function PostScript({ persona, text, className = "", children }) {
 
 // ---------- picture cards ----------
 
-// One project's face. `size` is the image width hint for srcset.
-export function CardFace({ id, sizes }) {
+// One project's face. On the top card (`live`), it also plays its one
+// arrival moment: product screens get their key components "placed on the
+// page", Sultry Tips drops in like a gummy, the wedding emblem draws itself,
+// the illustration's lamp flickers on. Each plays once per arrival.
+export function CardFace({ id, sizes, live = false }) {
   const work = WORK[id];
-  if (id === "wedding") {
-    return (
-      <span className="card-face card-face--wedding">
-        <img src={work.large} alt={work.alt} className="card-face__emblem" draggable="false" />
-      </span>
-    );
-  }
+  if (id === "wedding") return <WeddingFace work={work} live={live} />;
   return (
-    <span className={`card-face card-face--${id}`}>
+    <span className={`card-face card-face--${id}${live ? " is-live" : ""}`}>
       <img
         src={work.large}
         srcSet={`${work.small} 640w, ${work.large} 1200w`}
@@ -188,6 +186,7 @@ export function CardFace({ id, sizes }) {
         alt={work.alt}
         draggable="false"
       />
+      {live && work.pieces?.map((piece) => <PlacedPiece key={piece.at.join()} piece={piece} image={work.large} />)}
       {id === "visual" && (
         <>
           <span className="card-face__dim" aria-hidden="true" />
@@ -198,16 +197,75 @@ export function CardFace({ id, sizes }) {
   );
 }
 
+const box = ([left, top, width, height]) => ({ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` });
+
+// The slot is a patch in the screen's own color, a touch larger than the
+// component, so the image underneath shows an empty space. The piece is the
+// same image cropped to the component, and drops into the slot.
+function PlacedPiece({ piece, image }) {
+  const [left, top, width, height] = piece.at;
+  return (
+    <>
+      <span className="placed-slot" aria-hidden="true" style={{ ...box(piece.slot), background: piece.fill, borderRadius: piece.radius }} />
+      <span
+        className="placed-piece"
+        aria-hidden="true"
+        style={{
+          ...box(piece.at),
+          borderRadius: piece.radius,
+          backgroundImage: `url(${image})`,
+          backgroundSize: `${(100 / width) * 100}% auto`,
+          backgroundPosition: `${(left / (100 - width)) * 100}% ${(top / (100 - height)) * 100}%`,
+          animationDelay: `${piece.delay}ms`,
+        }}
+      />
+    </>
+  );
+}
+
+// The emblem is the real vector (585 paths). On the top card it's inlined so
+// each path can trace its outline and then fill, from the center outward
+// (the delays live on the paths). It's large, so it loads only when needed;
+// until then, and under other cards, it's a plain image.
+let emblemMarkup = null;
+function WeddingFace({ work, live }) {
+  const [markup, setMarkup] = useState(emblemMarkup);
+  useEffect(() => {
+    if (!live || markup) return undefined;
+    let cancelled = false;
+    import("./wedding-emblem.svg?raw").then((module) => {
+      emblemMarkup = module.default;
+      if (!cancelled) setMarkup(module.default);
+    });
+    return () => { cancelled = true; };
+  }, [live, markup]);
+
+  return (
+    <span className="card-face card-face--wedding">
+      {live && markup
+        ? <span className="card-face__emblem card-face__emblem--live" role="img" aria-label={work.alt} dangerouslySetInnerHTML={{ __html: markup }} />
+        : <img src={work.large} alt={work.alt} className="card-face__emblem" draggable="false" />}
+    </span>
+  );
+}
+
 // The stack of three picture cards. The top one opens its case study; the
 // two under it come forward when you click their edges (or use the arrows).
 // `layout` is "pile" (landscape postcard: tucked under) or "fan" (portrait
 // and phone: spread to the sides).
 export function PictureStack({ order, top, onPick, layout, sizes, className = "" }) {
+  // The cards are dealt once, when the hero first appears. After that,
+  // cards moving around the stack don't re-deal.
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setArrived(true), 1600);
+    return () => clearTimeout(timer);
+  }, []);
   const stack = order.slice(top).concat(order.slice(0, top));
   const [topId, nextId, lastId] = stack;
   const work = WORK[topId];
   return (
-    <div className={`picture-stack picture-stack--${layout} ${className}`.trim()}>
+    <div className={`picture-stack picture-stack--${layout}${arrived ? " has-arrived" : ""} ${className}`.trim()}>
       {layout === "pile" && <span className="picture-stack__blank" aria-hidden="true" />}
       {[lastId, nextId].map((id, i) => (
         <button
@@ -232,7 +290,7 @@ export function PictureStack({ order, top, onPick, layout, sizes, className = ""
           data-track="hero_card_click"
           data-label={work.label}
         >
-          <CardFace key={topId} id={topId} sizes={sizes} />
+          <CardFace key={topId} id={topId} sizes={sizes} live />
           <span className="picture-stack__outline" aria-hidden="true" />
         </Link>
         <PaperClipMark />
