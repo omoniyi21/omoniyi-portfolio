@@ -285,6 +285,8 @@
   .paper-pill__menu-label,
   .reading-toggle__full { display: none; }
   .reading-toggle__short { display: inline; }
+  /* phones keep plain paper behind text (AGENTS.md) */
+  .paper-pill__grain { display: none; }
 }
 @media (max-width: 360px) {
   .paper-pill { --pill-gap: .5rem; --pill-pad: .75rem; --slip-pad: .375rem .5rem; }
