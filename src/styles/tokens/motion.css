@@ -26,6 +26,7 @@
   --ease-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);         /* Carbon expressive standard */
   --ease-typeset: cubic-bezier(0.16, 1, 0.3, 1);              /* Studio: long, calm settle */
   --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);                 /* a hand drawing a line */
+  --ease-launch: cubic-bezier(0.22, 1, 0.36, 1);             /* LaunchKit: quick start, soft landing */
   --ease-hand-placed: linear(0, 0.25 8%, 0.72 22%, 1.02 40%, 1.04 52%, 1.005 72%, 1);  /* soft spring, ~4% overshoot */
 
   /* legacy names, kept so older rules still resolve */

@@ -7,14 +7,19 @@ import ReadingToggle from "./ReadingToggle";
 import PaperTape from "./PaperTape";
 import WaxSeal from "./WaxSeal";
 import useTooltip from "../../../lib/useTooltip";
+import useMediaQuery from "../../../lib/useMediaQuery";
 import wordmark from "../../../assets/branding/marks/omoniyi..svg";
 import monogram from "../../../assets/branding/marks/alimi.svg";
 
 // The header is one strip of paper taped to the page: the wordmark, the
 // homepage's reading-mode toggle, and the menu, sealed with wax.
 // It lies flat until hovered (then it lifts and the tape curls back).
-// Once you scroll down a screen, it slims to the monogram version.
+// Once you scroll down a screen, it slims to the monogram version. On wide
+// screens it also moves to the top-right corner on glass, and the menu
+// unrolls left out of the seal in one row. Tablets in portrait and phones
+// keep the pill centered with the vertical menu.
 const SLIM_AFTER = 0.6; // fraction of the window height
+const CORNER_QUERY = "(min-width: 981px)"; // matches the tablet breakpoint in header.css
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -26,6 +31,16 @@ export default function Header() {
   const tip = useTooltip();
   const { pathname } = useLocation();
   const onHome = pathname === "/";
+  const wide = useMediaQuery(CORNER_QUERY);
+  const corner = slim && wide;
+
+  // The menu changes shape when the pill moves (vertical panel vs one row),
+  // so close it instead of morphing an open menu mid-scroll.
+  const [menuShape, setMenuShape] = useState(corner);
+  if (menuShape !== corner) {
+    setMenuShape(corner);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const handlePointerDown = (event) => {
@@ -76,7 +91,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`paper-pill${slim ? " is-slim" : ""}${open ? " is-open" : ""}${onHome ? " has-toggle" : ""}`}
+      className={`paper-pill${slim ? " is-slim" : ""}${corner ? " is-corner" : ""}${open ? " is-open" : ""}${onHome ? " has-toggle" : ""}`}
     >
       <span className="paper-pill__grain" aria-hidden="true">
         <svg width="100%" height="100%">
@@ -116,9 +131,10 @@ export default function Header() {
       >
         <WaxSeal open={open} />
         {/* Hidden from screen readers: the aria-label already names the button.
-            Not shown while the menu is open, where it would cover the panel. */}
-        <span className={`paper-pill__tip${tip.visible && !open ? " is-visible" : ""}`} aria-hidden="true">
-          Menu
+            "Close" only shows in the corner, where the menu is a row inside the
+            pill; under the vertical panel it would cover the first link. */}
+        <span className={`paper-pill__tip${tip.visible && (!open || corner) ? " is-visible" : ""}`} aria-hidden="true">
+          {open ? "Close" : "Menu"}
         </span>
       </button>
 
