@@ -38,9 +38,10 @@
 .postcard-frame {
   position: relative;
   width: 100%;
-  margin-top: 4.5rem;
+  margin-top: var(--space-20);
+  margin-bottom: var(--space-16);
 }
-.postcard-frame--portrait { margin-top: 3.5rem; }
+.postcard-frame--portrait { margin-top: 3.5rem; margin-bottom: var(--space-12); }
 .postcard-stack {
   position: absolute;
   top: 0;
@@ -411,9 +412,10 @@
 }
 .postcard__message { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 528px; height: 100%; padding-top: 64px; }
 .postcard--landscape .postcard__headline { margin-top: auto; max-width: 510px; font-size: 50px; line-height: 1.04; }
-.postcard--landscape .postcard__subtitle { margin-top: 32px; max-width: 500px; font-size: 18px; line-height: 1.55; }
+.postcard--landscape .postcard__subtitle { margin-top: 32px; max-width: 500px; font-size: 20px; line-height: 1.55; }
 .postcard__actions { display: flex; align-items: center; gap: 32px; margin-top: 40px; }
 .postcard--landscape .postcard__ps { max-width: 510px; margin-top: auto; }
+.postcard--landscape .hero-ps__text { font-size: 18px; }
 
 .postcard--landscape .postcard__stamp { top: 48px; right: 64px; width: 88px; height: 106px; }
 /* her site postmark, overlapping the stamp: only the star and the start of
