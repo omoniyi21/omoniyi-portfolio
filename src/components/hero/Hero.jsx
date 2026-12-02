@@ -9,7 +9,7 @@ import "./hero.css";
 // The hero is a stack of real postcard backs, one per reader. The card for
 // the current reader (the header's reading toggle) is on top; the other one
 // peeks out underneath, with a blank sheet below both.
-//   1024px and up: the landscape card, scaled to fit the width and the screen height
+//   1024px and up: the landscape card, scaled to the width; it may run past the fold
 //   601 to 1023px: the portrait card (tablets held upright)
 //   600px and down: no card, see HeroPhone
 const CARDS = {
@@ -17,6 +17,9 @@ const CARDS = {
   portrait: { width: 744, height: 1064, Card: PortraitPostcard },
 };
 const PERSONAS = ["hiring", "building"];
+// How much of the landscape card (from its top edge) must fit above the
+// fold: down to just under the buttons.
+const FOLD = 600;
 
 export default function Hero({ persona }) {
   const phone = useMediaQuery("(max-width: 600px)");
@@ -51,15 +54,17 @@ function CardStack({ shape, persona, tops, pick }) {
   const frameRef = useRef(null);
   const [scale, setScale] = useState(1);
 
-  // Fit the card to the column, and on landscape screens also to the
-  // window height (minus the header and a margin), so the whole card is in
-  // view. On a phone-sized height it never shrinks below 55%.
+  // Fit the card to the column. On landscape screens it may also run past
+  // the fold: only the top of the card (FOLD px: name, headline, subtitle
+  // and both buttons) has to fit under the header. Fitting the whole card
+  // made it tiny on laptops (about 72%, so 13px body text). On a
+  // phone-sized height it never shrinks below 55%.
   useLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame) return undefined;
     const measure = () => {
       const byWidth = (frame.clientWidth - 24) / width;
-      const byHeight = shape === "landscape" ? (window.innerHeight - 176) / height : Infinity;
+      const byHeight = shape === "landscape" ? (window.innerHeight - 136) / FOLD : Infinity;
       setScale(Math.max(0.55, Math.min(byWidth, byHeight, shape === "portrait" ? 1 : 1.4)));
     };
     measure();
