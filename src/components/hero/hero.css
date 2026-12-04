@@ -500,8 +500,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   flex-direction: column;
   padding: 32px 48px 48px;
 }
-.postcard--portrait .card-paper__stock,
-.postcard-frame--portrait .postcard-stack__sheet .card-paper__stock { background-image: url("../../assets/textures/cardstock-portrait.webp"); background-size: var(--postcard-stock-portrait-size); }
+.postcard--portrait .card-paper__stock { background-image: url("../../assets/textures/cardstock-portrait.webp"); background-size: var(--postcard-stock-portrait-size); }
 .postcard--portrait > :not(.card-paper__sheen, .card-paper__frame, .card-paper__burn, .card-paper__stock, .hero-stamp, .hero-postmark) { position: relative; }
 .postcard--portrait .postcard__stamp { --perf-hole: 2.1px; --perf-edge: 2.4px; --perf-step: 7px; top: 40px; right: 44px; width: 72px; height: 88px; }
 .postcard--portrait .postcard__postmark { --date-size: 7.8px; top: 54px; right: 103px; width: 74px; height: 74px; }
