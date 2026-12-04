@@ -8,6 +8,7 @@
    ========================================================================== */
 
 .hero.hero-postcards {
+  line-height: 1.5;
   position: relative;
   z-index: 1;
   width: 100%;
@@ -397,7 +398,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   position: absolute;
   bottom: -24px;
   left: 26px;
-  padding: 6px 14px 7px;
+  padding: 6px 14px 7px 38px; /* room on the left for the clip that threads through it */
   border-radius: 2px;
   background: var(--postcard-note-paper);
   box-shadow: 0 .5px 0 rgb(40 30 50 / 12%), 0 4px 10px rgb(76 58 92 / 12%);
@@ -409,7 +410,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   pointer-events: none;
 }
 .picture-stack--fan .picture-stack__clip { bottom: -39px; left: 26px; width: 24px; height: 64px; }
-.picture-stack--fan .picture-stack__note { bottom: -22px; left: 20px; padding: 5px 12px 6px; }
+.picture-stack--fan .picture-stack__note { bottom: -22px; left: 20px; padding: 5px 12px 6px 32px; }
 
 .card-face { position: absolute; inset: 0; display: block; }
 .card-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -532,7 +533,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .hero-phone__title { font-size: 11px; font-weight: var(--font-medium); letter-spacing: .2em; text-transform: uppercase; color: #2e2a33; }
 .hero-phone__squiggle { width: 120px; height: 24px; margin: 4px 0 0 -3px; }
 .hero-phone__stack { --fan-x: 52px; --fan-y: 10px; --fan-y-back: 16px; width: 236px; height: 177px; margin: 24px auto 0; }
-.hero-phone__stack .picture-stack__note { left: 16px; font-size: 12px; }
+.hero-phone__stack .picture-stack__note { left: 16px; padding-left: 36px; font-size: 12px; }
 .hero-phone__arrows { gap: 12px; margin-top: 40px; }
 .hero-phone__case { flex: 1; font-size: 11px; font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: #2e2a33; }
 .hero-phone__rule { display: block; height: 1px; margin: 12px 56px 0; background: #d9d0c0; }

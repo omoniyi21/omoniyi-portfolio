@@ -75,7 +75,7 @@ export function HeroPenLink({ action, className = "", track }) {
 export function SeeAllLink({ className = "" }) {
   return (
     <Link to="/work" className={`hero-see-all ${className}`.trim()} data-track="hero_see_all_click">
-      Wish you were there? See all the work
+      wish you were there? see all the work
       <Icon name="arrow-right" size={16} strokeWidth={1.5} className="hero-arrow" />
     </Link>
   );

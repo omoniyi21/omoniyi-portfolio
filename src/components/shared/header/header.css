@@ -64,6 +64,7 @@
 
 /* paper texture: the real cardstock scan, kept inside the pill's rounded shape */
 .paper-pill {
+  line-height: 1.5;
   --header-paper-texture-opacity: .28;
   --header-paper-texture-size: 624px 370px;
 }
