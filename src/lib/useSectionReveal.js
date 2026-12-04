@@ -11,7 +11,7 @@ import { isMotionReduced, onMotionPreferenceChange } from "./motionPreference";
 // Content is fully visible without JS, with reduced motion, and the
 // moment keyboard focus lands inside a section.
 const SECTIONS = {
-  ".rec-quote": ":scope > *",
+  ".vouched": ":scope > *",
   ".process-section": ".process-section__opening, .process-section__grid > li",
   ".personal-effects": ":scope > *",
   ".observations-notebook": ":scope > *",
