@@ -4,12 +4,120 @@ import { recommendations } from "../../data/recommendations";
 import { isMotionReduced } from "../../lib/motionPreference";
 import "./vouched-for.css";
 
-// Recommendations as business cards lying flat on the desk, right after
-// the hero. The cards sit in one row that scrolls sideways. The arrows only
-// exist when some cards are out of view: the row is measured on load and
-// again whenever it changes size, and if everything fits the arrows aren't
-// rendered at all.
-export default function VouchedFor() {
+// Desktop shows the recommendations side by side as business cards.
+// Below that, one shows at a time: swipe (or use the arrows) and it loops,
+// so going past the last one brings back the first.
+const WIDE = "(min-width: 960px)";
+
+function useIsWide() {
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(WIDE).matches);
+  useEffect(() => {
+    const query = window.matchMedia(WIDE);
+    const update = () => setWide(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return wide;
+}
+
+function Recommendation({ rec }) {
+  return (
+    <>
+      <figure className="vouched-card__figure">
+        <figcaption className="vouched-card__from">
+          {/* the ring is a plain stroked ellipse, drawn in CSS */}
+          <span className="vouched-card__mark" aria-hidden="true">
+            <img
+              className="vouched-card__logo"
+              src={rec.logo}
+              alt=""
+              width={rec.logoSize[0]}
+              height={rec.logoSize[1]}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span className="vouched-card__who">
+            <strong className="vouched-card__name">{rec.name}</strong>
+            <span className="vouched-card__role">{rec.title}</span>
+            <span className="vouched-card__role">{rec.relationship}</span>
+          </span>
+        </figcaption>
+        <blockquote className="vouched-card__quote">
+          <p>“{rec.systems}”</p>
+        </blockquote>
+      </figure>
+      <a className="vouched-card__link" href={rec.source} target="_blank" rel="noopener noreferrer">
+        read on Linkedin
+        <span className="vouched-card__sr"> (opens in a new tab)</span>
+        <Icon name="arrow-right" size={16} strokeWidth={1.5} />
+      </a>
+    </>
+  );
+}
+
+function Arrow({ direction, onClick, disabled = false }) {
+  return (
+    <button
+      type="button"
+      className={`vouched__arrow vouched__arrow--${direction < 0 ? "prev" : "next"}`}
+      aria-label={direction < 0 ? "Previous recommendation" : "Next recommendation"}
+      onClick={() => !disabled && onClick()}
+      // aria-disabled, not disabled, so keyboard focus stays on the button
+      aria-disabled={disabled || undefined}
+    >
+      <Icon name={direction < 0 ? "arrow-left" : "arrow-right"} size={16} strokeWidth={1.5} />
+    </button>
+  );
+}
+
+// One at a time, looping. A swipe is a sideways drag of 40px or more;
+// mostly-vertical drags are ignored so the page still scrolls normally.
+function SingleView() {
+  const [index, setIndex] = useState(0);
+  const start = useRef(null);
+  const total = recommendations.length;
+  const rec = recommendations[index];
+  // % (remainder) wraps the count: one past the last is 0, one before 0 is the last.
+  const go = (step) => setIndex((i) => (i + step + total) % total);
+
+  const onPointerDown = (event) => {
+    start.current = { x: event.clientX, y: event.clientY };
+  };
+  const onPointerUp = (event) => {
+    if (!start.current) return;
+    const dx = event.clientX - start.current.x;
+    const dy = event.clientY - start.current.y;
+    start.current = null;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  };
+
+  return (
+    <div className="vouched__single" aria-roledescription="carousel" aria-label="Recommendations">
+      <div
+        className="vouched__swipe"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (start.current = null)}
+      >
+        <div key={rec.name} className="vouched-card vouched-card--single" aria-live="polite">
+          <Recommendation rec={rec} />
+        </div>
+      </div>
+      {/* Swiping needs a tap alternative (WCAG 2.5.1). These loop too. */}
+      {total > 1 && (
+        <div className="vouched__controls">
+          <Arrow direction={-1} onClick={() => go(-1)} />
+          <Arrow direction={1} onClick={() => go(1)} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Side by side. Arrows only exist when some cards are out of view: the
+// row is measured on load and again whenever it changes size.
+function RowView() {
   const trackRef = useRef(null);
   const [overflows, setOverflows] = useState(false);
   const [atStart, setAtStart] = useState(true);
@@ -19,7 +127,6 @@ export default function VouchedFor() {
     const track = trackRef.current;
     if (!track) return;
     // scrollWidth is the whole row, clientWidth is the part you can see.
-    // The 1px allowance absorbs sub-pixel rounding.
     const measure = () => {
       const max = track.scrollWidth - track.clientWidth;
       setOverflows(max > 1);
@@ -36,7 +143,6 @@ export default function VouchedFor() {
     };
   }, []);
 
-  // Move by one card (its width plus the gap between cards).
   const go = (direction) => {
     const track = trackRef.current;
     const card = track?.firstElementChild;
@@ -49,73 +155,34 @@ export default function VouchedFor() {
   };
 
   return (
+    <div className={`vouched__row${overflows ? " vouched__row--scrolls" : ""}`}>
+      {overflows && <Arrow direction={-1} onClick={() => go(-1)} disabled={atStart} />}
+      <ul
+        ref={trackRef}
+        className="vouched__track"
+        tabIndex={overflows ? 0 : undefined}
+        aria-label={overflows ? "Recommendations, scrolls sideways" : undefined}
+      >
+        {recommendations.map((rec) => (
+          <li key={rec.name} className="vouched-card">
+            <Recommendation rec={rec} />
+          </li>
+        ))}
+      </ul>
+      {overflows && <Arrow direction={1} onClick={() => go(1)} disabled={atEnd} />}
+    </div>
+  );
+}
+
+export default function VouchedFor() {
+  const wide = useIsWide();
+  return (
     <section className="vouched" aria-labelledby="vouched-title">
       <header className="vouched__header">
         <h2 id="vouched-title" className="vouched__title">Vouched For</h2>
         <p className="vouched__subtitle">What people said after working with me.</p>
       </header>
-
-      <div className={`vouched__row${overflows ? " vouched__row--scrolls" : ""}`}>
-        {overflows && (
-          <button
-            type="button"
-            className="vouched__arrow vouched__arrow--prev"
-            aria-label="Previous recommendation"
-            onClick={() => !atStart && go(-1)}
-            // aria-disabled, not disabled, so keyboard focus stays on the
-            // button when you reach the end of the row
-            aria-disabled={atStart}
-          >
-            <Icon name="arrow-left" size={16} strokeWidth={1.5} />
-          </button>
-        )}
-
-        <ul
-          ref={trackRef}
-          className="vouched__track"
-          // When cards are out of view, the row itself takes keyboard focus
-          // so arrow keys can scroll it too.
-          tabIndex={overflows ? 0 : undefined}
-          aria-label={overflows ? "Recommendations, scrolls sideways" : undefined}
-        >
-          {recommendations.map((rec) => (
-            <li key={rec.name} className="vouched-card">
-              <figure className="vouched-card__figure">
-                <figcaption className="vouched-card__from">
-                  <span className="vouched-card__mark" aria-hidden="true">
-                    {rec.logo ? <img src={rec.logo} alt="" width="44" height="44" loading="lazy" decoding="async" /> : rec.org?.[0]}
-                  </span>
-                  <span className="vouched-card__who">
-                    <strong className="vouched-card__name">{rec.name}</strong>
-                    <span className="vouched-card__role">{rec.title}</span>
-                    <span className="vouched-card__role">{rec.relationship}</span>
-                  </span>
-                </figcaption>
-                <blockquote className="vouched-card__quote">
-                  <p>“{rec.systems}”</p>
-                </blockquote>
-              </figure>
-              <a className="vouched-card__link" href={rec.source} target="_blank" rel="noopener noreferrer">
-                read on linkedin
-                <span className="vouched-card__sr"> (opens in a new tab)</span>
-                <Icon name="arrow-up-right" size={14} strokeWidth={1.5} />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {overflows && (
-          <button
-            type="button"
-            className="vouched__arrow vouched__arrow--next"
-            aria-label="Next recommendation"
-            onClick={() => !atEnd && go(1)}
-            aria-disabled={atEnd}
-          >
-            <Icon name="arrow-right" size={16} strokeWidth={1.5} />
-          </button>
-        )}
-      </div>
+      {wide ? <RowView /> : <SingleView />}
     </section>
   );
 }
