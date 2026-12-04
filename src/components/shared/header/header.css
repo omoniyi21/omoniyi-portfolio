@@ -11,8 +11,8 @@
   --pill-pad: 1.5rem;
   --wordmark-h: 1.5rem;
   --seal: 3.5rem;
-  --slip-size: .875rem;
-  --slip-pad: .4375rem .875rem;
+  --slip-size: .8125rem;
+  --slip-pad: .4375rem .75rem;
   --clip-h: 2.5rem;
 
   position: fixed;
@@ -52,18 +52,33 @@
     padding var(--motion-productive-long) var(--ease-productive);
 }
 
-/* paper grain (Craft: Noise), kept inside the pill's rounded shape */
+/* wax seal finish */
+:root {
+  --material-seal-sheen: radial-gradient(ellipse at 30% 19%, color-mix(in srgb, var(--color-white) 34%, transparent) 0%, color-mix(in srgb, var(--color-white) 10%, transparent) 17%, transparent 36%);
+  --shadow-seal-body: inset 0 -3px 5px #1e0a2d61, inset 0 2px 3px #ffffff4d, 0 1px 1.5px #28123c59;
+  --shadow-seal-press: inset .2px 1.2px 2px #1e0a2d73, 0 .8px .5px #ffffff3d;
+  --shadow-seal-drip: inset 0 -1px 2px #1e0a2d66;
+  --filter-seal-mark: brightness(0) invert(1) drop-shadow(0 -1px 0 #280f3c80);
+  --filter-seal-close: drop-shadow(0 -1px 0 #280f3c80);
+}
+
+/* paper texture: the real cardstock scan, kept inside the pill's rounded shape */
+.paper-pill {
+  line-height: 1.5;
+  --header-paper-texture-opacity: .28;
+  --header-paper-texture-size: 624px 370px;
+}
 .paper-pill__grain {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   border-radius: inherit;
-  opacity: .09;
+  background: url("../../../assets/textures/cardstock.webp") center / var(--header-paper-texture-size) repeat;
+  opacity: var(--header-paper-texture-opacity);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.paper-pill__grain svg { display: block; }
 
 /* ---------- wordmark ---------- */
 .paper-pill__brand { display: flex; flex: none; align-items: center; border-radius: 6px; }
@@ -78,7 +93,7 @@
   margin-right: .375rem;
   color: var(--text-secondary);
   font-family: var(--font-family-personal);
-  font-size: 1.19rem;
+  font-size: 1.125rem;
   font-weight: var(--font-medium);
   transform: rotate(-3deg);
 }
@@ -95,7 +110,8 @@
   font: inherit;
   font-size: var(--slip-size);
   font-weight: var(--font-medium);
-  line-height: 1.25;
+  letter-spacing: -.005em;
+  line-height: 1.2;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
@@ -175,18 +191,18 @@
   height: 10px;
   border-radius: 50% 45% 55% 50%;
   background: var(--material-seal-drip);
-  box-shadow: inset 0 -1px 2px rgb(30 10 45 / 40%);
+  box-shadow: var(--shadow-seal-drip);
 }
 .wax-seal__body {
   position: absolute;
   inset: 0;
   border-radius: 47% 53% 51% 46% / 52% 44% 56% 48%;
-  background: radial-gradient(circle at 34% 28%, var(--material-seal-light) 0%, var(--material-seal) 46%, var(--material-seal-deep) 100%);
-  box-shadow: inset 0 -3px 5px rgb(30 10 45 / 38%), inset 0 2px 3px rgb(255 255 255 / 30%), 0 1px 1.5px rgb(40 18 60 / 35%);
+  background: var(--material-seal-sheen), radial-gradient(circle at 34% 28%, var(--material-seal-light) 0%, var(--material-seal) 46%, var(--material-seal-deep) 100%);
+  box-shadow: var(--shadow-seal-body);
 }
-.wax-seal__press { position: absolute; inset: 15%; border-radius: 50%; box-shadow: inset 0 1px 2px rgb(30 10 45 / 45%), 0 1px 0 rgb(255 255 255 / 22%); }
-.wax-seal__mark { position: relative; width: 50%; height: auto; opacity: .9; filter: brightness(0) invert(1) drop-shadow(0 -1px 0 rgb(40 15 60 / 50%)); }
-.wax-seal__mark--close { width: 42%; color: var(--color-white); filter: drop-shadow(0 -1px 0 rgb(40 15 60 / 50%)); }
+.wax-seal__press { position: absolute; inset: 15%; border-radius: 48% 52% 49% 51% / 51% 49% 52% 48%; box-shadow: var(--shadow-seal-press); }
+.wax-seal__mark { position: relative; width: 50%; height: auto; opacity: .9; filter: var(--filter-seal-mark); }
+.wax-seal__mark--close { width: 42%; color: var(--color-white); filter: var(--filter-seal-close); }
 
 /* ---------- tape ---------- */
 .paper-tape {
@@ -200,7 +216,6 @@
   transform-origin: left center;
   perspective: 90px;
   pointer-events: none;
-  filter: drop-shadow(0 .5px .4px rgb(90 45 20 / 14%));
 }
 .paper-tape svg { display: block; overflow: visible; }
 .paper-tape__base { position: absolute; top: 0; left: 0; }
@@ -253,10 +268,10 @@
   --slip-size: .8125rem;
   --slip-pad: .25rem .6875rem;
   --clip-h: 1.8rem;
+  --wordmark-h: .9375rem;
 }
-.paper-pill.is-slim .paper-pill__wordmark,
+/* the wordmark stays when the header slims, just smaller */
 .paper-pill.is-slim .reading-toggle__label { display: none; }
-.paper-pill.is-slim .paper-pill__monogram { display: block; }
 
 /* ---------- menu: vertical panel (resting, tablets, phones) ---------- */
 .site-menu { display: none; }
