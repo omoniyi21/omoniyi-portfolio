@@ -7,7 +7,7 @@ import PersonalEffects from "../components/personal-effects/PersonalEffects";
 import Hero from "../components/hero/Hero";
 import WriteMe from "../components/contact/WriteMe";
 import LaunchKitPopup from "../components/popup/LaunchKitPopup";
-import RecommendationQuote from "../components/shared/RecommendationQuote";
+import VouchedFor from "../components/vouched-for/VouchedFor";
 import { usePersona } from "../lib/personaContext";
 
 
@@ -30,7 +30,7 @@ function Home() {
         <Hero persona={persona} />
 
       </div>
-      <RecommendationQuote />
+      <VouchedFor />
       <PersonalEffects>
       </PersonalEffects>
       <ObservationsNotebook />
