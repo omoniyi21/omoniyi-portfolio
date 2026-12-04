@@ -17,10 +17,6 @@ const CARDS = {
   portrait: { width: 744, height: 1064, Card: PortraitPostcard },
 };
 const PERSONAS = ["hiring", "building"];
-// How much of the landscape card (from its top edge) must fit above the
-// fold: down to just under the buttons.
-const FOLD = 600;
-
 export default function Hero({ persona }) {
   const phone = useMediaQuery("(max-width: 600px)");
   const wide = useMediaQuery("(min-width: 1024px)");
@@ -54,18 +50,15 @@ function CardStack({ shape, persona, tops, pick }) {
   const frameRef = useRef(null);
   const [scale, setScale] = useState(1);
 
-  // Fit the card to the column. On landscape screens it may also run past
-  // the fold: only the top of the card (FOLD px: name, headline, subtitle
-  // and both buttons) has to fit under the header. Fitting the whole card
-  // made it tiny on laptops (about 72%, so 13px body text). On a
-  // phone-sized height it never shrinks below 55%.
+  // Fit the card to the column width. The card may run past the fold;
+  // normal scrolling is intentional. It never shrinks below 55% and never
+  // grows past 140% (portrait: 100%).
   useLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame) return undefined;
     const measure = () => {
       const byWidth = (frame.clientWidth - 24) / width;
-      const byHeight = shape === "landscape" ? (window.innerHeight - 136) / FOLD : Infinity;
-      setScale(Math.max(0.55, Math.min(byWidth, byHeight, shape === "portrait" ? 1 : 1.4)));
+      setScale(Math.max(0.55, Math.min(byWidth, shape === "portrait" ? 1 : 1.4)));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -97,7 +90,11 @@ function CardStack({ shape, persona, tops, pick }) {
   return (
     <div ref={frameRef} className={`postcard-frame postcard-frame--${shape}`} style={{ height: `${Math.round((height + 56) * scale)}px` }}>
       <div className="postcard-stack" style={{ width: `${width}px`, height: `${height}px`, transform: `translateX(-50%) scale(${scale})` }}>
-        <span className="postcard-stack__sheet" aria-hidden="true" />
+        <span className="postcard-stack__sheet" aria-hidden="true">
+          <span className="card-paper__sheen" />
+          <span className="card-paper__frame" />
+          <span className="card-paper__stock" />
+        </span>
         {order.map((who) => (
           <div key={who} className={`postcard-stack__card${who === persona ? " is-top" : " is-under"}${shuffle(who === persona)}`}>
             <Card persona={who} onTop={who === persona} top={tops[who]} onPick={pick(who)} />

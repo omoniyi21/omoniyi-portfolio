@@ -93,15 +93,7 @@ export default function Header() {
       ref={headerRef}
       className={`paper-pill${slim ? " is-slim" : ""}${corner ? " is-corner" : ""}${open ? " is-open" : ""}${onHome ? " has-toggle" : ""}`}
     >
-      <span className="paper-pill__grain" aria-hidden="true">
-        <svg width="100%" height="100%">
-          <filter id="paper-pill-grain">
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#paper-pill-grain)" />
-        </svg>
-      </span>
+      <span className="paper-pill__grain" aria-hidden="true" />
       {!slim && <PaperTape radius={radius} />}
 
       <Link className="paper-pill__brand" to="/" aria-label="Omoniyi Alimi, portfolio home">

@@ -52,18 +52,22 @@
     padding var(--motion-productive-long) var(--ease-productive);
 }
 
-/* paper grain (Craft: Noise), kept inside the pill's rounded shape */
+/* paper texture: the real cardstock scan, kept inside the pill's rounded shape */
+.paper-pill {
+  --header-paper-texture-opacity: .28;
+  --header-paper-texture-size: 624px 370px;
+}
 .paper-pill__grain {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   border-radius: inherit;
-  opacity: .09;
+  background: url("../../../assets/textures/cardstock.webp") center / var(--header-paper-texture-size) repeat;
+  opacity: var(--header-paper-texture-opacity);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.paper-pill__grain svg { display: block; }
 
 /* ---------- wordmark ---------- */
 .paper-pill__brand { display: flex; flex: none; align-items: center; border-radius: 6px; }
