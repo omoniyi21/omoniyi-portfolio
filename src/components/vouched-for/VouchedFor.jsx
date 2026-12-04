@@ -2,7 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "../shared/icons/Icon";
 import { recommendations } from "../../data/recommendations";
 import { isMotionReduced } from "../../lib/motionPreference";
+import ring from "./logo-ring.svg";
 import "./vouched-for.css";
+
+// Sets the listed phrases in bold and leaves the rest of the quote as is.
+// Splitting on a pattern with a capture group keeps the matches in the
+// list, at the odd positions.
+function emphasize(text, phrases = []) {
+  if (!phrases.length) return text;
+  const escaped = phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return text.split(new RegExp(`(${escaped.join("|")})`)).map((part, i) =>
+    i % 2 ? <strong key={i}>{part}</strong> : part,
+  );
+}
 
 // Desktop shows the recommendations side by side as business cards.
 // Below that, one shows at a time: swipe (or use the arrows) and it loops,
@@ -25,8 +37,8 @@ function Recommendation({ rec }) {
     <>
       <figure className="vouched-card__figure">
         <figcaption className="vouched-card__from">
-          {/* the ring is a plain stroked ellipse, drawn in CSS */}
           <span className="vouched-card__mark" aria-hidden="true">
+            <img className="vouched-card__ring" src={ring} alt="" width="57" height="55" />
             <img
               className="vouched-card__logo"
               src={rec.logo}
@@ -44,7 +56,7 @@ function Recommendation({ rec }) {
           </span>
         </figcaption>
         <blockquote className="vouched-card__quote">
-          <p>“{rec.systems}”</p>
+          <p>“{emphasize(rec.systems, rec.highlights)}”</p>
         </blockquote>
       </figure>
       <a className="vouched-card__link" href={rec.source} target="_blank" rel="noopener noreferrer">

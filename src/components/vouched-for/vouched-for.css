@@ -1,8 +1,8 @@
 /* Vouched For: recommendations as business cards lying flat on the desk.
    Values follow the Figma frame "recs" (Show Your Work · Editorial files).
-   Two deliberate differences: the names and roles use the site's pen-link
-   ink (#5b4fc9), and the card gets a tight contact shadow instead of the
-   Figma's soft float, so it reads as lying flat. */
+   The card keeps the site's cardstock and sharp corners, with the Figma's
+   border colour and burned edges on top. Names and roles use the pen-link
+   ink (#5b4fc9), and a tight contact shadow keeps the card lying flat. */
 
 .vouched {
   --vouched-gap: clamp(2.5rem, 7vw, 6.5625rem); /* 105px between cards */
@@ -37,9 +37,9 @@
 
 .vouched-card {
   aspect-ratio: 549 / 300;
-  background: #fff;
+  background: #fffdf8 url("../../assets/textures/cardstock.webp") center / 100% 100% no-repeat;
   border: 1px solid #f2decf;
-  border-radius: 10px;
+  border-radius: 3px;
   box-shadow:
     /* the Figma's burned paper edges */
     inset 0 0 96px rgb(236 208 140 / 14%),
@@ -82,11 +82,8 @@
   width: 64px;
 }
 
-/* the ring: a plain 1px ellipse, tilted like the one in Figma */
-.vouched-card__mark::before {
-  border: 1px solid var(--text-primary);
-  border-radius: 50%;
-  content: "";
+/* the brush-stroke ring from Figma, tilted the same -0.8° */
+.vouched-card__ring {
   height: 55px;
   position: absolute;
   rotate: -0.8deg;
@@ -116,20 +113,28 @@
   font: 400 1rem / 1.05 var(--font-family-body);
 }
 
-/* reset the site's default blockquote rule and indent */
+/* The quote and link sit in a quiet indent, lined up with the name
+   (the ring's 64px plus the 1rem gap). Resets the site's blockquote rule. */
+.vouched-card {
+  --vouched-indent: calc(64px + 1rem);
+}
+
 .vouched-card__quote {
   border: 0;
   font-style: normal;
-  margin: 0 0 0 0.8125rem;
+  margin: 0 0 0 var(--vouched-indent);
   padding: 0;
 }
 
+/* regular weight, with the key phrases in bold */
 .vouched-card__quote p {
   color: #000;
-  font: 700 clamp(1.05rem, 1.45vw, 1.25rem) / 1.35 var(--font-family-body);
+  font: 400 clamp(1rem, 1.3vw, 1.125rem) / 1.45 var(--font-family-body);
   margin: 0;
   text-wrap: pretty;
 }
+
+.vouched-card__quote strong { font-weight: 700; }
 
 .vouched-card__link {
   align-items: center;
@@ -138,7 +143,7 @@
   display: inline-flex;
   font: 500 1.0625rem / 1.35 var(--font-family-body);
   gap: 0.5rem;
-  margin-left: 0.8125rem;
+  margin-left: var(--vouched-indent);
   text-decoration: none;
 }
 
@@ -205,6 +210,7 @@
 /* ---------- tablet and phone: one at a time ---------- */
 
 .vouched__single {
+  align-items: center; /* the card and arrows centre under the heading */
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -213,7 +219,10 @@
 }
 
 /* sideways drags come to us; up-and-down drags still scroll the page */
-.vouched__swipe { touch-action: pan-y; }
+.vouched__swipe {
+  touch-action: pan-y;
+  width: 100%;
+}
 
 .vouched__controls {
   display: flex;
@@ -265,8 +274,6 @@
     padding: 0;
   }
 
-  .vouched-card--single .vouched-card__quote,
-  .vouched-card--single .vouched-card__link {
-    margin-left: 0;
-  }
+  /* a smaller indent on phones so the quote keeps its width */
+  .vouched-card--single { --vouched-indent: 1rem; }
 }

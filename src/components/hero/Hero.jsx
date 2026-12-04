@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ProcessSection from "../process/ProcessSection";
+import VouchedFor from "../vouched-for/VouchedFor";
 import useMediaQuery from "../../lib/useMediaQuery";
 import HeroPhone from "./HeroPhone";
 import { LandscapePostcard, PortraitPostcard } from "./Postcards";
@@ -40,7 +41,12 @@ export default function Hero({ persona }) {
       {phone
         ? <HeroPhone persona={persona} top={tops[persona]} onPick={pick(persona)} />
         : <CardStack shape={wide ? "landscape" : "portrait"} persona={persona} tops={tops} pick={pick} />}
+      {/* Recommendations sit before How I Think, except on phones,
+          where they follow it. Rendered in place (not reordered with CSS)
+          so reading and tab order match what's on screen. */}
+      {!phone && <VouchedFor />}
       <ProcessSection />
+      {phone && <VouchedFor />}
     </section>
   );
 }
