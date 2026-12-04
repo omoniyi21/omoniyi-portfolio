@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Icon } from "../shared/icons/Icon";
 import { useSpaceTransition } from "../shared/spaceTransitionContext";
 import { WORK } from "./heroContent";
+import canyonPhoto from "../../assets/images/hero/antelope-canyon-stamp.webp";
 
 // Small pieces shared by the three hero layouts (landscape postcard,
 // portrait postcard, phone).
@@ -24,8 +25,8 @@ function useSpaceClick(to, tone) {
 
 const Arrow = () => <Icon name="arrow-right" size={17} strokeWidth={1.5} className="hero-arrow" />;
 
-// Primary action: an airmail label. Violet and pink stripes, a small
-// "BY AIR" tag. Lifts and straightens on hover, sinks flat when pressed.
+// Primary action: an airmail label. Lilac and peach stripes, a small
+// "BY OTA" tag. Lifts and straightens on hover, sinks flat when pressed.
 export function AirmailLink({ action, block = false, track }) {
   const onClick = useSpaceClick(action.to, action.tone);
   return (
@@ -39,7 +40,7 @@ export function AirmailLink({ action, block = false, track }) {
     >
       <span className="airmail__paper">
         <span className="airmail__label">
-          <span className="airmail__tag" aria-hidden="true">BY<br />AIR</span>
+          <span className="airmail__tag" aria-hidden="true">BY<br />OTA</span>
           {action.label}
           <Arrow />
         </span>
@@ -74,7 +75,7 @@ export function HeroPenLink({ action, className = "", track }) {
 export function SeeAllLink({ className = "" }) {
   return (
     <Link to="/work" className={`hero-see-all ${className}`.trim()} data-track="hero_see_all_click">
-      Wish you were there? See all the work
+      wish you were there? see all the work
       <Icon name="arrow-right" size={16} strokeWidth={1.5} className="hero-arrow" />
     </Link>
   );
@@ -95,33 +96,50 @@ export function Squiggle({ className = "" }) {
 
 // The postage stamp: a flat vector of Antelope Canyon on a plain white
 // perforated edge. Sized by its parent (.hero-stamp sets width/height).
+// The stamp: a vector Antelope Canyon over her own photograph of it. On
+// load the illustration fades up over the photo; hover, focus or a tap
+// lifts the illustration away so the real photo shows. Sized by its parent
+// (.hero-stamp sets width/height).
 export function CanyonStamp({ className = "" }) {
+  const [inspecting, setInspecting] = useState(false);
+  // "is-live" plays the fade-up once on arrival, then comes off so hovering
+  // or tapping later never replays it.
+  const [live, setLive] = useState(true);
   return (
-    <span className={`hero-stamp ${className}`.trim()} aria-hidden="true">
+    <button
+      type="button"
+      className={`hero-stamp${live ? " is-live" : ""}${inspecting ? " is-inspecting" : ""} ${className}`.trim()}
+      aria-label="Inspect Antelope Canyon photograph"
+      aria-pressed={inspecting}
+      onClick={() => setInspecting((on) => !on)}
+    >
       <span className="hero-stamp__inner">
-        <svg viewBox="0 0 80 96" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <rect width="80" height="96" fill="#7A2A5E" />
-          <path d="M34 0 C 36 14, 44 22, 40 40 C 38 48, 46 52, 44 60 L 48 60 C 50 50, 44 44, 48 30 C 52 16, 50 8, 52 0 Z" fill="#9FE6FF" />
-          <path d="M41 42 C 37 56, 31 72, 27 96 L 59 96 C 55 74, 51 58, 47 50 Z" fill="#FFE29A" />
-          <path d="M44 58 C 41 70, 38 82, 36 96 L 50 96 C 49 82, 48 70, 46 58 Z" fill="#FFF4CF" />
-          <path d="M0 0 H34 C 36 14, 44 22, 40 40 C 34 58, 22 72, 26 96 H0 Z" fill="#B23A6E" />
-          <path d="M0 18 C 14 14, 28 22, 34 34 C 30 52, 18 66, 20 96 H0 Z" fill="#FF5C6E" />
-          <path d="M0 40 C 10 36, 22 44, 26 54 C 20 66, 12 78, 14 96 H0 Z" fill="#FF8E4D" />
-          <path d="M0 64 C 8 62, 14 70, 16 78 C 12 84, 8 90, 8 96 H0 Z" fill="#FFC069" />
-          <path d="M52 0 H80 V96 H58 C 54 74, 62 60, 56 48 C 50 38, 54 20, 52 0 Z" fill="#9B2F6A" />
-          <path d="M80 10 C 68 14, 58 26, 60 40 C 66 54, 60 72, 64 96 H80 Z" fill="#FF6E5A" />
-          <path d="M80 34 C 72 38, 66 48, 70 58 C 74 70, 70 84, 72 96 H80 Z" fill="#FFA94A" />
-          <path d="M80 60 C 76 66, 76 80, 78 96 H80 Z" fill="#FFE29A" />
-          <path d="M0 0 H27 C 23 8, 12 13, 0 15 Z" fill="#4B1C5E" />
-          <path d="M80 0 H55 C 60 7, 70 8, 80 5 Z" fill="#4B1C5E" />
-          <g fill="none" stroke="#FFF0DC" strokeOpacity=".55" strokeWidth=".6" strokeLinecap="round">
-            <path d="M2 26 C 14 22, 24 30, 31 40" /><path d="M2 31 C 12 28, 22 35, 28 44" /><path d="M2 50 C 10 47, 18 53, 22 61" /><path d="M2 55 C 9 53, 15 58, 19 65" /><path d="M3 76 C 8 74, 12 79, 13 86" />
-            <path d="M78 20 C 68 24, 62 32, 63 42" /><path d="M78 25 C 70 29, 65 36, 66 45" /><path d="M78 46 C 72 50, 68 58, 70 66" /><path d="M78 51 C 73 55, 70 62, 72 70" /><path d="M79 70 C 77 76, 77 84, 78 90" />
+        <svg viewBox="0 0 80 96" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+          <image href={canyonPhoto} x="0" y="0" width="80" height="96" preserveAspectRatio="xMidYMid slice" />
+          <g className="hero-stamp__vector" onAnimationEnd={() => setLive(false)}>
+            <rect width="80" height="96" fill="var(--canyon-shadow)" />
+            <path d="M34 0 C 36 14, 44 22, 40 40 C 38 48, 46 52, 44 60 L 48 60 C 50 50, 44 44, 48 30 C 52 16, 50 8, 52 0 Z" fill="var(--canyon-sky)" />
+            <path d="M41 42 C 37 56, 31 72, 27 96 L 59 96 C 55 74, 51 58, 47 50 Z" fill="var(--canyon-light)" />
+            <path d="M44 58 C 41 70, 38 82, 36 96 L 50 96 C 49 82, 48 70, 46 58 Z" fill="var(--canyon-sun)" />
+            <path d="M0 0 H34 C 36 14, 44 22, 40 40 C 34 58, 22 72, 26 96 H0 Z" fill="var(--canyon-wall)" />
+            <path d="M0 18 C 14 14, 28 22, 34 34 C 30 52, 18 66, 20 96 H0 Z" fill="var(--canyon-coral)" />
+            <path d="M0 40 C 10 36, 22 44, 26 54 C 20 66, 12 78, 14 96 H0 Z" fill="var(--canyon-orange)" />
+            <path d="M0 64 C 8 62, 14 70, 16 78 C 12 84, 8 90, 8 96 H0 Z" fill="var(--canyon-gold)" />
+            <path d="M52 0 H80 V96 H58 C 54 74, 62 60, 56 48 C 50 38, 54 20, 52 0 Z" fill="var(--canyon-wall-right)" />
+            <path d="M80 10 C 68 14, 58 26, 60 40 C 66 54, 60 72, 64 96 H80 Z" fill="var(--canyon-coral-right)" />
+            <path d="M80 34 C 72 38, 66 48, 70 58 C 74 70, 70 84, 72 96 H80 Z" fill="var(--canyon-orange-right)" />
+            <path d="M80 60 C 76 66, 76 80, 78 96 H80 Z" fill="var(--canyon-light)" />
+            <path d="M0 0 H27 C 23 8, 12 13, 0 15 Z" fill="var(--canyon-deep)" />
+            <path d="M80 0 H55 C 60 7, 70 8, 80 5 Z" fill="var(--canyon-deep)" />
+            <g fill="none" stroke="var(--canyon-contour)" strokeOpacity=".55" strokeWidth=".6" strokeLinecap="round">
+              <path d="M2 26 C 14 22, 24 30, 31 40" /><path d="M2 31 C 12 28, 22 35, 28 44" /><path d="M2 50 C 10 47, 18 53, 22 61" /><path d="M2 55 C 9 53, 15 58, 19 65" /><path d="M3 76 C 8 74, 12 79, 13 86" />
+              <path d="M78 20 C 68 24, 62 32, 63 42" /><path d="M78 25 C 70 29, 65 36, 66 45" /><path d="M78 46 C 72 50, 68 58, 70 66" /><path d="M78 51 C 73 55, 70 62, 72 70" /><path d="M79 70 C 77 76, 77 84, 78 90" />
+            </g>
           </g>
           <text x="5" y="90" className="hero-stamp__az">AZ</text>
         </svg>
       </span>
-    </span>
+    </button>
   );
 }
 
@@ -282,6 +300,7 @@ export function PictureStack({ order, top, onPick, layout, sizes, className = ""
         </button>
       ))}
       <div className="picture-stack__top">
+        <PaperClipBack />
         <Link
           to={work.to}
           className="picture-stack__link"
@@ -302,11 +321,19 @@ export function PictureStack({ order, top, onPick, layout, sizes, className = ""
 
 function PaperClipMark() {
   return (
-    <svg className="picture-stack__clip" viewBox="0 0 18 36" aria-hidden="true" focusable="false">
-      <defs><clipPath id="hero-clip-edge"><rect x="-4" y="-4" width="26" height="16" /></clipPath></defs>
-      <path className="picture-stack__clip-back" d="M6.6 6 V24 a1.3 1.3 0 0 0 2.6 0 V10" clipPath="url(#hero-clip-edge)" />
-      <path className="picture-stack__clip-wire" d="M5 10 V27 a4 4 0 0 0 8 0 V6 a3.2 3.2 0 0 0 -6.4 0" />
-      <path className="picture-stack__clip-shine" d="M5 10 V27 a4 4 0 0 0 8 0 V6 a3.2 3.2 0 0 0 -6.4 0" transform="translate(-.4 -.4)" />
+    <svg className="picture-stack__clip" viewBox="0 0 18 48" aria-hidden="true" focusable="false">
+      <path className="picture-stack__clip-wire" d="M5 39 V6 a4 4 0 0 1 8 0 V30 M13 39 a4 4 0 0 1 -8 0" />
+      <path className="picture-stack__clip-shine" d="M5 39 V6 a4 4 0 0 1 8 0 V30 M13 39 a4 4 0 0 1 -8 0" transform="translate(-.4 -.4)" />
+    </svg>
+  );
+}
+
+// The clip's back leg, drawn behind the photo so the clip reads as threaded
+// through the paper.
+function PaperClipBack() {
+  return (
+    <svg className="picture-stack__clip picture-stack__clip--rear" viewBox="0 0 18 48" aria-hidden="true" focusable="false">
+      <path className="picture-stack__clip-back" d="M13 39 V10" />
     </svg>
   );
 }
