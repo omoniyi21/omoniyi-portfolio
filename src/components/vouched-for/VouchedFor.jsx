@@ -87,6 +87,9 @@ function Arrow({ direction, onClick, disabled = false }) {
 // mostly-vertical drags are ignored so the page still scrolls normally.
 function SingleView() {
   const [index, setIndex] = useState(0);
+  // On phones the arrows stay out of sight until someone touches the
+  // quote (or tabs into the section), so the swipe is the first way in.
+  const [touched, setTouched] = useState(false);
   const start = useRef(null);
   const total = recommendations.length;
   const rec = recommendations[index];
@@ -94,6 +97,7 @@ function SingleView() {
   const go = (step) => setIndex((i) => (i + step + total) % total);
 
   const onPointerDown = (event) => {
+    setTouched(true);
     start.current = { x: event.clientX, y: event.clientY };
   };
   const onPointerUp = (event) => {
@@ -118,7 +122,7 @@ function SingleView() {
       </div>
       {/* Swiping needs a tap alternative (WCAG 2.5.1). These loop too. */}
       {total > 1 && (
-        <div className="vouched__controls">
+        <div className={`vouched__controls${touched ? " is-shown" : ""}`}>
           <Arrow direction={-1} onClick={() => go(-1)} />
           <Arrow direction={1} onClick={() => go(1)} />
         </div>
