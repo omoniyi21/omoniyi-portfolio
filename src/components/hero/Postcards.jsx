@@ -49,7 +49,7 @@ export function LandscapePostcard({ persona, onTop, top, onPick }) {
       <HeroPostmark id={`pm-land-${persona}`} className="postcard__postmark" />
 
       <div className="postcard__address">
-        <p className="postcard__to">{copy.addressee}</p>
+        <Addressee text={copy.addressee} />
         <p className="postcard__see-all"><SeeAllLink /></p>
       </div>
 
@@ -95,10 +95,21 @@ export function PortraitPostcard({ persona, onTop, top, onPick }) {
       <div className="postcard__foot">
         <PostScript persona={persona} text={copy.ps} className="postcard__ps" />
         <div className="postcard__address">
-          <p className="postcard__to">{copy.addressee}</p>
+          <Addressee text={copy.addressee} />
           <p className="postcard__see-all"><SeeAllLink /></p>
         </div>
       </div>
     </article>
+  );
+}
+
+// "To:" is handwritten; the name after it is printed.
+function Addressee({ text }) {
+  const rest = text.replace(/^To:\s*/, "");
+  return (
+    <p className="postcard__to">
+      <span className="postcard__to-label">To:</span>
+      {rest}
+    </p>
   );
 }
