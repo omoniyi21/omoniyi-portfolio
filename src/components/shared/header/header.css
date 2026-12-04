@@ -268,10 +268,10 @@
   --slip-size: .8125rem;
   --slip-pad: .25rem .6875rem;
   --clip-h: 1.8rem;
+  --wordmark-h: .9375rem;
 }
-.paper-pill.is-slim .paper-pill__wordmark,
+/* the wordmark stays when the header slims, just smaller */
 .paper-pill.is-slim .reading-toggle__label { display: none; }
-.paper-pill.is-slim .paper-pill__monogram { display: block; }
 
 /* ---------- menu: vertical panel (resting, tablets, phones) ---------- */
 .site-menu { display: none; }

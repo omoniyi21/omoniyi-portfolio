@@ -14,7 +14,8 @@ import monogram from "../../../assets/branding/marks/alimi.svg";
 // The header is one strip of paper taped to the page: the wordmark, the
 // homepage's reading-mode toggle, and the menu, sealed with wax.
 // It lies flat until hovered (then it lifts and the tape curls back).
-// Once you scroll down a screen, it slims to the monogram version. On wide
+// Once you scroll down a screen, it slims, keeping a smaller wordmark, and
+// the page's graph paper fades out (see body::before in globals.css). On wide
 // screens it also moves to the top-right corner on glass, and the menu
 // unrolls left out of the seal in one row. Tablets in portrait and phones
 // keep the pill centered with the vertical menu.
@@ -75,6 +76,14 @@ export default function Header() {
       window.removeEventListener("resize", check);
     };
   }, []);
+
+  // Tell the page the header has slimmed, so the graph paper can fade out
+  // and the plain paper sheet can settle over it (globals.css).
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.header = slim ? "slim" : "resting";
+    root.style.setProperty("--paper-dissolve", slim ? "1" : "0");
+  }, [slim]);
 
   // The tape's paper impression follows the pill's rounded end, so it
   // needs the pill's real height (it changes with the screen size).
