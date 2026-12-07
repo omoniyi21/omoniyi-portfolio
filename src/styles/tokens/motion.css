@@ -34,7 +34,6 @@
   --motion-normal: var(--motion-productive-long);
   --motion-slow: var(--motion-expressive);
   --ease-standard: var(--ease-productive);
-  --ease-in: var(--ease-productive-exit);
   --ease-out: var(--ease-productive);
   --ease-in-out: var(--ease-expressive);
 }
