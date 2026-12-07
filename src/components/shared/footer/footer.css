@@ -12,7 +12,7 @@
 .site-footer p {
   color: var(--text-secondary);
   font-family: var(--font-family-display);
-  font-size: .73rem;
+  font-size: var(--text-micro);
   font-weight: 700;
   letter-spacing: .16em;
   margin: 0;
@@ -57,7 +57,7 @@
 .site-footer__social a:focus-visible { transform: translateY(-1px); }
 .site-footer__social a:focus-visible { outline: 2px solid var(--color-lavender-500); outline-offset: 3px; }
 
-.site-footer .site-footer__issue p.site-footer__credit { color: var(--text-secondary); font-family: var(--font-family-body); font-size: .68rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; margin-top: .45rem; text-transform: none; }
+.site-footer .site-footer__issue p.site-footer__credit { color: var(--text-secondary); font-family: var(--font-family-body); font-size: var(--text-micro); font-weight: 400; letter-spacing: 0; line-height: 1.4; margin-top: .45rem; text-transform: none; }
 .site-footer__credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* The sleeping illustration mirrors the location info, but on the right. */
@@ -72,7 +72,7 @@
 .site-footer__trail {
   color: var(--color-lavender-500);
   font-family: var(--font-family-display);
-  font-size: .62rem;
+  font-size: var(--text-micro);
   letter-spacing: .15em;
   opacity: .72;
   position: absolute;
@@ -97,7 +97,7 @@
   .site-footer__issue { position: static; transform: none; }
   .site-footer__stardust { position: static; width: 100%; align-self: end; }
   .site-footer__trail { display: none; }
-  .site-footer p { font-size: .6rem; letter-spacing: .12em; }
+  .site-footer p { font-size: var(--text-micro); letter-spacing: .12em; }
 }
 
-.site-footer__motion { margin-top: .4rem; min-height: 32px; font-size: .6rem; }
+.site-footer__motion { margin-top: .4rem; min-height: 32px; font-size: var(--text-micro); }

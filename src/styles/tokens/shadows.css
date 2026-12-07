@@ -1,15 +1,22 @@
 /* ==========================================================================
    SHADOWS
-   One shadow color: the plum tint in scales.css, at 6, 10, 16 and 22%.
-   sheet: paper lying flat. folder: paper lifted, on hover or when open.
+   Four levels, all in the plum shadow tint from scales.css.
+   sheet:  sheets and cards lying flat.
+   drift:  the offset under a folder body.
+   folder: folders standing up, the SD draft sheet, cards lifted on hover.
+   deep:   the open folder on top. Once per view.
    ========================================================================== */
 
 :root {
   --shadow-sheet:
-    0 1px 2px var(--shadow-tint-6),
-    0 12px 32px var(--shadow-tint-10);
+    0 1px 3px var(--shadow-tint-10),
+    0 1px 2px var(--shadow-tint-6);
+
+  --shadow-drift: 4px 6px 16px var(--shadow-tint-6);
 
   --shadow-folder:
-    0 2px 4px var(--shadow-tint-6),
-    0 18px 42px var(--shadow-tint-16);
+    0 12px 32px -4px var(--shadow-tint-10),
+    0 2px 4px var(--shadow-tint-6);
+
+  --shadow-deep: 0 4px 20px rgb(76 58 92 / 58%);
 }

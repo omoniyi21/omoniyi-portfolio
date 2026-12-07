@@ -12,7 +12,7 @@
 .observation-card h2 { font: 700 clamp(2.5rem, 5.6vw, 5.8rem)/.92 var(--font-family-display); letter-spacing: -.022em; margin: 0; max-width: 15ch; }
 .observation-card__excerpt { color: var(--text-secondary); font: 400 clamp(1rem, 1.5vw, 1.25rem)/1.45 var(--font-family-body); margin: 1.5rem 0 0; max-width: 48ch; }
 .observation-card__footer { border-top: 1px solid rgb(34 30 44 / 15%); padding-top: 1rem; }
-.observation-card__footer span:last-child { color: var(--text-pink); font-size: 1.2rem; }
+.observation-card__footer span:last-child { color: var(--text-pink); font-size: var(--text-body-lg); }
 
 /* Post pages: the Work page's plain paper ground, with the 404 page's soft
    lavender/pink light burst behind the article. */
@@ -26,7 +26,7 @@
 }
 .observation-post > * { position: relative; z-index: 1; }
 .observation-post__masthead { align-items: center; border-top: 1px solid rgb(37 31 42 / 15%); display: flex; font: 700 .68rem/1 var(--font-family-display); justify-content: space-between; letter-spacing: .18em; padding: 1rem .25rem 1.65rem; text-transform: uppercase; }
-.observation-post__masthead .pen-link { letter-spacing: 0; text-transform: none; font-size: 1.3rem; }
+.observation-post__masthead .pen-link { letter-spacing: 0; text-transform: none; font-size: var(--text-body-lg); }
 .observation-post__masthead > span { color: var(--text-secondary); }
 .observation-post article { background: linear-gradient(138deg, var(--glass-70), rgb(255 247 223 / 35%)); border: 1px solid rgb(255 255 255 / 80%); border-radius: var(--radius-2xl); box-shadow: 0 24px 55px var(--shadow-tint-10), inset 0 1px var(--glass-90); margin: 0 auto; max-width: 1200px; overflow: hidden; padding: clamp(1.4rem, 4vw, 4.5rem); position: relative; }
 .observation-post article > * { position: relative; z-index: 1; }
@@ -44,7 +44,7 @@
 .observation-post__paragraph:nth-child(2) p, .observation-post__paragraph:nth-child(5) p, .observation-post__paragraph:nth-child(15) p, .observation-post__paragraph:nth-child(28) p, .observation-post__paragraph:nth-child(40) p, .observation-post__paragraph:nth-child(47) p { font: 500 1.32rem/1.25 var(--font-family-display); letter-spacing: -.012em; }
 .observation-post__paragraph aside { border-left: 2px solid var(--accent-pink); color: var(--text-secondary); font: 500 1.05rem/1.2 var(--font-family-personal); margin: 1.25rem -2rem 1.4rem 1rem; padding: .3rem 0 .3rem 1rem; transform: rotate(-2deg); }
 .observation-post__footer { align-items: center; border-top: 1px solid rgb(34 30 44 / 15%); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font: 700 .64rem/1 var(--font-family-display); justify-content: space-between; letter-spacing: .16em; margin-top: 3.5rem; padding-top: 1.25rem; text-transform: uppercase; }
-.observation-post__footer-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }.observation-post__footer .pen-link { letter-spacing: 0; text-transform: none; font-size: 1.3rem; }.observation-post__header h1:focus { outline: none; }.observation-post__header h1:focus-visible { outline: 2px solid var(--color-lavender-500); outline-offset: 6px; border-radius: var(--radius-sm); }
+.observation-post__footer-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }.observation-post__footer .pen-link { letter-spacing: 0; text-transform: none; font-size: var(--text-body-lg); }.observation-post__header h1:focus { outline: none; }.observation-post__header h1:focus-visible { outline: 2px solid var(--color-lavender-500); outline-offset: 6px; border-radius: var(--radius-sm); }
 
 /* A compact subscribe prompt at the end of every post — the same Beehiiv
    embed used on the homepage Observations bar, restyled to sit quietly

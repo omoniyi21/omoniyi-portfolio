@@ -48,7 +48,7 @@
 .notebook-small { display:block; padding:1.5rem; background:var(--color-peach-50) url('../../assets/textures/paper-grain.svg'); box-shadow:2px 5px 8px var(--shadow-tint-10); color:inherit; transform:rotate(1deg); text-decoration:none; }
 .notebook-small:nth-child(2) { transform:rotate(-1.5deg); background-color:var(--color-lavender-200); }
 .notebook-small h3 { font:500 1.6rem/1.15 var(--font-family-display); letter-spacing:-.012em; margin:1rem 0; }
-.notebook-small > span:last-child { font-size:.8rem; }
+.notebook-small > span:last-child { font-size:var(--text-micro); }
 .notebook-bottom { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; margin-top:3rem; border-top:1px solid #4c365d30; padding-top:1.5rem; }
 .notebook-bottom > span { font:400 1.5rem/1.2 var(--font-family-personal); }
 .notebook-bottom a { color:inherit; font:700 .85rem/1.5 var(--font-family-display); text-decoration:underline; text-underline-offset:5px; }
@@ -140,7 +140,7 @@
  .notebook-cover { --paper-rest:-1deg; }
 }
 @media(max-width:380px) {
- .notebook-latest-label { font-size:.65rem; padding:1rem; letter-spacing:.05em; }
+ .notebook-latest-label { font-size:var(--text-micro); padding:1rem; letter-spacing:.05em; }
  .notebook-cover .notebook-cover__excerpt { padding:1rem; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -148,15 +148,15 @@
  .notebook-cover:hover, .notebook-signup:hover, .notebook-small:hover, .notebook-cover:focus-within, .notebook-small:focus-visible { transform:rotate(var(--paper-rest)); }
 }
 
-.notebook-latest-label { display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:10.75rem; min-height:3.2rem; padding:.75rem 1rem; font-size:.6rem; letter-spacing:.07em; text-align:center; }
+.notebook-latest-label { display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:10.75rem; min-height:3.2rem; padding:.75rem 1rem; font-size:var(--text-micro); letter-spacing:.07em; text-align:center; }
 @media(max-width:380px) {
- .notebook-latest-label { width:10rem; font-size:.58rem; padding:.75rem .9rem; }
+ .notebook-latest-label { width:10rem; font-size:var(--text-micro); padding:.75rem .9rem; }
 }
 
 .notebook-masthead { align-items:center; flex-wrap:wrap; }
 .notebook-masthead__meta { display:flex; align-items:center; gap:.85rem; color:var(--text-secondary); font:700 .75rem/1.5 var(--font-family-body); letter-spacing:.19em; text-transform:uppercase; }
-.notebook-masthead__meta > span:last-child { color:var(--color-lavender-500); font-size:1rem; letter-spacing:0; }
-@media(max-width:560px) { .notebook-masthead__meta { font-size:.65rem; gap:.65rem; letter-spacing:.12em; } }
+.notebook-masthead__meta > span:last-child { color:var(--color-lavender-500); font-size:var(--text-body-sm); letter-spacing:0; }
+@media(max-width:560px) { .notebook-masthead__meta { font-size:var(--text-micro); gap:.65rem; letter-spacing:.12em; } }
 
 /* Paper posts float on the page; only the signup invitation has a card. */
 .observations-notebook .notebook-page{background:none;border:0;box-shadow:none;border-radius:0;margin:1rem 0;padding:1.5rem 1rem}

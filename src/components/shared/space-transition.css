@@ -44,9 +44,9 @@
 .space-curtain__character > img { width: 160px; height: 160px; object-fit: contain; }
 .space-curtain__character--portfolio { animation: space-float 1300ms 360ms ease-in-out both; }
 .space-curtain__character--ui > svg { width: 130px; height: 160px; }
-.space-curtain__spark { position: absolute; font-size: 23px; animation: space-spark 900ms 450ms ease-in-out both; }
+.space-curtain__spark { position: absolute; font-size: var(--text-h4); animation: space-spark 900ms 450ms ease-in-out both; }
 .space-curtain__spark--one { top: 34px; left: -18px; }
-.space-curtain__spark--two { right: -14px; top: 80px; font-size: 15px; animation-delay: 650ms; }
+.space-curtain__spark--two { right: -14px; top: 80px; font-size: var(--text-caption); animation-delay: 650ms; }
 .space-curtain__typing { position: relative; width: 100%; }
 .space-curtain__lettering { animation: space-type 640ms 380ms steps(12, end) both; }
 .space-curtain__typing--ui .space-curtain__lettering { animation-timing-function: steps(9, end); }
@@ -77,7 +77,7 @@
 .space-curtain__stage > .space-mark--studio > .studio-eye { display: none; }
 .space-curtain__stage .space-mark__studio-words { align-items: center; gap: 10px; }
 .space-curtain__stage .space-mark__studio-name { font-size: clamp(42px, 10vw, 56px); }
-.space-curtain__stage .space-mark__studio-label { font-size: 11px; }
+.space-curtain__stage .space-mark__studio-label { font-size: var(--text-micro); }
 @keyframes space-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes space-cursor-travel { from { left: 0; } to { left: calc(100% + 6px); } }
 @keyframes space-cursor-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }

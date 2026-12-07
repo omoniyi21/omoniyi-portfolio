@@ -46,7 +46,7 @@
 }
 .space-mark__studio-label {
   font-family: var(--font-family-display);
-  font-size: 9px;
+  font-size: var(--text-micro);
   font-weight: 700;
   letter-spacing: 0.28em;
   text-transform: uppercase;

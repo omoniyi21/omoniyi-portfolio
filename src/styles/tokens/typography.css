@@ -16,33 +16,51 @@
     --font-semibold: 600;
     --font-bold: 700;
   
-    /* Display */
-  
-    --text-display-xl: 5rem;
-    --text-display-lg: 4rem;
-  
-    /* Headings */
-  
-    --text-h1: clamp(3.8rem,5vw,5.8rem);
-    --text-h2: 2.25rem;
-    --text-h3: 1.75rem;
-    --text-h4: 1.375rem;
-  
-    /* Body */
-  
-    --text-body-lg: 1.25rem;
-    --text-body: 1.125rem;
-    --text-body-xs: .72rem;
-  
-    /* Caption */
-  
-    --text-caption: 0.875rem;
-  
+    /* Sizes. Fluid ones run from a 400px screen to a 1440px one.
+       12px is the floor: nothing smaller. */
+
+    /* Display · Newsreader 400 · 1.1 */
+
+    --text-display-xl: clamp(3rem, 2.231rem + 3.077vw, 5rem);       /* 48 to 80 · page titles */
+    --text-display-lg: clamp(2.5rem, 1.923rem + 2.308vw, 4rem);     /* 40 to 64 · section headings, page h1 */
+
+    /* Headings · h2 and h3 Newsreader 500, h4 Satoshi 500 · 1.2 */
+
+    --text-h1: var(--text-display-lg);
+    --text-h2: clamp(1.75rem, 1.558rem + 0.769vw, 2.25rem);         /* 28 to 36 · project titles */
+    --text-h3: clamp(1.375rem, 1.231rem + 0.577vw, 1.75rem);        /* 22 to 28 · card titles */
+    --text-h4: 1.375rem;                                            /* 22 · small headings */
+
+    /* Body · Satoshi 400 · 1.6 */
+
+    --text-body-lg: 1.25rem;     /* 20 · intros, pull quotes */
+    --text-body: 1.125rem;       /* 18 · default body */
+    --text-body-sm: 1rem;        /* 16 · panels, links */
+
+    /* Small · Satoshi 500 · 1.4 */
+
+    --text-caption: 0.875rem;    /* 14 · captions, eyebrows, tab labels */
+    --text-micro: 0.75rem;       /* 12 · kickers, stamps. The floor */
+
+    /* Notes · Caveat */
+
+    --text-note-lg: 1.375rem;    /* 22 · 700 · names on cards */
+    --text-note-md: 1.125rem;    /* 18 · 400 · margin notes */
+    --text-note-sm: 1rem;        /* 16 · 400 · captions on sketches */
+
+    /* Special cases. Nothing else steps off the scale. */
+
+    --text-editorial-heading: clamp(3.5rem, 2.538rem + 3.846vw, 6rem);  /* 56 to 96 · Show Your Work only */
+    --text-note-xl: 2rem;                                               /* 32 · Caveat 700 · folder titles */
+
     /* Line Heights */
-  
+
+    --leading-display: 1.1;
+    --leading-editorial: 1.05;
     --leading-heading: 1.2;
     --leading-body: 1.6;
-  
+    --leading-caption: 1.4;
+
     /* Letter Spacing */
   
     --tracking-tight: -0.04em;
