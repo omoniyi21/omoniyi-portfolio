@@ -75,9 +75,7 @@ export default function ProcessSection() {
     <section className="process-section" aria-labelledby="process-title">
       <div className="process-section__opening">
       <header className="process-section__head">
-        <p className="process-section__eyebrow">
-          <span>How I Think</span>
-        </p>
+        
         <h2 id="process-title">Five steps, one way of thinking.</h2>
         <p className="process-section__intro">
           The problem changes every time. How I work through it doesn’t.

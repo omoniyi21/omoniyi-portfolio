@@ -24,10 +24,7 @@ test('AI star glyphs stay out of Portfolio eyebrow, kicker and metadata labels',
     assert.equal(source.includes('✦'), false, `${file} still contains an AI star glyph`);
   }
 
-  const writeMe = readFileSync('src/components/contact/WriteMe.jsx', 'utf8');
-  const metadata = writeMe.match(/<div className="write-me__meta">[\s\S]*?<\/div>/)?.[0];
-  assert.ok(metadata, 'Write me metadata label is missing');
-  assert.equal(metadata.includes('✦'), false, 'Write me metadata still contains an AI star glyph');
+
 });
 
 test('Observations uses two columns and collapses to one column on phones', () => {

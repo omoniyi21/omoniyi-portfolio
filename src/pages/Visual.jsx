@@ -56,7 +56,7 @@ export default function Visual() {
         <div className="visual-hero__stack" aria-hidden="true">
           {["visual-breakfast-lettering", "visual-facades", "sultry-hero"].map(name => <img key={name} src={src(name)} alt="" decoding="async" />)}
         </div>
-        <p className="visual-kicker">Visual &amp; illustration</p>
+        
         <h1>{visualWork.title}</h1>
         <p className="visual-hero__summary">{visualWork.summary}</p>
         <nav className="visual-hero__jump" aria-label="Sections">
@@ -69,7 +69,7 @@ export default function Visual() {
       {visualWork.groups.map((group, i) => (
         <section className="visual-group" id={`visual-${i + 1}`} key={group.label} aria-labelledby={`visual-heading-${i}`}>
           <div className="visual-group__intro">
-            <p className="visual-kicker">{String(i + 1).padStart(2, "0")} / {group.label}</p>
+            
             <h2 id={`visual-heading-${i}`}>{group.note}</h2>
           </div>
           <div className={`visual-grid${group.pieces.length === 1 ? " visual-grid--single" : ""}`}>
@@ -79,7 +79,7 @@ export default function Visual() {
       ))}
 
       <section className="visual-outro" aria-labelledby="visual-outro-heading">
-        <p className="visual-kicker">What carries over</p>
+        
         <h2 id="visual-outro-heading">
           The same instincts run through the product work: hierarchy, restraint, and one idea you can read at a glance.
         </h2>

@@ -7,13 +7,13 @@ import { Icon } from "../components/shared/icons/Icon";
 export default function About() {
   return (
     <main className="about-page">
-      <div className="about-page__masthead"><span><b>03</b> Design dossier (About)</span><span>Field notes · vol. 02</span></div>
+      
       <article className="about-dossier">
-        <header className="about-dossier__header"><span>About / Omoniyi Alimi</span><span>Issue 02 · 009</span></header>
+        
         <section className="about-dossier__lead">
           <div className="about-dossier__intro">
             <h1>I spend a lot<br />of time trying<br />to understand<br />how things work.</h1>
-            <p className="about-dossier__kicker">Products, systems, stories,<br />and everything in between.</p>
+            
             <h2>Hi, I’m Omoniyi.</h2>
             <p>For more than nine years, I’ve partnered with government agencies, healthcare organizations, and enterprise teams to modernize legacy systems and make people’s work a little easier.</p>
             <p>I’m drawn to complicated environments with a lot of moving parts. I ask questions, listen closely, and look beneath the obvious problem. I map how people, information, decisions, and constraints relate. Then I connect the pieces into something coherent.</p>
@@ -26,7 +26,7 @@ export default function About() {
             <p>My thoughts rarely move in a straight line. One question opens ten more. A movie reminds me of a book. A city changes how I think about home. A beautifully designed object makes me wonder why some things simply feel right.</p>
             <p className="about-dossier__closing">That’s probably why product design fits me so well.</p>
             <section className="about-dossier__beyond-story">
-            <p className="about-dossier__eyebrow">Beyond the work</p>
+            
             <h2>The worlds beyond work</h2>
             <p>I appreciate things that feel intentional. A beautifully designed chair. An interesting building. A great pair of books. A home that makes people want to stay. A product that quietly solves a problem without asking for attention.</p>
             <p>There’s also a good chance I’m watching something. Right now, I’m completely invested in FROM and always down to trade theories. One of my favorite recent watches is I Love Boosters. I love stories that stay with you.</p>

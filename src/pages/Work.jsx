@@ -32,15 +32,11 @@ export default function Work() {
   return (
     <main className="work-page">
       <section className="work-page__header">
-        <p>Selected work / {String(PRODUCT_COUNT).padStart(2, '0')}</p>
         <h1>Systems made <em>navigable.</em></h1>
         <p>I design digital products that make complex work feel clear, useful, and human, and the design systems that keep them consistent.</p>
       </section>
       {groups.map(group => (
         <section key={group.key} className={`work-group work-group--${group.key}`} aria-label={group.key === 'product' ? 'Product case studies' : 'Studio and self-initiated work'}>
-          {group.key === 'studio' && (
-            <p className="work-group__label">Also / Studio &amp; self-initiated / {String(group.studies.length).padStart(2, '0')}</p>
-          )}
           <div className={`work-bento${group.key === 'studio' ? ' work-bento--studio' : ''}`}>
             {group.studies.map((s, n) => {
               const i = group.offset + n;

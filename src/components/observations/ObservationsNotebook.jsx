@@ -20,7 +20,7 @@ function SignupNote() {
   return <aside className="notebook-signup" aria-label="Get the next Observation">
     <div className="notebook-signup__main">
       <div className="notebook-signup__top">
-        <p className="notebook-label">A note for you</p>
+        
         <h3>Let me send you<br />the next one?</h3>
         <p className="notebook-signup__desc">Design, culture, things I’m building, and whatever has my attention this week.</p>
       </div>
@@ -35,10 +35,10 @@ function SignupNote() {
 export default function ObservationsNotebook() {
   const [latest, ...recent] = getPublishedObservations().slice(0, 3);
   return <section className="observations-notebook" id="observations" aria-labelledby="notebook-title">
-    <header className="notebook-masthead"><div className="notebook-masthead__meta"><span>02</span><span>From my notebook</span></div></header>
+    
     <div className="notebook-page">
       <div className="notebook-top">
-        <header className="notebook-heading"><p className="notebook-label">Notes on design & being a person</p><h2 id="notebook-title">Observations</h2><p>Things I notice. Things I’m still figuring out.</p><Button appearance="portfolio" variant="secondary" className="notebook-heading__all" to="/observations">See all Observations</Button></header>
+        <header className="notebook-heading"><h2 id="notebook-title">Observations</h2><p>Things I notice. Things I’m still figuring out.</p><Button appearance="portfolio" variant="secondary" className="notebook-heading__all" to="/observations">See all Observations</Button></header>
         <SignupNote />
       </div>
       <div className="notebook-composition">
@@ -53,7 +53,7 @@ export default function ObservationsNotebook() {
             <Artifact src={CreamPaper} box="148 80 505 640" className="notebook-cover__paper" />
             <Artifact src={Tape} box="80 138 640 243" className="notebook-tape" />
             <Link to={`/observations/${latest.slug}`}>
-              <span className="notebook-latest-label">Latest Observation</span>
+              
               <div className="notebook-cover__meta"><span>OBS. {latest.number}</span><span className="topic-mark">{topicIcon(latest.category) && <Icon name={topicIcon(latest.category)} size={17} />}{latest.category}</span></div>
               <h3>{latest.title}</h3>
               {latest.image && <img loading="lazy" decoding="async" className="notebook-cover__image" src={latest.image} alt={latest.imageAlt || ""} />}

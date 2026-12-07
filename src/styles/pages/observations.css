@@ -1,7 +1,6 @@
 /* Observations: a small editorial archive, kept inside the paper-and-grid system. */
 .observations-page__hero { margin: 0 auto; position: relative; }
 .observation-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin: 0 auto 5rem; max-width: 1040px; }
-.observation-index__kicker { color: var(--text-pink); font: 700 .67rem/1 var(--font-family-display); grid-column: 1 / -1; letter-spacing: .19em; margin: 0; text-transform: uppercase; }
 .observation-card { background: var(--glass-brand); border: 1px solid var(--glass-edge); border-radius: var(--radius-xl); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: 0 20px 45px var(--shadow-tint-10), inset 0 1px var(--glass-90); color: var(--text-primary); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 36rem; overflow: hidden; padding: clamp(1.25rem, 2.5vw, 2rem); position: relative; text-decoration: none; transition: transform var(--motion-productive-long) ease, box-shadow var(--motion-productive-long) ease; }
 .observation-card:hover, .observation-card:focus-visible { box-shadow: 0 25px 55px var(--shadow-tint-16), inset 0 1px var(--glass-90); outline: none; transform: translateY(-5px); }
 .observation-card__topline, .observation-card__footer { align-items: center; display: flex; font: 700 .66rem/1 var(--font-family-display); justify-content: space-between; letter-spacing: .18em; position: relative; text-transform: uppercase; }

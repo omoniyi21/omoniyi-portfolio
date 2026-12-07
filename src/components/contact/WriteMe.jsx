@@ -10,10 +10,7 @@ export default function WriteMe() {
   return (
     <section className="write-me" id="contact" aria-labelledby="write-me-title">
       <div className="write-me__intro">
-        <div className="write-me__meta">
-          <span>03</span>
-          <span>Write me</span>
-        </div>
+        
         <div className="write-me__heading">
           <h2 id="write-me-title">Let’s chat!</h2>
           <div className="write-me__stardust-side">

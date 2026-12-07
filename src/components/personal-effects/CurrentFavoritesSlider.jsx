@@ -18,14 +18,14 @@ import { Icon } from "../shared/icons/Icon";
 // still lands on the same blank area of each photo, just scaled up for a
 // single, larger, standalone slide instead of a small collage slot.
 const artifacts = [
-  { key: "reading", src: ReadingPaper, rotation: -3, contentRotation: 3, inset: "29% 14% 14% 18%", eyebrow: "Currently reading", title: "The Artist’s Way", detail: "Julia Cameron" },
-  { key: "watching", src: WatchingPaper, rotation: 0, contentRotation: 0, inset: "18% 9% 10% 9%", eyebrow: "Currently watching", title: "FROM + Furious", detail: "On MGM+ and Hulu" },
-  { key: "movie", src: MovieTicket, rotation: 4, contentRotation: 0, inset: "20% 16% 17% 14%", eyebrow: "Current movie obsession", title: "If I Go Will They Miss Me", detail: "The movie that lives in my head rent free." },
-  { key: "scent", src: ScentPaper, rotation: -1, contentRotation: 1, inset: "17% 29% 16% 16%", eyebrow: "Current scent", title: "Ode to Dullness", detail: "Juliette Has a Gun · woody, musky, warm" },
-  { key: "ritual", src: RitualPaper, rotation: 0, contentRotation: 0, inset: "17% 15% 12% 15%", eyebrow: "Current ritual", title: "Coffee with honey, a little salt", detail: "Then walking the dogs.", light: true },
-  { key: "thought", src: ThoughtPaper, rotation: -2, contentRotation: 2, inset: "25% 15% 18% 15%", eyebrow: "Current thought", title: "Design should feel inevitable.", detail: "" },
-  { key: "podcast", src: Podcast, rotation: 2, contentRotation: -2, inset: "20% 12% 15% 12%", eyebrow: "Podcast rec", title: "Good Noticings", detail: "with Ashley & Claire" },
-  { key: "playlist", src: Playlist, rotation: 4, contentRotation: -4, inset: "16% 14% 12% 14%", eyebrow: "On repeat", title: "Julia Wolf · Sade · Asake", detail: "In My Room · By Your Side · MBHC", light: true },
+  { key: "reading", src: ReadingPaper, rotation: -3, contentRotation: 3, inset: "29% 14% 14% 18%", title: "The Artist’s Way", detail: "Julia Cameron" },
+  { key: "watching", src: WatchingPaper, rotation: 0, contentRotation: 0, inset: "18% 9% 10% 9%", title: "FROM + Furious", detail: "On MGM+ and Hulu" },
+  { key: "movie", src: MovieTicket, rotation: 4, contentRotation: 0, inset: "20% 16% 17% 14%", title: "If I Go Will They Miss Me", detail: "The movie that lives in my head rent free." },
+  { key: "scent", src: ScentPaper, rotation: -1, contentRotation: 1, inset: "17% 29% 16% 16%", title: "Ode to Dullness", detail: "Juliette Has a Gun · woody, musky, warm" },
+  { key: "ritual", src: RitualPaper, rotation: 0, contentRotation: 0, inset: "17% 15% 12% 15%", title: "Coffee with honey, a little salt", detail: "Then walking the dogs.", light: true },
+  { key: "thought", src: ThoughtPaper, rotation: -2, contentRotation: 2, inset: "25% 15% 18% 15%", title: "Design should feel inevitable.", detail: "" },
+  { key: "podcast", src: Podcast, rotation: 2, contentRotation: -2, inset: "20% 12% 15% 12%", title: "Good Noticings", detail: "with Ashley & Claire" },
+  { key: "playlist", src: Playlist, rotation: 4, contentRotation: -4, inset: "16% 14% 12% 14%", title: "Julia Wolf · Sade · Asake", detail: "In My Room · By Your Side · MBHC", light: true },
 ];
 
 export default function CurrentFavoritesSlider() {
@@ -41,11 +41,9 @@ export default function CurrentFavoritesSlider() {
   const item = artifacts[index];
 
   return (
-    <section className="favorites-slider" aria-labelledby="favorites-slider-title">
+    <section className="favorites-slider" aria-label="Current favorites">
       <div className="favorites-slider__intro">
-        <p id="favorites-slider-title" className="favorites-slider__eyebrow">
-          <span>What’s On My Mind</span>
-        </p>
+        
         <span className="favorites-slider__count">
           {String(index + 1).padStart(2, "0")} / {String(artifacts.length).padStart(2, "0")}
         </span>
@@ -63,7 +61,7 @@ export default function CurrentFavoritesSlider() {
         >
           <img loading="lazy" decoding="async" src={item.src} alt="" />
           <figcaption>
-            <p className="favorites-slider__eyebrow-tag">{item.eyebrow}</p>
+            
             <h3>{item.title}</h3>
             {item.detail && <p className="favorites-slider__detail">{item.detail}</p>}
           </figcaption>

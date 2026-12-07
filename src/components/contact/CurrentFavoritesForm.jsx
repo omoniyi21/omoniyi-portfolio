@@ -61,9 +61,7 @@ export default function CurrentFavoritesForm() {
 
   return (
     <form className="contact-form current-favorites-form" onSubmit={handleSubmit}>
-      <div className="contact-form__masthead">
-        <span>What’s on your mind?</span>
-      </div>
+      
       <p className="contact-form__masthead-note">Your turn — tell me what you’re currently into. Answer one field or all of them.</p>
 
       <div className="contact-form__fields">
