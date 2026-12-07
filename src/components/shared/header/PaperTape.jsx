@@ -34,11 +34,11 @@ export default function PaperTape({ radius = 29 }) {
       <svg className="paper-tape__base" width="37" height="19" viewBox="0 0 37 19">
         <defs>
           <linearGradient id="paper-tape-bend" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#F7CFB2" stopOpacity=".62" />
-            <stop offset=".26" stopColor="#F7CFB2" stopOpacity=".66" />
-            <stop offset=".34" stopColor="#E9B08C" stopOpacity=".9" />
-            <stop offset=".44" stopColor="#F3C3A2" stopOpacity=".78" />
-            <stop offset="1" stopColor="#F5C7A6" stopOpacity=".74" />
+            <stop offset="0" style={{ stopColor: "var(--color-peach-200)" }} stopOpacity=".62" />
+            <stop offset=".26" style={{ stopColor: "var(--color-peach-200)" }} stopOpacity=".66" />
+            <stop offset=".34" style={{ stopColor: "var(--color-peach-400)" }} stopOpacity=".9" />
+            <stop offset=".44" style={{ stopColor: "var(--color-peach-300)" }} stopOpacity=".78" />
+            <stop offset="1" style={{ stopColor: "var(--color-peach-300)" }} stopOpacity=".74" />
           </linearGradient>
           <linearGradient id="paper-tape-gloss" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor="#FFFFFF" stopOpacity=".38" />

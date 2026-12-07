@@ -41,6 +41,7 @@
    --error: var(--color-pink-700);
 
    /* 2px ring, 2px off the element, in lavender ink */
+   --focus-ring-width: 2px;
    --focus-ring-color: var(--color-lavender-700);
    --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--focus-ring-color);
 }

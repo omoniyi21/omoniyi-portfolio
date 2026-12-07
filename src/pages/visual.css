@@ -34,7 +34,7 @@
 .visual-piece__set{align-items:start;display:grid;gap:clamp(.75rem,1.6vw,1.25rem);grid-template-columns:repeat(2,minmax(0,1fr))}
 .visual-piece__frame>span{align-items:center;background:var(--color-ink-50);border-top:1px solid var(--color-ink-200);color:var(--color-ink-600);display:flex;font:500 .62rem var(--font-family-display);gap:var(--space-1);justify-content:flex-end;padding:var(--space-2) var(--space-3)}
 .visual-piece__frame:hover{box-shadow:0 22px 40px var(--shadow-tint-10);transform:rotate(-.5deg) scale(1.015)}
-.visual-piece__frame:focus-visible,.visual-page a:focus-visible{outline:3px solid var(--color-plum-700);outline-offset:5px}
+.visual-piece__frame:focus-visible,.visual-page a:focus-visible{outline: var(--focus-ring-width) solid var(--focus-ring-color);outline-offset:5px}
 .visual-piece figcaption{margin-top:var(--space-5);max-width:62ch}
 .visual-piece__kind{color:var(--color-plum-700);font:700 .65rem var(--font-family-display);letter-spacing:.11em;margin:0 0 var(--space-2);text-transform:uppercase}
 .visual-piece h3{font:500 clamp(1.3rem,1.8vw,1.65rem)/1.2 var(--font-family-display);letter-spacing:-.009em;margin:0 0 var(--space-3)}

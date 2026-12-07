@@ -26,7 +26,7 @@
 .stamp:focus-visible,
 .tag:focus-visible,
 .pen-link:focus-visible {
-    outline: 2px solid var(--color-lavender-500);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 4px;
     border-radius: var(--radius-sm);
 }
@@ -90,7 +90,7 @@
 }
 
 .stamp:hover .stamp__icon { transform: translateX(3px); }
-.stamp:active { transform: rotate(0deg) scale(.97); transition-duration: 80ms; }
+.stamp:active { transform: rotate(0deg) scale(.97); transition-duration: var(--motion-productive-short); }
 
 .stamp:disabled { cursor: wait; opacity: .7; }
 .stamp:disabled:hover { transform: rotate(-1.5deg); }
@@ -149,7 +149,7 @@
 
 .tag:hover .tag__card { transform: rotate(-3deg); }
 .tag:hover .tag__icon { transform: translateX(3px); }
-.tag:active .tag__card { transform: rotate(0deg) translateY(1px); transition-duration: 80ms; }
+.tag:active .tag__card { transform: rotate(0deg) scale(.97); transition-duration: var(--motion-productive-short); }
 
 /* ---------- handwritten link ---------- */
 .pen-link {
