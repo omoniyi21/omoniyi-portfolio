@@ -35,7 +35,7 @@
   }
   
   .button:focus-visible {
-    outline: 2px solid var(--color-brand-500);
+    outline: 2px solid var(--color-lavender-500);
     outline-offset: 4px;
   }
   
@@ -130,7 +130,7 @@
   .button--secondary:hover {
     background: white;
   
-    border-color: var(--color-brand-500);
+    border-color: var(--color-lavender-500);
   
     transform: translateY(-1px);
   }

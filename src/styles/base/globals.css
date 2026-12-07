@@ -177,7 +177,7 @@
      ========================================================================== */
   
   ::placeholder {
-    color: var(--input-placeholder);
+    color: var(--text-secondary);
   
     opacity: 1;
   }
@@ -201,7 +201,7 @@
   hr {
     border: none;
   
-    border-top: 1px solid var(--divider);
+    border-top: 1px solid var(--border-default);
   }
   
   
@@ -253,7 +253,7 @@
   
     border-radius: var(--radius-md);
   
-    background: var(--background-inverse);
+    background: var(--text-primary);
   
     color: var(--text-inverse);
   }

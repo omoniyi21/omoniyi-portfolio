@@ -20,7 +20,7 @@
 
     overflow: hidden;
 
-    border-radius: var(--radius-3xl);
+    border-radius: var(--radius-xl);
 
     background: var(--surface-secondary);
 

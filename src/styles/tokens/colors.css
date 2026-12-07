@@ -8,10 +8,7 @@
     --color-black: #171717;
 
     --color-gray-50: #faf8f6;
-    --color-gray-100: #f3f1ef;
     --color-gray-200: #e8e5e2;
-    --color-gray-300: #d6d1cc;
-    --color-gray-400: #b4aea7;
     --color-gray-500: #66666f;
 
     /* Brand */
@@ -20,8 +17,6 @@
     --color-peach-300: #f5c7a6;
 
     /* Status (future-proofing) */
-    --color-success: #3ba55d;
-    --color-warning: #ffb020;
     --color-error: #d14343;
     --color-info: #276ef1;
 
@@ -68,7 +63,6 @@
 
     /* tape: see-through where it lies flat, solid where it folds back */
     --material-tape: rgb(245 199 166 / 74%);
-    --material-tape-bend: rgb(233 176 140 / 90%);
     --material-tape-fold: rgb(245 210 184);
 
     /* paper clip wire */
