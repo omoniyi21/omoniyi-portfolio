@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../shared/button/icon-button.css";
 import "./current-favorites-slider.css";
 
 import ReadingPaper from "../../assets/images/personal-effects-refined/reading-paper-v2-trim.webp";
@@ -50,8 +51,8 @@ export default function CurrentFavoritesSlider() {
           {String(index + 1).padStart(2, "0")} / {String(artifacts.length).padStart(2, "0")}
         </span>
         <div className="favorites-slider__controls" aria-label="Browse current favorites">
-          <button type="button" aria-label="Previous favorite" aria-controls="favorites-stage" disabled={index <= 0} onClick={() => go(-1)}><Icon name="arrow-left" size={18} strokeWidth={1.5} /></button>
-          <button type="button" aria-label="Next favorite" aria-controls="favorites-stage" disabled={index >= artifacts.length - 1} onClick={() => go(1)}><Icon name="arrow-right" size={18} strokeWidth={1.5} /></button>
+          <button type="button" className="icon-button icon-button--prev" aria-label="Previous favorite" aria-controls="favorites-stage" disabled={index <= 0} onClick={() => go(-1)}><Icon name="arrow-left" size={18} strokeWidth={1.25} /></button>
+          <button type="button" className="icon-button icon-button--next" aria-label="Next favorite" aria-controls="favorites-stage" disabled={index >= artifacts.length - 1} onClick={() => go(1)}><Icon name="arrow-right" size={18} strokeWidth={1.25} /></button>
         </div>
       </div>
 

@@ -2,7 +2,7 @@
 .observations-page__hero { margin: 0 auto; position: relative; }
 .observation-index { margin: 0 auto 5rem; max-width: 1040px; }
 .observation-index__kicker { color: var(--text-pink); font: 700 .67rem/1 var(--font-family-display); letter-spacing: .19em; margin: 0 0 var(--space-4); text-transform: uppercase; }
-.observation-card { background: linear-gradient(135deg, var(--glass-70), rgb(255 247 223 / 38%)); border: 1px solid rgb(255 255 255 / 78%); border-radius: var(--radius-2xl); box-shadow: 0 20px 45px var(--shadow-tint-10), inset 0 1px var(--glass-90); color: var(--text-primary); display: grid; min-height: 31rem; overflow: hidden; padding: clamp(1.25rem, 3.5vw, 3rem); position: relative; text-decoration: none; transition: transform var(--motion-productive-long) ease, box-shadow var(--motion-productive-long) ease; }
+.observation-card { background: var(--glass-brand); border: 1px solid var(--glass-edge); border-radius: var(--radius-xl); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: 0 20px 45px var(--shadow-tint-10), inset 0 1px var(--glass-90); color: var(--text-primary); display: grid; min-height: 31rem; overflow: hidden; padding: clamp(1.25rem, 3.5vw, 3rem); position: relative; text-decoration: none; transition: transform var(--motion-productive-long) ease, box-shadow var(--motion-productive-long) ease; }
 .observation-card:hover, .observation-card:focus-visible { box-shadow: 0 25px 55px var(--shadow-tint-16), inset 0 1px var(--glass-90); outline: none; transform: translateY(-5px); }
 .observation-card__topline, .observation-card__footer { align-items: center; display: flex; font: 700 .66rem/1 var(--font-family-display); justify-content: space-between; letter-spacing: .18em; position: relative; text-transform: uppercase; }
 .observation-card__topline { border-bottom: 1px solid rgb(34 30 44 / 15%); color: var(--text-secondary); padding-bottom: var(--space-4); }
@@ -28,7 +28,7 @@
 .observation-post__masthead { align-items: center; border-top: 1px solid rgb(37 31 42 / 15%); display: flex; font: 700 .68rem/1 var(--font-family-display); justify-content: space-between; letter-spacing: .18em; padding: var(--space-4) var(--space-1) var(--space-6); text-transform: uppercase; }
 .observation-post__masthead .pen-link { letter-spacing: 0; text-transform: none; font-size: var(--text-body-lg); }
 .observation-post__masthead > span { color: var(--text-secondary); }
-.observation-post article { background: linear-gradient(138deg, var(--glass-70), rgb(255 247 223 / 35%)); border: 1px solid rgb(255 255 255 / 80%); border-radius: var(--radius-2xl); box-shadow: 0 24px 55px var(--shadow-tint-10), inset 0 1px var(--glass-90); margin: 0 auto; max-width: 1200px; overflow: hidden; padding: clamp(1.4rem, 4vw, 4.5rem); position: relative; }
+.observation-post article { background: var(--glass-brand); border: 1px solid var(--glass-edge); border-radius: var(--radius-xl); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: 0 24px 55px var(--shadow-tint-10), inset 0 1px var(--glass-90); margin: 0 auto; max-width: 1200px; overflow: hidden; padding: clamp(1.4rem, 4vw, 4.5rem); position: relative; }
 .observation-post article > * { position: relative; z-index: var(--z-raised); }
 .observation-post__header { border-bottom: 1px solid rgb(34 30 44 / 15%); max-width: 67rem; padding-bottom: clamp(2rem, 5vw, 4rem); }
 .observation-post__header > p:first-child { color: var(--text-pink); font: 700 .7rem/1 var(--font-family-display); letter-spacing: .2em; margin: 0 0 var(--space-5); text-transform: uppercase; }
@@ -50,7 +50,7 @@
    embed used on the homepage Observations bar, restyled to sit quietly
    inside the post page's own glass-card language rather than repeating
    the homepage's handwritten-note treatment. */
-.observation-post__signup { align-items: center; background: linear-gradient(135deg, var(--glass-70), rgb(255 247 223 / 38%)); -webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%); border: 1px solid rgb(255 255 255 / 80%); border-radius: var(--radius-2xl); box-shadow: 0 14px 34px var(--shadow-tint-10), inset 0 1px var(--glass-90); display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: space-between; margin: var(--space-10) auto 0; max-width: 1200px; padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem); position: relative; z-index: var(--z-raised); }
+.observation-post__signup { align-items: center; background: var(--glass-brand); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-edge); border-radius: var(--radius-xl); box-shadow: 0 14px 34px var(--shadow-tint-10), inset 0 1px var(--glass-90); display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: space-between; margin: var(--space-10) auto 0; max-width: 1200px; padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem); position: relative; z-index: var(--z-raised); }
 /* Text and email field are grouped tightly on their own so the email box
    sits right next to the heading instead of being pushed to the far edge
    of the card; the frog fills the remaining space on the right. */
@@ -123,3 +123,7 @@
 /* topic marks: one Guidance icon per kind of post, set with the category */
 .topic-mark { display: inline-flex; align-items: center; gap: var(--space-2); }
 .topic-mark .icon { flex: none; opacity: .8; transform: translateY(-1px); }
+
+/* Tinted glass: ink/500 falls under 4.5:1 on the darker tints, so quiet
+   text inside these cards steps up to ink/700. */
+.observation-card, .observation-post article, .observation-post__signup, .observations-page__empty { --text-secondary: var(--color-ink-700); }

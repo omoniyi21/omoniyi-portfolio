@@ -56,38 +56,6 @@
   margin-left: auto;
 }
 
-.favorites-slider__controls button {
-  /* a full 44px target, with the arrow centred in it */
-  display: grid;
-  place-items: center;
-  padding: 0;
-  background: rgb(255 255 255 / 55%);
-  border: 1px solid rgb(44 37 48 / 22%);
-  border-radius: 50%;
-  color: inherit;
-  cursor: pointer;
-  height: 2.75rem;
-  transition: background var(--motion-productive) ease, border-color var(--motion-productive) ease;
-  width: 2.75rem;
-}
-
-.favorites-slider__controls button svg { display: block; }
-
-.favorites-slider__controls button:focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: 2px;
-}
-
-.favorites-slider__controls button:hover:not(:disabled) {
-  background: rgb(255 255 255 / 88%);
-  border-color: rgb(117 105 227 / 55%);
-}
-
-.favorites-slider__controls button:disabled {
-  cursor: default;
-  opacity: .32;
-}
-
 .favorites-slider__stage {
   align-items: center;
   display: flex;

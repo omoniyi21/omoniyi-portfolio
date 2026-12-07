@@ -327,12 +327,12 @@ export function StackArrows({ order, top, onPick, className = "", children }) {
   const work = WORK[order[top]];
   return (
     <div className={`stack-arrows ${className}`.trim()}>
-      <button type="button" className="stack-arrows__btn stack-arrows__btn--prev" onClick={() => onPick((top + count - 1) % count)} aria-label="Previous project" data-track="hero_arrow_click" data-label="previous">
-        <Icon name="arrow-left" size={18} strokeWidth={1.5} />
+      <button type="button" className="icon-button icon-button--prev stack-arrows__btn stack-arrows__btn--prev" onClick={() => onPick((top + count - 1) % count)} aria-label="Previous project" data-track="hero_arrow_click" data-label="previous">
+        <Icon name="arrow-left" size={18} strokeWidth={1.25} />
       </button>
       {children}
-      <button type="button" className="stack-arrows__btn stack-arrows__btn--next" onClick={() => onPick((top + 1) % count)} aria-label="Next project" data-track="hero_arrow_click" data-label="next">
-        <Icon name="arrow-right" size={18} strokeWidth={1.5} />
+      <button type="button" className="icon-button icon-button--next stack-arrows__btn stack-arrows__btn--next" onClick={() => onPick((top + 1) % count)} aria-label="Next project" data-track="hero_arrow_click" data-label="next">
+        <Icon name="arrow-right" size={18} strokeWidth={1.25} />
       </button>
       <p className="hero-sr-only" aria-live="polite">{`${work.label}, ${top + 1} of ${count}`}</p>
     </div>

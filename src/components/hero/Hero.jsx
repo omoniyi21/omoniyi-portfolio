@@ -5,6 +5,7 @@ import useMediaQuery from "../../lib/useMediaQuery";
 import HeroPhone from "./HeroPhone";
 import { LandscapePostcard, PortraitPostcard } from "./Postcards";
 import "../../styles/pages/hero-journal.css";
+import "../shared/button/icon-button.css";
 import "./hero.css";
 
 // The hero is a stack of real postcard backs, one per reader. The card for
