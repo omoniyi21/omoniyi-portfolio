@@ -310,31 +310,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .airmail--block .airmail__paper { display: block; }
 .airmail--block .airmail__label { justify-content: center; padding-inline: var(--space-4); }
 
-/* secondary: a pen link */
-.hero-pen {
-  text-transform: lowercase;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  font: var(--font-medium) 15px var(--font-family-body);
-  color: var(--color-lavender-900);
-  text-decoration: none;
-}
-.hero-pen__line { position: absolute; right: 0; bottom: 7px; left: 0; width: 100%; height: 8px; overflow: visible; pointer-events: none; }
-.hero-pen__line path { fill: none; stroke-linecap: round; }
-.hero-pen__pencil { stroke: var(--color-lavender-500); stroke-opacity: .35; stroke-width: 1.6; }
-.hero-pen__ink {
-  stroke: var(--color-lavender-700);
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 280ms var(--ease-launch, cubic-bezier(.22, 1, .36, 1));
-}
-.hero-pen:hover .hero-pen__ink,
-.hero-pen:focus-visible .hero-pen__ink { stroke-dashoffset: 0; }
-.hero-pen:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 4px; border-radius: var(--radius-sm); }
+/* Secondary actions use the shared typed link control in paper-actions.css. */
 
 /* ---------- picture cards ---------- */
 .picture-stack { position: relative; }
