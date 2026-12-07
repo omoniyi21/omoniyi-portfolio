@@ -18,7 +18,7 @@
   position: fixed;
   top: 1.5rem;
   left: 50%;
-  z-index: 1000;
+  z-index: var(--z-modal);
   isolation: isolate;
   display: flex;
   align-items: center;
@@ -71,7 +71,7 @@
 .paper-pill__grain {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-below);
   overflow: hidden;
   border-radius: inherit;
   background: url("../../../assets/textures/cardstock.webp") center / var(--header-paper-texture-size) repeat;
@@ -87,10 +87,10 @@
 .paper-pill__brand:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 5px; }
 
 /* ---------- reading-mode toggle ---------- */
-.reading-toggle { display: flex; align-self: stretch; align-items: center; gap: .25rem; }
+.reading-toggle { display: flex; align-self: stretch; align-items: center; gap: var(--space-1); }
 .reading-toggle__label {
   position: relative;
-  margin-right: .375rem;
+  margin-right: var(--space-2);
   color: var(--text-secondary);
   font-family: var(--font-family-personal);
   font-size: var(--text-body);
@@ -128,7 +128,7 @@
 /* the paper clip: a third of it rises above the pill's top edge */
 .paper-clip {
   position: absolute;
-  z-index: 2;
+  z-index: var(--z-top);
   top: calc(var(--clip-h) * -.33);
   width: calc(var(--clip-h) / 2);
   height: var(--clip-h);
@@ -163,7 +163,7 @@
   position: absolute;
   top: calc(100% + .5rem);
   left: 50%;
-  padding: .25rem .5rem;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--color-white);
   color: var(--text-primary);
@@ -286,34 +286,34 @@
   width: min(23rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 115px);
   overflow: auto;
-  padding: 1.25rem;
+  padding: var(--space-5);
   border: 1px solid #17151D26;
   border-radius: var(--radius-2xl);
   background: var(--color-butter-50);
   box-shadow: 0 16px 36px var(--shadow-tint-10);
   white-space: normal;
 }
-.site-menu__pages { display: flex; flex-direction: column; gap: .125rem; }
+.site-menu__pages { display: flex; flex-direction: column; gap: var(--space-1); }
 .site-menu a {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: var(--space-2);
   border-radius: var(--radius-md);
   color: inherit;
   text-decoration: none;
 }
-.site-menu__pages a { padding: .75rem .5rem; font: 400 1rem var(--font-family-display); }
+.site-menu__pages a { padding: var(--space-3) var(--space-2); font: 400 1rem var(--font-family-display); }
 .site-menu a:hover { background: #7569E310; }
 .site-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .site-menu a:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 2px; }
 .site-menu__spaces {
   display: flex;
-  gap: 1rem;
-  margin-top: .75rem;
-  padding-top: .75rem;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
   border-top: 1px solid #17151D26;
 }
-.site-menu__spaces a { padding: .5rem; font: var(--font-medium) .875rem var(--font-family-body); }
+.site-menu__spaces a { padding: var(--space-2); font: var(--font-medium) .875rem var(--font-family-body); }
 .site-menu__icon { flex: none; }
 
 /* ---------- corner (wide screens, scrolled): glass + one-row menu ---------- */
@@ -356,13 +356,13 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--space-6);
   min-width: 0;
   overflow: hidden;
 }
 .paper-pill.is-corner .site-menu__pages,
-.paper-pill.is-corner .site-menu__spaces { flex-direction: row; flex: none; gap: .25rem; margin: 0; padding: 0; border: 0; }
-.paper-pill.is-corner .site-menu a { padding: .375rem .5rem; font: var(--font-medium) .875rem var(--font-family-body); }
+.paper-pill.is-corner .site-menu__spaces { flex-direction: row; flex: none; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
+.paper-pill.is-corner .site-menu a { padding: var(--space-2) var(--space-2); font: var(--font-medium) .875rem var(--font-family-body); }
 .paper-pill.is-corner .site-menu a:focus-visible { outline-offset: -2px; }
 
 /* ---------- tablet ---------- */

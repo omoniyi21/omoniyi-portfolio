@@ -19,9 +19,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding: 20px;
+  padding: var(--space-5);
 }
-.space-mark__pro-note { margin-top: 2px; margin-right: -4px; }
+.space-mark__pro-note { margin-top: var(--space-1); margin-right: -4px; }
 .space-mark--pro.space-mark--light { background: var(--color-butter-100); color: var(--color-ink-900); }
 .space-mark--pro.space-mark--dark { background: var(--color-ink-900); color: var(--color-butter-100); }
 
@@ -29,13 +29,13 @@
 .space-mark--studio {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 18px 22px 18px 18px;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) var(--space-5) var(--space-5);
 }
 .space-mark__studio-words {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--space-2);
   line-height: 1;
 }
 .space-mark__studio-name {
@@ -58,8 +58,8 @@
 .space-mark--ui {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 20px;
+  gap: var(--space-1);
+  padding: var(--space-5);
 }
 .space-mark--ui.space-mark--light { background: var(--color-plum-300); border-color: var(--color-lavender-50); }
 .space-mark--ui.space-mark--dark { background: var(--color-ink-900); }

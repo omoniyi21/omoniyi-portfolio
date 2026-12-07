@@ -1,7 +1,7 @@
 /* SD is a small navigation guide: landing on the compact moon, peeking behind the open panel. */
 .site-header { isolation: isolate; }
 
-.header-stardust--peek { z-index: 0; }
+.header-stardust--peek { z-index: var(--z-base); }
 
 .header-stardust__tip {
   background: rgb(27 27 31 / 90%);
@@ -11,7 +11,7 @@
   font-size: var(--text-micro);
   line-height: 1.2;
   opacity: 0;
-  padding: .48rem .62rem;
+  padding: var(--space-2) var(--space-2);
   pointer-events: none;
   position: absolute;
   /* Keep SD's introduction close enough to feel conversational, while leaving her visible. */
@@ -54,11 +54,11 @@
   content: "";
   inset: 0;
   position: absolute;
-  z-index: 1;
+  z-index: var(--z-raised);
 }
 
 .site-header.is-open .site-brand,
 .site-header.is-open .header-menu {
   position: relative;
-  z-index: 2;
+  z-index: var(--z-top);
 }

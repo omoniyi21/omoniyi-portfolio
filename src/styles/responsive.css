@@ -95,7 +95,7 @@
 @media (max-width: 1200px) {
   .case-study,
   .project-case {
-    padding-inline: 1.5rem;
+    padding-inline: var(--space-6);
   }
 
   .case-hero__layout,
@@ -153,13 +153,13 @@
 
   .project-case__system-board {
     width: 100%;
-    padding: 1.15rem;
+    padding: var(--space-5);
   }
 
   .project-case__system-board > div {
     align-items: flex-start;
     flex-direction: column;
-    gap: .65rem;
+    gap: var(--space-3);
   }
 
   .project-case__system-board section {
@@ -211,7 +211,7 @@
   .site-brand {
     width: 3.75rem;
     height: 3.75rem;
-    padding: .4375rem;
+    padding: var(--space-2);
   }
 
   .site-brand:hover,

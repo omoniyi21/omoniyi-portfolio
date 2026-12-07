@@ -10,7 +10,7 @@
 .hero.hero-postcards {
   line-height: 1.5;
   position: relative;
-  z-index: 1;
+  z-index: var(--z-raised);
   width: 100%;
   min-width: 0;
   isolation: isolate;
@@ -98,7 +98,7 @@
     0 40px 80px -30px var(--shadow-tint-16);
 }
 .postcard-stack__card.is-top { z-index: 3; transform: rotate(-.4deg); }
-.postcard-stack__card.is-under { z-index: 1; transform: translate(22px, 26px) rotate(1.6deg); pointer-events: none; }
+.postcard-stack__card.is-under { z-index: var(--z-raised); transform: translate(22px, 26px) rotate(1.6deg); pointer-events: none; }
 .postcard-frame--portrait .postcard-stack__sheet { transform: translate(-14px, 22px) rotate(-1.2deg); }
 .postcard-frame--portrait .postcard-stack__card.is-under { transform: translate(14px, 18px) rotate(1.2deg); }
 
@@ -163,7 +163,7 @@
   --perf-step: 8px;
   --perf-pad: 5px;
   position: absolute;
-  z-index: 1;
+  z-index: var(--z-raised);
   display: block;
   box-sizing: border-box;
   padding: var(--perf-pad);
@@ -177,7 +177,7 @@
   cursor: pointer;
   transition: transform 140ms ease-out, filter 140ms ease-out;
 }
-.hero-stamp__inner { display: block; overflow: hidden; box-sizing: border-box; width: 100%; height: 100%; padding: 4px; background: var(--color-butter-50); box-shadow: inset 0 0 0 .5px var(--postcard-stamp-border); }
+.hero-stamp__inner { display: block; overflow: hidden; box-sizing: border-box; width: 100%; height: 100%; padding: var(--space-1); background: var(--color-butter-50); box-shadow: inset 0 0 0 .5px var(--postcard-stamp-border); }
 .hero-stamp svg { display: block; width: 100%; height: 100%; }
 .hero-stamp__az { font: 700 7px var(--font-family-body); letter-spacing: .06em; fill: var(--color-butter-50); transition: opacity 240ms ease-out; }
 /* the illustration fades up over the photo once, then lifts away to show it */
@@ -204,7 +204,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .hero-postmark {
   --date-size: 9.5px;
   position: absolute;
-  z-index: 2;
+  z-index: var(--z-top);
   display: block;
   color: rgb(74 61 122 / 40%);
   transform: rotate(-12deg);
@@ -233,26 +233,26 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .postcard__subtitle { color: var(--color-ink-700); }
 
 .hero-ps__mark { margin: 0; font: 600 34px / 1 var(--font-family-personal); color: var(--postcard-ink); }
-.hero-ps__text { margin: 8px 0 0; font-size: var(--text-body-sm); line-height: 1.6; color: var(--color-ink-700); }
+.hero-ps__text { margin: var(--space-2) 0 0; font-size: var(--text-body-sm); line-height: 1.6; color: var(--color-ink-700); }
 
 .postcard__to {
   display: flex;
   align-items: flex-end;
   box-sizing: border-box;
   height: 44px;
-  padding-bottom: 4px;
-  gap: 8px;
+  padding-bottom: var(--space-1);
+  gap: var(--space-2);
   border-bottom: 1px solid var(--color-ink-300);
   font: var(--font-medium) 20px var(--font-family-body);
   white-space: nowrap;
   color: var(--postcard-ink);
 }
 .postcard__to-label { font: var(--font-medium) 26px / 1 var(--font-family-personal); transform: rotate(-1deg); }
-.postcard__see-all { display: flex; align-items: flex-end; box-sizing: border-box; height: 44px; padding-bottom: 4px; }
+.postcard__see-all { display: flex; align-items: flex-end; box-sizing: border-box; height: 44px; padding-bottom: var(--space-1); }
 .hero-see-all {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   min-height: 40px;
   font: var(--font-medium) 15px var(--font-family-body);
   color: var(--postcard-ink);
@@ -273,7 +273,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 .airmail__paper {
   display: inline-block;
-  padding: 6px;
+  padding: var(--space-2);
   border-radius: 3px;
   background: repeating-linear-gradient(-45deg, var(--postcard-airmail-lilac) 0 9px, var(--material-paper) 9px 14px, var(--postcard-airmail-peach) 14px 23px, var(--material-paper) 23px 28px);
   box-shadow: 0 1px 1.5px var(--shadow-tint-16);
@@ -282,17 +282,17 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .airmail__label {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   box-sizing: border-box;
   min-height: 48px;
-  padding: 14px 24px 14px 16px;
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
   background: var(--color-butter-50);
   font: var(--font-medium) 15px var(--font-family-body);
   white-space: nowrap;
 }
 .airmail__tag {
   text-transform: uppercase;
-  padding-right: 12px;
+  padding-right: var(--space-3);
   border-right: 1px solid rgb(91 63 255 / 35%);
   font: 700 10px / 1.15 var(--font-family-body);
   letter-spacing: .14em;
@@ -308,7 +308,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .airmail:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 5px; }
 .airmail--block,
 .airmail--block .airmail__paper { display: block; }
-.airmail--block .airmail__label { justify-content: center; padding-inline: 16px; }
+.airmail--block .airmail__label { justify-content: center; padding-inline: var(--space-4); }
 
 /* secondary: a pen link */
 .hero-pen {
@@ -316,7 +316,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   min-height: 44px;
   font: var(--font-medium) 15px var(--font-family-body);
   color: var(--color-lavender-900);
@@ -389,7 +389,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   transform: rotate(-4deg);
   pointer-events: none;
 }
-.picture-stack__clip--rear { z-index: 0; filter: none; }
+.picture-stack__clip--rear { z-index: var(--z-base); filter: none; }
 .picture-stack__clip path { fill: none; stroke-linecap: round; }
 .picture-stack__clip-back { stroke: var(--material-wire-back); stroke-width: 2; }
 .picture-stack__clip-wire { stroke: var(--material-wire); stroke-width: 2; }
@@ -398,7 +398,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   position: absolute;
   bottom: -24px;
   left: 26px;
-  padding: 6px 14px 7px 38px; /* room on the left for the clip that threads through it */
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-10); /* room on the left for the clip that threads through it */
   border-radius: var(--radius-sm);
   background: var(--postcard-note-paper);
   box-shadow: 0 .5px 0 var(--shadow-tint-10), 0 4px 10px var(--shadow-tint-10);
@@ -410,7 +410,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   pointer-events: none;
 }
 .picture-stack--fan .picture-stack__clip { bottom: -39px; left: 26px; width: 24px; height: 64px; }
-.picture-stack--fan .picture-stack__note { bottom: -22px; left: 20px; padding: 5px 12px 6px 32px; }
+.picture-stack--fan .picture-stack__note { bottom: -22px; left: 20px; padding: var(--space-1) var(--space-3) var(--space-2) var(--space-8); }
 
 .card-face { position: absolute; inset: 0; display: block; }
 .card-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -456,7 +456,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 /* ==========================================================================
    LANDSCAPE POSTCARD (1248 x 740)
    ========================================================================== */
-.postcard--landscape { padding: 64px 48px 48px; }
+.postcard--landscape { padding: 64px var(--space-12) var(--space-12); }
 .postcard--landscape .postcard__title { position: absolute; top: 40px; right: 0; left: 0; }
 .postcard--landscape .postcard__name { position: absolute; top: 80px; left: 48px; }
 .postcard--landscape .postcard__name .hero-squiggle { position: absolute; top: 20px; left: -4px; width: 170px; height: 34px; }
@@ -478,8 +478,8 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 .postcard__message { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 528px; height: 100%; padding-top: 64px; }
 .postcard--landscape .postcard__headline { margin-top: auto; max-width: 510px; font-size: 50px; line-height: 1; }
-.postcard--landscape .postcard__subtitle { margin-top: 32px; max-width: 500px; font-size: var(--text-body); line-height: 1.55; }
-.postcard__actions { display: flex; align-items: center; gap: 32px; margin-top: 40px; }
+.postcard--landscape .postcard__subtitle { margin-top: var(--space-8); max-width: 500px; font-size: var(--text-body); line-height: 1.55; }
+.postcard__actions { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-10); }
 .postcard--landscape .postcard__ps { max-width: 510px; margin-top: auto; }
 
 .postcard--landscape .postcard__stamp { top: 48px; right: 64px; width: 88px; height: 106px; }
@@ -488,7 +488,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .postcard--landscape .postcard__postmark { top: 64px; right: 136px; width: 90px; height: 90px; }
 .postcard--landscape .postcard__address { position: absolute; top: 128px; left: 704px; width: 312px; }
 .postcard--landscape .postcard__stack { position: absolute; top: 264px; left: 704px; z-index: 10; width: 432px; height: 324px; }
-.postcard--landscape .postcard__arrows { position: absolute; top: 640px; left: 704px; z-index: 12; gap: 12px; }
+.postcard--landscape .postcard__arrows { position: absolute; top: 640px; left: 704px; z-index: 12; gap: var(--space-3); }
 
 /* ==========================================================================
    PORTRAIT POSTCARD (744 x 1064), tablets held upright
@@ -498,62 +498,62 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   --burn-wide: 80px;
   display: flex;
   flex-direction: column;
-  padding: 32px 48px 48px;
+  padding: var(--space-8) var(--space-12) var(--space-12);
 }
 .postcard--portrait .card-paper__stock { background-image: url("../../assets/textures/cardstock-portrait.webp"); background-size: var(--postcard-stock-portrait-size); }
 .postcard--portrait > :not(.card-paper__sheen, .card-paper__frame, .card-paper__burn, .card-paper__stock, .hero-stamp, .hero-postmark) { position: relative; }
 .postcard--portrait .postcard__stamp { --perf-hole: 2.1px; --perf-edge: 2.4px; --perf-step: 7px; top: 40px; right: 44px; width: 72px; height: 88px; }
 .postcard--portrait .postcard__postmark { --date-size: 7.8px; top: 54px; right: 103px; width: 74px; height: 74px; }
-.postcard--portrait .postcard__title { margin-bottom: 40px; padding-top: 4px; font-size: var(--text-micro); }
+.postcard--portrait .postcard__title { margin-bottom: var(--space-10); padding-top: var(--space-1); font-size: var(--text-micro); }
 .postcard--portrait .postcard__name { height: 56px; }
 .postcard--portrait .postcard__name .hero-squiggle { position: absolute; top: 20px; left: -4px; width: 160px; height: 32px; }
-.postcard--portrait .postcard__headline { margin-top: 32px; max-width: 560px; font-size: 44px; line-height: 1.02; }
-.postcard--portrait .postcard__subtitle { margin-top: 24px; max-width: 540px; font-size: var(--text-body); line-height: 1.55; }
-.postcard--portrait .postcard__actions { margin-top: 32px; }
+.postcard--portrait .postcard__headline { margin-top: var(--space-8); max-width: 560px; font-size: 44px; line-height: 1.02; }
+.postcard--portrait .postcard__subtitle { margin-top: var(--space-6); max-width: 540px; font-size: var(--text-body); line-height: 1.55; }
+.postcard--portrait .postcard__actions { margin-top: var(--space-8); }
 /* a short line, the case-study title, a short line */
-.postcard__rule { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; padding-top: 32px; }
+.postcard__rule { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: auto; padding-top: var(--space-8); }
 .postcard__rule span { flex: none; width: 56px; height: 1px; background: var(--color-ink-300); }
 .postcard__rule p { font-size: var(--text-micro); font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-500); }
-.postcard--portrait .postcard__arrows { justify-content: space-between; margin-top: 32px; }
-.postcard--portrait .postcard__stack { flex: none; width: 300px; height: 225px; margin: 16px 0 24px; }
-.postcard__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 40px; }
+.postcard--portrait .postcard__arrows { justify-content: space-between; margin-top: var(--space-8); }
+.postcard--portrait .postcard__stack { flex: none; width: 300px; height: 225px; margin: var(--space-4) 0 var(--space-6); }
+.postcard__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-10); margin-top: var(--space-10); }
 .postcard--portrait .postcard__ps { max-width: 300px; }
 .postcard--portrait .hero-ps__mark { font-size: 32px; }
 .postcard--portrait .postcard__address { flex: none; width: 280px; }
 .postcard--portrait .postcard__to { font-size: var(--text-body); }
-.postcard--portrait .postcard__see-all { padding-bottom: 2px; }
+.postcard--portrait .postcard__see-all { padding-bottom: var(--space-1); }
 .postcard--portrait .hero-see-all { font-size: var(--text-caption); }
 
 /* ==========================================================================
    PHONE (600px and down): no card, the page itself
    ========================================================================== */
-.hero-phone { position: relative; padding: 64px 0 32px; } /* clears the header pill */
+.hero-phone { position: relative; padding: 64px 0 var(--space-8); } /* clears the header pill */
 .hero-phone p { margin: 0; }
 .hero-phone__title { font-size: var(--text-micro); font-weight: var(--font-medium); letter-spacing: .2em; text-transform: uppercase; color: var(--color-ink-800); }
-.hero-phone__squiggle { width: 120px; height: 24px; margin: 4px 0 0 -3px; }
-.hero-phone__stack { --fan-x: 52px; --fan-y: 10px; --fan-y-back: 16px; width: 236px; height: 177px; margin: 24px auto 0; }
-.hero-phone__stack .picture-stack__note { left: 16px; padding-left: 36px; font-size: var(--text-micro); }
-.hero-phone__arrows { gap: 12px; margin-top: 40px; }
+.hero-phone__squiggle { width: 120px; height: 24px; margin: var(--space-1) 0 0 -3px; }
+.hero-phone__stack { --fan-x: 52px; --fan-y: 10px; --fan-y-back: 16px; width: 236px; height: 177px; margin: var(--space-6) auto 0; }
+.hero-phone__stack .picture-stack__note { left: 16px; padding-left: var(--space-10); font-size: var(--text-micro); }
+.hero-phone__arrows { gap: var(--space-3); margin-top: var(--space-10); }
 .hero-phone__case { flex: 1; font-size: var(--text-micro); font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-800); }
-.hero-phone__rule { display: block; height: 1px; margin: 12px 56px 0; background: var(--color-ink-300); }
-.hero-phone__years { margin-top: 8px !important; font-size: var(--text-micro); font-weight: var(--font-medium); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-500); }
+.hero-phone__rule { display: block; height: 1px; margin: var(--space-3) 56px 0; background: var(--color-ink-300); }
+.hero-phone__years { margin-top: var(--space-2) !important; font-size: var(--text-micro); font-weight: var(--font-medium); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-500); }
 .hero-phone__headline {
-  margin: 24px 0 0;
+  margin: var(--space-6) 0 0;
   font: var(--font-medium) 23px / 1.15 var(--font-family-display);
   letter-spacing: -.01em;
   text-align: center;
   text-wrap: balance;
   color: var(--text-primary);
 }
-.hero-phone .airmail--block { margin-top: 24px; }
+.hero-phone .airmail--block { margin-top: var(--space-6); }
 
 /* the small cardstock note under the fold */
 .hero-phone__note {
   --burn-band: 14px;
   --burn-wide: 40px;
   position: relative;
-  margin-top: 48px;
-  padding: 24px 20px;
+  margin-top: var(--space-12);
+  padding: var(--space-6) var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--postcard-paper);
   box-shadow: 0 1px 2px var(--shadow-tint-6), 0 12px 28px -12px var(--shadow-tint-22);
@@ -561,12 +561,12 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 .hero-phone__note .card-paper__frame { inset: 8px; border-width: 1px; border-radius: var(--radius-sm); }
 .hero-phone__stamp { --perf-hole: 1.6px; --perf-edge: 1.9px; --perf-step: 5px; --perf-pad: 3px; top: 16px; right: 16px; width: 58px; height: 70px; }
-.hero-phone__stamp .hero-stamp__inner { padding: 2px; }
+.hero-phone__stamp .hero-stamp__inner { padding: var(--space-1); }
 .hero-phone__postmark { --date-size: 6.5px; top: 27px; right: 64px; width: 60px; height: 60px; }
 .hero-phone__ps { position: relative; max-width: 196px; }
 .hero-phone__ps .hero-ps__mark { font-size: 28px; }
 .hero-phone__ps .hero-ps__text { font-size: var(--text-caption); }
-.hero-phone__secondary { margin-top: 12px; }
+.hero-phone__secondary { margin-top: var(--space-3); }
 
 /* ==========================================================================
    MOTION (LaunchKit rules: one easing, arrival plays once, rests after a
@@ -593,19 +593,19 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .postcard-stack__card { --under-x: 22px; --under-y: 26px; --under-r: 1.6deg; --pull-x: 200px; --pull-y: 40px; }
 .postcard-frame--portrait .postcard-stack__card { --under-x: 14px; --under-y: 18px; --under-r: 1.2deg; --pull-x: 140px; --pull-y: 28px; }
 @keyframes hero-rise {
-  0% { z-index: 1; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
-  45% { z-index: 1; transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); }
+  0% { z-index: var(--z-raised); transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
+  45% { z-index: var(--z-raised); transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); }
   55% { z-index: 3; }
   100% { z-index: 3; transform: rotate(-.4deg); }
 }
 @keyframes hero-sink {
-  0% { z-index: 2; transform: rotate(-.4deg); }
-  45% { z-index: 2; transform: translate(-30px, 18px) rotate(-2deg); }
-  100% { z-index: 2; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
+  0% { z-index: var(--z-top); transform: rotate(-.4deg); }
+  45% { z-index: var(--z-top); transform: translate(-30px, 18px) rotate(-2deg); }
+  100% { z-index: var(--z-top); transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); }
 }
 /* the same keyframes under two names, so every flip restarts them */
-@keyframes hero-rise-b { from { z-index: 1; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } 45% { z-index: 1; transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); } 55% { z-index: 3; } to { z-index: 3; transform: rotate(-.4deg); } }
-@keyframes hero-sink-b { from { z-index: 2; transform: rotate(-.4deg); } 45% { z-index: 2; transform: translate(-30px, 18px) rotate(-2deg); } to { z-index: 2; transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } }
+@keyframes hero-rise-b { from { z-index: var(--z-raised); transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } 45% { z-index: var(--z-raised); transform: translate(var(--pull-x), var(--pull-y)) rotate(6deg); } 55% { z-index: 3; } to { z-index: 3; transform: rotate(-.4deg); } }
+@keyframes hero-sink-b { from { z-index: var(--z-top); transform: rotate(-.4deg); } 45% { z-index: var(--z-top); transform: translate(-30px, 18px) rotate(-2deg); } to { z-index: var(--z-top); transform: translate(var(--under-x), var(--under-y)) rotate(var(--under-r)); } }
 .postcard-stack__card.is-rising-a { animation: hero-rise 640ms var(--ease-deal) both; }
 .postcard-stack__card.is-rising-b { animation: hero-rise-b 640ms var(--ease-deal) both; }
 .postcard-stack__card.is-sinking-a { animation: hero-sink 640ms var(--ease-deal) both; }

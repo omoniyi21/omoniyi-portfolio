@@ -18,7 +18,7 @@
 
    user-select: none;
 
-   padding: 1rem 2rem;
+   padding: var(--space-4) var(--space-8);
 
    border-radius: var(--radius-md);
 
@@ -40,7 +40,7 @@
 
    justify-content: center;
 
-   padding: .625rem 1rem;
+   padding: var(--space-3) var(--space-4);
 
    background: rgba(255, 183, 161, 0.05);
 

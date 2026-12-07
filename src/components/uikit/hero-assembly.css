@@ -60,7 +60,7 @@
 .oui-hero .oui-stage-tag .oui-badge, .oui-hero .oui-stage-signin .oui-badge { align-self: auto; text-transform: none; }
 
 .oui-stage-signin {
-  position: absolute; right: 24px; bottom: -64px; width: 236px; z-index: 1;
+  position: absolute; right: 24px; bottom: -64px; width: 236px; z-index: var(--z-raised);
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   padding: 18px;
   border: 1px solid var(--oui-border); border-radius: var(--radius-2xl);
@@ -115,7 +115,7 @@
 .oui-stage-control:hover { background: var(--oui-soft); }
 
 /* the hero copy, settled: left-aligned in the right column */
-.oui-copy-wrap { position: relative; z-index: 2; align-self: center; transform-origin: 50% 50%; }
+.oui-copy-wrap { position: relative; z-index: var(--z-top); align-self: center; transform-origin: 50% 50%; }
 .oui-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-block: 24px; }
 .oui-hero .oui-hero-copy .oui-badge { align-self: flex-start; }
 .oui-page .oui-hero-copy h1 { font-size: clamp(40px, 4.3vw, 62px); max-width: none; }
