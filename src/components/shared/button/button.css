@@ -154,3 +154,38 @@
   .button--ghost:hover .button__icon {
     transform: translateX(3px);
   }
+/* Portfolio Soft controls from the component sheet. Other worlds retain
+   their existing themed button treatment. */
+.button.button--portfolio {
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: var(--font-medium) var(--text-body-sm) / 1.25 var(--font-family-body);
+  white-space: normal;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  text-decoration: none;
+  transition: background-color var(--motion-productive-long) var(--ease-productive), border-color var(--motion-productive-long) var(--ease-productive), color var(--motion-productive-long) var(--ease-productive), transform var(--motion-productive-short) var(--ease-productive);
+}
+.button--portfolio .button__content { min-width: 0; }
+.button--portfolio .button__label { min-width: 0; text-align: center; }
+.button.button--portfolio.button--primary { background: var(--color-lavender-700); color: white; }
+.button.button--portfolio.button--secondary { background: var(--color-butter-50); color: var(--color-ink-900); border-color: var(--color-ink-500); }
+@media (hover: hover) {
+  .button.button--portfolio.button--primary:hover:not(:disabled) { background: var(--color-lavender-800); }
+  .button.button--portfolio.button--secondary:hover:not(:disabled) { background: var(--color-lavender-50); }
+}
+.button.button--portfolio.button--primary:active:not(:disabled) { background: var(--color-lavender-900); transform: scale(.97); }
+.button.button--portfolio.button--secondary:active:not(:disabled) { background: var(--color-lavender-100); border-color: var(--color-ink-700); transform: scale(.97); }
+.button.button--portfolio:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
+.button.button--portfolio:disabled { background: var(--color-ink-100); color: var(--color-ink-500); border-color: var(--color-ink-300); opacity: 1; pointer-events: auto; cursor: not-allowed; }
+.button--portfolio:hover .button__icon { transform: none; }
+html[data-motion="reduce"] .button--portfolio,
+html[data-motion="reduce"] .button--portfolio * { transition: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .button--portfolio, .button--portfolio * { transition: none !important; transform: none !important; }
+}

@@ -62,6 +62,13 @@ changing digits, and spending motion only on rare moments.
   `var(--focus-ring-width) solid var(--focus-ring-color)` (2px lavender/700,
   from `tokens/semantic.css`); pick only the offset per shape. Studio,
   LaunchKit, the résumé and decks keep their own accent.
+- Controls: use `Button appearance="portfolio"` for non-hero primary and
+  secondary actions, with the secondary variant for outlines. Keep the
+  Soft treatment scoped to that appearance so Studio/UI Kit themes remain
+  intact. Ordinary inline/navigation links remain links.
+- Hero: airmail labels belong only in the hero; its secondary action stays
+  a typed `PenLink`. Preserve destinations, analytics and persona callbacks;
+  decorative postmarks must never delay navigation or imply delivery.
 - Accessibility: visible focus on every control, decorative art
   `aria-hidden`, text contrast at WCAG AA, and nothing that moves for more
   than five seconds without a way to stop it.

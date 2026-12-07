@@ -4,7 +4,7 @@ import { contact, resumes } from "../data/resume";
 import { trackEvent } from "../lib/analytics";
 import "./resume.css";
 import PenMark from "../components/shared/pen-mark/PenMark";
-import StampButton from "../components/shared/paper/StampButton";
+import Button from "../components/shared/button/Button";
 
 function Linked({ text, link }) {
   if (!link) return text;
@@ -47,9 +47,9 @@ export default function Resume({ variant = "product" }) {
             </Link>
           ))}
         </div>
-        <StampButton className="resume-toolbar__print" icon="professional" onClick={print}>
+        <Button appearance="portfolio" className="resume-toolbar__print" icon="professional" onClick={print}>
           Save as PDF
-        </StampButton>
+        </Button>
       </div>
 
       <article className="resume-sheet">
