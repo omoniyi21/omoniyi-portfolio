@@ -185,7 +185,7 @@
 .effect-paper--thought { --rotation:-2deg; left:35%; top:39%; width:20%; z-index:4; }.effect-paper--thought .effect-paper__content { inset:25% 15% 18%; transform:rotate(2deg); }.effect-paper--thought .paper-eyebrow { color:var(--color-ink-500); }.thought-copy { font-family:var(--font-family-personal); font-size:clamp(.8rem,1.3vw,1.3rem); line-height:1.06; margin:var(--space-3) 0 0; }
 .effect-paper--podcast { --rotation:2deg; left:58%; top:39%; width:30%; z-index:3; }.effect-paper--podcast .effect-paper__content { inset:20% 12% 15%; transform:rotate(-2deg); }.effect-paper--podcast h3 { font-family:var(--font-family-display); font-size:clamp(.55rem,.92vw,.95rem); letter-spacing:-.021em; line-height:.95; margin:var(--space-3) 0 var(--space-1); }.podcast-hosts { font-family:var(--font-family-personal); font-size:clamp(.52rem,.75vw,.78rem); line-height:1; margin:0; }.podcast-wave { align-items:center; border:1px solid rgb(71 56 47 / 38%); border-radius:var(--radius-sm); display:flex; gap:4%; height:17%; justify-content:center; margin-top:10%; padding:0 6%; }.podcast-wave i { background:rgb(61 52 47 / 65%); border-radius:var(--radius-pill); display:block; height:20%; width:5%; }.podcast-wave i:nth-child(2n) { height:52%; }.podcast-wave i:nth-child(3n) { height:74%; }.effect-paper--podcast small { display:block; font-family:var(--font-family-display); font-size:clamp(.19rem,.3vw,.31rem); letter-spacing:.08em; margin-top:9%; white-space:nowrap; }.effect-paper--playlist { --rotation:4deg; left:83.5%; top:52%; width:13%; z-index:var(--z-top); }.effect-paper--playlist .effect-paper__content { color:var(--color-butter-50); inset:16% 14% 12%; transform:rotate(-4deg); text-shadow:0 1px 2px rgb(0 0 0 / 35%); }.effect-paper--playlist .paper-eyebrow { border-bottom:1px solid rgb(255 253 245 / 78%); color:var(--color-butter-50); display:flex; justify-content:space-between; padding-bottom:13%; }.playlist-track { align-items:start; display:grid; gap:8%; grid-template-columns:15% 1fr; margin-top:17%; }.playlist-track b { color:var(--color-butter-50); font-family:var(--font-family-display); font-size:clamp(.25rem,.4vw,.42rem); font-weight:500; }.playlist-track p { color:var(--color-butter-50); font-family:var(--font-family-personal); font-size:clamp(.48rem,.68vw,.7rem); line-height:.85; margin:0; }.playlist-track small { color:var(--color-butter-50); display:block; font-family:var(--font-family-body); font-size:55%; line-height:1.5; margin-top:7%; }.personal-effects__trail { bottom:4%; left:35%; opacity:.72; position:absolute; width:16rem; z-index:var(--z-top); }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .personal-effects { grid-template-columns: 1fr; margin-left: 0; width: 100%; }
   .personal-effects { padding-top: clamp(3rem, 8vw, 4.5rem); }
   /* On a single-column tablet layout, do not stretch this editorial rail to
@@ -199,7 +199,7 @@
   .personal-effects__coordinates { right: .7rem; top: 13.4rem; }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 600px) {
   .personal-effects { padding-block: var(--space-8) var(--space-6); }
   .personal-effects__rail { min-height: 0; padding-top: 0; }
   .personal-effects__mobile-card { margin-top: var(--space-6); }
@@ -219,7 +219,7 @@
 }
 
 .personal-effects__coordinates { top:20.5rem; }
-@media(max-width:560px) { .personal-effects__coordinates { top:13.2rem; } }
+@media(max-width:600px) { .personal-effects__coordinates { top:13.2rem; } }
 
 /* The papers are hand-lettered: headings and bold text take the paper's own weight and leading, not the base type rules or the body leading. */
 .effect-paper__content { line-height: normal; }

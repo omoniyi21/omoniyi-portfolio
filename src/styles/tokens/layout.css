@@ -9,6 +9,16 @@
     --container-default: 1200px;
     --container-wide: 1440px;
   
+    /* Breakpoints (Foundations): xs 400, sm 600, md 980, lg 1200, xl 1440.
+       Media queries cannot read variables, so these are the reference:
+       write "max-width: 600px" / "min-width: 601px" and use only these five. */
+
+    --breakpoint-xs: 400px;
+    --breakpoint-sm: 600px;
+    --breakpoint-md: 980px;
+    --breakpoint-lg: 1200px;
+    --breakpoint-xl: 1440px;
+
     /* Navigation */
   
     --nav-height: 88px;

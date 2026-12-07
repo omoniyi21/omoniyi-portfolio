@@ -125,7 +125,7 @@
 
 @keyframes not-found-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .not-found { padding-top: 6.5rem; }
   .not-found__panel { display: flex; flex-direction: column; min-height: calc(100svh - 8rem); padding: var(--space-6); }
   .not-found__stardust { margin: var(--space-8) auto var(--space-2); max-width: 17.5rem; width: 70%; }

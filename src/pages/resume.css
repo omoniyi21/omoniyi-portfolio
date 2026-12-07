@@ -140,7 +140,7 @@
 .resume-skills dt { font: 600 .95rem var(--font-family-display); }
 .resume-skills dd { margin: 0; }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .resume-toolbar__print { margin-left: 0; }
   .resume-skills div { grid-template-columns: 1fr; }
 }

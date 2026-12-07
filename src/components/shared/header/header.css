@@ -404,7 +404,7 @@
 @media (max-width: 600px) {
   .paper-pill.is-open:not(.is-corner) .site-menu { right: auto; left: 50%; translate: -50% 0; }
 }
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   .paper-pill { --pill-gap: .5rem; --pill-pad: .75rem; --slip-pad: .375rem .5rem; }
 }
 

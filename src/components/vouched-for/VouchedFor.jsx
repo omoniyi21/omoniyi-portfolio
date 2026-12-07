@@ -19,7 +19,7 @@ function emphasize(text, phrases = []) {
 // Desktop shows the recommendations side by side as business cards.
 // Below that, one shows at a time: swipe (or use the arrows) and it loops,
 // so going past the last one brings back the first.
-const WIDE = "(min-width: 960px)";
+const WIDE = "(min-width: 981px)";
 
 function useIsWide() {
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia(WIDE).matches);

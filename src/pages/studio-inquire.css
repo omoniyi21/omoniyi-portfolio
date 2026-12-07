@@ -394,7 +394,7 @@
 /* Responsive                                                             */
 /* ---------------------------------------------------------------------- */
 
-@media (max-width: 720px) {
+@media (max-width: 600px) {
   .studio-inquire__grid,
   .studio-inquire__service-options {
     grid-template-columns: 1fr;

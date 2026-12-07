@@ -161,7 +161,7 @@
 html[data-motion="reduce"] .oui-shell, html[data-motion="reduce"] .oui-shell * { transition: none !important; }
 
 /* ---- smaller screens ----------------------------------------------------- */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .oui-shell-tabs { display: none; }
   .oui-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 300px auto; min-height: 0; }
   .oui-stage-photo { bottom: auto; height: 300px; clip-path: inset(0 round 24px); }

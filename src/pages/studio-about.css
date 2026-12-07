@@ -160,7 +160,7 @@
 
 .about-escape { border-top: 0; }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .about-hero { grid-template-columns: 1fr; }
   .about-hero__photo { aspect-ratio: 3 / 2; }
 }

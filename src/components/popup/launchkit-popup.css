@@ -44,7 +44,7 @@
     display: none;
 }
 
-@media (min-width: 560px) {
+@media (min-width: 601px) {
     .lk-popup__stub {
         position: absolute;
         right: 0;
@@ -109,7 +109,7 @@
     box-shadow: var(--shadow-folder);
 }
 
-@media (min-width: 560px) {
+@media (min-width: 601px) {
     .lk-popup__body { margin-right: 22%; border-top-right-radius: 0; border-bottom-right-radius: 0; }
 }
 

@@ -162,6 +162,6 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 600px) {
   .walkthrough__points { grid-template-columns: 1fr; }
 }

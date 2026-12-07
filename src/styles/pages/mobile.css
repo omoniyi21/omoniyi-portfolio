@@ -1,7 +1,7 @@
 /* Phone-first finishing pass: preserve the editorial system without shrinking it into a collage. */
 .mobile-menu-icon, .mobile-close-icon, .personal-effects__mobile-card { display: none; }
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   html { overflow-x: hidden; }
   body { min-width: 0; }
   .section, .container { min-width: 0; }
@@ -51,7 +51,7 @@
   .about-page, .observations-page { padding-left:var(--space-5); padding-right:var(--space-5); }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 600px) {
   /* The dossier becomes a normal, readable content card rather than tiny paper fragments. */
   .personal-effects { display:block; margin:0; padding:3.5rem var(--space-5) var(--space-10); width:100%; }
   .personal-effects__rail { min-height:0; padding:0; }
@@ -75,7 +75,7 @@
   .personal-effects__mobile-grid p { color:var(--text-secondary); font:.75rem/1.4 var(--font-family-body); margin:0; }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 400px) {
   .personal-effects__mobile-grid { grid-template-columns:1fr; }
   .personal-effects__mobile-grid article, .personal-effects__mobile-grid article:nth-child(even) { min-height:auto; padding:var(--space-4) 0; }
   .contact-form { padding:var(--space-5); }

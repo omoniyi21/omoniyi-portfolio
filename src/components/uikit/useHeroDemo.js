@@ -32,7 +32,7 @@ function timeline(title) {
   return beats;
 }
 
-const desktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 901px)").matches;
+const desktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 981px)").matches;
 
 export default function useHeroDemo({ enabled, title, stageRef }) {
   const [frame, setFrame] = useState(SETTLED);
