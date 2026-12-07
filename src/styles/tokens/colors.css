@@ -58,11 +58,11 @@
     --material-seal-drip: var(--color-plum-800);
 
     /* tape: see-through where it lies flat, solid where it folds back */
-    --material-tape: rgb(245 199 166 / 74%);
+    --material-tape: color-mix(in srgb, var(--color-peach-300) 74%, transparent);
     --material-tape-fold: var(--color-peach-200);
 
     /* paper clip wire */
-    --material-wire: #77718F;
+    --material-wire: var(--color-ink-500);
     --material-wire-back: var(--color-ink-600);
     --material-wire-shine: var(--color-lavender-50);
 }

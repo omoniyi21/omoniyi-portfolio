@@ -162,7 +162,7 @@
     background: var(--color-white);
 }
 
-.lk-popup__field input:focus-visible { outline: 2px solid var(--color-lavender-500); outline-offset: 1px; }
+.lk-popup__field input:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 1px; }
 
 .lk-popup__honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 

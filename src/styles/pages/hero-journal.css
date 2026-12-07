@@ -38,7 +38,7 @@
 .hero-journal .hero-projects__rail { width:100%; margin-left:0; padding:var(--space-2) var(--space-1) var(--space-6); grid-auto-columns:calc((100% - 2.5rem)/3); column-gap:var(--space-5); overflow-x:auto; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scroll-snap-type:x proximity; scroll-padding-inline:.25rem; scrollbar-width:thin; scrollbar-color:var(--color-plum-400) transparent; cursor:auto; }
 .hero-journal .hero-project { scroll-snap-align:start; min-width:0; }
 .hero-journal .hero-project__client { font-size:clamp(1.1rem,1.65vw,1.7rem); }
-.hero-journal :is(a,button,[tabindex]):focus-visible { outline:3px solid var(--color-plum-700); outline-offset:4px; }
+.hero-journal :is(a,button,[tabindex]):focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset:4px; }
 @keyframes sky-orbit { 0%,100% { transform:translate(0,0) rotate(-.4deg); } 50% { transform:translate(2px,-5px) rotate(.4deg); } }
 @keyframes sky-star { 0%,100% { transform:scale(.97) rotate(-2deg); } 50% { transform:scale(1.04) rotate(2deg); } }
 @keyframes sky-dust { 0%,100% { transform:translate(0,0); opacity:.38; } 50% { transform:translate(-5px,6px); opacity:.57; } }

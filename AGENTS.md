@@ -58,6 +58,10 @@ changing digits, and spending motion only on rare moments.
   else is calm and quick.
 - Phones (600px and below) keep a flat, plain reading card on the homepage:
   no paper texture behind text.
+- Focus: Portfolio pages draw every focus outline as
+  `var(--focus-ring-width) solid var(--focus-ring-color)` (2px lavender/700,
+  from `tokens/semantic.css`); pick only the offset per shape. Studio,
+  LaunchKit, the résumé and decks keep their own accent.
 - Accessibility: visible focus on every control, decorative art
   `aria-hidden`, text contrast at WCAG AA, and nothing that moves for more
   than five seconds without a way to stop it.

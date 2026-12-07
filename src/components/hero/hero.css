@@ -189,7 +189,7 @@
 .hero-stamp.is-inspecting .hero-stamp__az,
 .hero-stamp:focus-visible .hero-stamp__az { opacity: 0; animation: none; }
 .hero-stamp:focus-visible { outline: none; filter: drop-shadow(0 1px 2px var(--shadow-tint-10)) drop-shadow(0 4px 8px var(--shadow-tint-16)); }
-.hero-stamp:focus-visible .hero-stamp__inner { outline: 2px solid var(--color-lavender-800); outline-offset: -2px; }
+.hero-stamp:focus-visible .hero-stamp__inner { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: -2px; }
 @media (hover: hover) {
   .hero-stamp:hover { transform: rotate(2deg) translateY(-1.5px); filter: drop-shadow(0 1px 2px var(--shadow-tint-10)) drop-shadow(0 4px 8px var(--shadow-tint-16)); }
   .hero-stamp:hover .hero-stamp__vector { opacity: 0; animation: none; transform: translateY(6px); }
@@ -305,7 +305,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 .airmail:active { transform: translateY(1px) scale(.985); }
 .airmail:active .airmail__paper { box-shadow: none; }
-.airmail:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 5px; }
+.airmail:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 5px; }
 .airmail--block,
 .airmail--block .airmail__paper { display: block; }
 .airmail--block .airmail__label { justify-content: center; padding-inline: var(--space-4); }
@@ -334,7 +334,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 .hero-pen:hover .hero-pen__ink,
 .hero-pen:focus-visible .hero-pen__ink { stroke-dashoffset: 0; }
-.hero-pen:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 4px; border-radius: var(--radius-sm); }
+.hero-pen:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 4px; border-radius: var(--radius-sm); }
 
 /* ---------- picture cards ---------- */
 .picture-stack { position: relative; }
@@ -359,7 +359,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .picture-stack--fan { --fan-x: 112px; --fan-y: 14px; --fan-y-back: 22px; }
 .picture-stack--fan .picture-stack__under--back { transform: translate(calc(var(--fan-x) * -1), var(--fan-y-back)) rotate(-8deg); }
 .picture-stack--fan .picture-stack__under--mid { transform: translate(var(--fan-x), var(--fan-y)) rotate(7deg); }
-.picture-stack__under:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 4px; }
+.picture-stack__under:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 4px; }
 
 .picture-stack__top {
   box-shadow: 0 .5px 0 var(--shadow-tint-10), 0 10px 26px var(--shadow-tint-16);
@@ -373,7 +373,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   }
 }
 .picture-stack__link { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--radius-sm); background: var(--card-bg); }
-.picture-stack__link:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 4px; }
+.picture-stack__link:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 4px; }
 /* a faint inner edge that frames the image (Craft: image outlines) */
 .picture-stack__outline { position: absolute; inset: 0; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--shadow-tint-10); pointer-events: none; }
 
@@ -450,7 +450,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   background: var(--postcard-arrow-hover-fill);
 }
 .stack-arrows__btn:active { transform: translateY(1px); }
-.stack-arrows__btn:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 3px; }
+.stack-arrows__btn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 3px; }
 .hero-sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ==========================================================================
