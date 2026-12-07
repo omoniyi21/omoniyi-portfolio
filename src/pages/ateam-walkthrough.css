@@ -70,7 +70,7 @@
 
 .walkthrough__video figcaption {
   color: var(--text-secondary);
-  font-size: .9rem;
+  font-size: var(--text-caption);
   line-height: 1.5;
   margin-top: .75rem;
 }
@@ -81,7 +81,7 @@
 }
 
 .walkthrough__lede {
-  font-size: 1.08rem;
+  font-size: var(--text-body);
   line-height: var(--leading-body, 1.65);
   margin: 0 0 1.75rem;
   max-width: 46rem;
@@ -106,7 +106,7 @@
 }
 
 .walkthrough__point p {
-  font-size: .95rem;
+  font-size: var(--text-body-sm);
   line-height: 1.6;
   margin: 0;
 }

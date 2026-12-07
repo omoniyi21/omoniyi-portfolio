@@ -17,7 +17,7 @@
 .visual-hero__summary{color:var(--text-secondary);font-size:clamp(1rem,1.4vw,1.18rem);line-height:1.7;margin:0;max-width:60ch}
 .visual-hero__jump{border-block:1px solid var(--visual-line);display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin-top:3rem;padding-block:1.2rem}
 .visual-hero__jump a{align-items:baseline;display:flex;font:500 .8rem var(--font-family-display);gap:.6rem}
-.visual-hero__jump span{color:var(--color-plum-700);font-size:.68rem}
+.visual-hero__jump span{color:var(--color-plum-700);font-size:var(--text-micro)}
 
 .visual-group{border-top:1px solid var(--visual-line);margin-top:4rem;padding-top:4rem;scroll-margin-top:7rem}
 .visual-group:first-of-type{border-top:0;margin-top:0;padding-top:1rem}
@@ -38,12 +38,12 @@
 .visual-piece figcaption{margin-top:1.3rem;max-width:62ch}
 .visual-piece__kind{color:var(--color-plum-700);font:700 .65rem var(--font-family-display);letter-spacing:.11em;margin:0 0 .5rem;text-transform:uppercase}
 .visual-piece h3{font:500 clamp(1.3rem,1.8vw,1.65rem)/1.2 var(--font-family-display);letter-spacing:-.009em;margin:0 0 .7rem}
-.visual-piece figcaption>p{color:var(--text-secondary);font-size:.96rem;line-height:1.7;margin:0}
+.visual-piece figcaption>p{color:var(--text-secondary);font-size:var(--text-body-sm);line-height:1.7;margin:0}
 .visual-piece dl{display:flex;gap:.6rem;margin:1rem 0 0}
 .visual-piece dl div{border:1px solid var(--visual-line);border-radius:var(--radius-pill);display:flex;gap:.5rem;padding:.4rem .75rem;background:rgb(255 255 255 / 62%)}
 .visual-piece dt,.visual-piece dd{font:600 .65rem/1.4 var(--font-family-display);letter-spacing:.05em;margin:0;text-transform:uppercase}
 .visual-piece dt{color:var(--color-plum-700)}
-.visual-piece__credit{border-left:2px solid var(--color-peach-300,var(--color-peach-400));font-size:.85rem!important;margin-top:1rem!important;padding-left:.8rem}
+.visual-piece__credit{border-left:2px solid var(--color-peach-300,var(--color-peach-400));font-size:var(--text-caption)!important;margin-top:1rem!important;padding-left:.8rem}
 
 .visual-outro{border-top:1px solid var(--visual-line);margin-top:5rem;padding-top:4rem}
 .visual-outro h2{font:500 clamp(1.8rem,3vw,3rem)/1.2 var(--font-family-display);letter-spacing:-.013em;margin:0;max-width:34ch}

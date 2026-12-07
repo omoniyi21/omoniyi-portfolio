@@ -93,7 +93,7 @@
   margin-right: .375rem;
   color: var(--text-secondary);
   font-family: var(--font-family-personal);
-  font-size: 1.125rem;
+  font-size: var(--text-body);
   font-weight: var(--font-medium);
   transform: rotate(-3deg);
 }

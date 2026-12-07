@@ -35,7 +35,7 @@
 .work-card:last-child:nth-child(even){grid-column:1/-1}
 
 .work-card__meta{display:flex;justify-content:space-between}
-.work-card__meta span:first-child b{color:var(--color-lavender-500);font-size:.9rem;font-style:normal;margin-left:.4rem}
+.work-card__meta span:first-child b{color:var(--color-lavender-500);font-size:var(--text-caption);font-style:normal;margin-left:.4rem}
 .work-card__meta span:last-child{color:var(--text-secondary)}
 .work-card h2{font:500 clamp(2.15rem,3.3vw,3.7rem)/.9 var(--font-family-display);letter-spacing:-.021em;margin:.85rem 0 1.4rem}
 .work-card--house h2{font-size:clamp(2.6rem,4.5vw,5rem)}
@@ -79,7 +79,7 @@
   .work-card,.work-card--house{grid-column:auto;min-height:30rem}
   .work-card--house{min-height:36rem}
   .work-visual--screenshot,.work-card--house .work-visual--screenshot,.work-card:last-child .work-visual--screenshot{height:17rem}
-  .work-card__meta{font-size:.62rem;gap:1rem;letter-spacing:.04em}
+  .work-card__meta{font-size:var(--text-micro);gap:1rem;letter-spacing:.04em}
 }
 @media(prefers-reduced-motion:reduce){.work-card{transition:none}.work-card:hover{transform:none}}
 
@@ -102,7 +102,7 @@
 .work-card__facts{display:grid;gap:.45rem;margin:-.4rem 0 1.4rem}
 .work-card__facts div{display:grid;gap:.75rem;grid-template-columns:4.5rem 1fr}
 .work-card__facts dt{color:var(--text-secondary);font:700 .62rem/1.7 var(--font-family-display);letter-spacing:.14em;text-transform:uppercase}
-.work-card__facts dd{font-size:.95rem;line-height:1.45;margin:0}
+.work-card__facts dd{font-size:var(--text-body-sm);line-height:1.45;margin:0}
 
 /* ---------- groups: product work first, studio work after ---------- */
 .work-group--studio{margin:clamp(3.5rem,7vw,6rem) auto 0;max-width:100rem}

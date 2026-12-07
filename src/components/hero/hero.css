@@ -141,7 +141,7 @@
 
 /* ---------- printed and hand-drawn marks ---------- */
 .postcard__title {
-  font-size: 13px;
+  font-size: var(--text-micro);
   font-weight: var(--font-medium);
   letter-spacing: .22em;
   text-transform: uppercase;
@@ -149,7 +149,7 @@
   color: var(--color-ink-800);
 }
 .postcard__name p {
-  font-size: 13px;
+  font-size: var(--text-micro);
   font-weight: var(--font-medium);
   letter-spacing: .22em;
   text-transform: uppercase;
@@ -233,7 +233,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .postcard__subtitle { color: var(--color-ink-700); }
 
 .hero-ps__mark { margin: 0; font: 600 34px / 1 var(--font-family-personal); color: var(--postcard-ink); }
-.hero-ps__text { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--color-ink-700); }
+.hero-ps__text { margin: 8px 0 0; font-size: var(--text-body-sm); line-height: 1.6; color: var(--color-ink-700); }
 
 .postcard__to {
   display: flex;
@@ -467,7 +467,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   position: absolute;
   bottom: 120px;
   left: 632px;
-  font-size: 11px;
+  font-size: var(--text-micro);
   font-weight: var(--font-medium);
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -478,7 +478,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 .postcard__message { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 528px; height: 100%; padding-top: 64px; }
 .postcard--landscape .postcard__headline { margin-top: auto; max-width: 510px; font-size: 50px; line-height: 1; }
-.postcard--landscape .postcard__subtitle { margin-top: 32px; max-width: 500px; font-size: 18px; line-height: 1.55; }
+.postcard--landscape .postcard__subtitle { margin-top: 32px; max-width: 500px; font-size: var(--text-body); line-height: 1.55; }
 .postcard__actions { display: flex; align-items: center; gap: 32px; margin-top: 40px; }
 .postcard--landscape .postcard__ps { max-width: 510px; margin-top: auto; }
 
@@ -504,39 +504,39 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .postcard--portrait > :not(.card-paper__sheen, .card-paper__frame, .card-paper__burn, .card-paper__stock, .hero-stamp, .hero-postmark) { position: relative; }
 .postcard--portrait .postcard__stamp { --perf-hole: 2.1px; --perf-edge: 2.4px; --perf-step: 7px; top: 40px; right: 44px; width: 72px; height: 88px; }
 .postcard--portrait .postcard__postmark { --date-size: 7.8px; top: 54px; right: 103px; width: 74px; height: 74px; }
-.postcard--portrait .postcard__title { margin-bottom: 40px; padding-top: 4px; font-size: 12px; }
+.postcard--portrait .postcard__title { margin-bottom: 40px; padding-top: 4px; font-size: var(--text-micro); }
 .postcard--portrait .postcard__name { height: 56px; }
 .postcard--portrait .postcard__name .hero-squiggle { position: absolute; top: 20px; left: -4px; width: 160px; height: 32px; }
 .postcard--portrait .postcard__headline { margin-top: 32px; max-width: 560px; font-size: 44px; line-height: 1.02; }
-.postcard--portrait .postcard__subtitle { margin-top: 24px; max-width: 540px; font-size: 18px; line-height: 1.55; }
+.postcard--portrait .postcard__subtitle { margin-top: 24px; max-width: 540px; font-size: var(--text-body); line-height: 1.55; }
 .postcard--portrait .postcard__actions { margin-top: 32px; }
 /* a short line, the case-study title, a short line */
 .postcard__rule { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; padding-top: 32px; }
 .postcard__rule span { flex: none; width: 56px; height: 1px; background: var(--color-ink-300); }
-.postcard__rule p { font-size: 11px; font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-500); }
+.postcard__rule p { font-size: var(--text-micro); font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-500); }
 .postcard--portrait .postcard__arrows { justify-content: space-between; margin-top: 32px; }
 .postcard--portrait .postcard__stack { flex: none; width: 300px; height: 225px; margin: 16px 0 24px; }
 .postcard__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 40px; }
 .postcard--portrait .postcard__ps { max-width: 300px; }
 .postcard--portrait .hero-ps__mark { font-size: 32px; }
 .postcard--portrait .postcard__address { flex: none; width: 280px; }
-.postcard--portrait .postcard__to { font-size: 18px; }
+.postcard--portrait .postcard__to { font-size: var(--text-body); }
 .postcard--portrait .postcard__see-all { padding-bottom: 2px; }
-.postcard--portrait .hero-see-all { font-size: 14px; }
+.postcard--portrait .hero-see-all { font-size: var(--text-caption); }
 
 /* ==========================================================================
    PHONE (600px and down): no card, the page itself
    ========================================================================== */
 .hero-phone { position: relative; padding: 64px 0 32px; } /* clears the header pill */
 .hero-phone p { margin: 0; }
-.hero-phone__title { font-size: 11px; font-weight: var(--font-medium); letter-spacing: .2em; text-transform: uppercase; color: var(--color-ink-800); }
+.hero-phone__title { font-size: var(--text-micro); font-weight: var(--font-medium); letter-spacing: .2em; text-transform: uppercase; color: var(--color-ink-800); }
 .hero-phone__squiggle { width: 120px; height: 24px; margin: 4px 0 0 -3px; }
 .hero-phone__stack { --fan-x: 52px; --fan-y: 10px; --fan-y-back: 16px; width: 236px; height: 177px; margin: 24px auto 0; }
-.hero-phone__stack .picture-stack__note { left: 16px; padding-left: 36px; font-size: 12px; }
+.hero-phone__stack .picture-stack__note { left: 16px; padding-left: 36px; font-size: var(--text-micro); }
 .hero-phone__arrows { gap: 12px; margin-top: 40px; }
-.hero-phone__case { flex: 1; font-size: 11px; font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-800); }
+.hero-phone__case { flex: 1; font-size: var(--text-micro); font-weight: var(--font-medium); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-800); }
 .hero-phone__rule { display: block; height: 1px; margin: 12px 56px 0; background: var(--color-ink-300); }
-.hero-phone__years { margin-top: 8px !important; font-size: 11px; font-weight: var(--font-medium); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-500); }
+.hero-phone__years { margin-top: 8px !important; font-size: var(--text-micro); font-weight: var(--font-medium); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--color-ink-500); }
 .hero-phone__headline {
   margin: 24px 0 0;
   font: var(--font-medium) 23px / 1.15 var(--font-family-display);
@@ -565,7 +565,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .hero-phone__postmark { --date-size: 6.5px; top: 27px; right: 64px; width: 60px; height: 60px; }
 .hero-phone__ps { position: relative; max-width: 196px; }
 .hero-phone__ps .hero-ps__mark { font-size: 28px; }
-.hero-phone__ps .hero-ps__text { font-size: 15px; }
+.hero-phone__ps .hero-ps__text { font-size: var(--text-caption); }
 .hero-phone__secondary { margin-top: 12px; }
 
 /* ==========================================================================
