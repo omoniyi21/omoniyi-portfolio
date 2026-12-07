@@ -220,3 +220,7 @@
 
 .personal-effects__coordinates { top:20.5rem; }
 @media(max-width:560px) { .personal-effects__coordinates { top:13.2rem; } }
+
+/* The papers are hand-lettered: headings and bold text take the paper's own weight and leading, not the base type rules or the body leading. */
+.effect-paper__content { line-height: normal; }
+.effect-paper__content :where(h3, b, small) { font-weight: inherit; line-height: inherit; }
