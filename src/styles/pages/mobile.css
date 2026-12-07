@@ -72,7 +72,7 @@
   .personal-effects__mobile-grid { display:grid; gap:0; grid-template-columns:repeat(2, minmax(0, 1fr)); position:relative; }
   .personal-effects__mobile-grid article { border-top:1px solid rgb(34 30 44 / 12%); min-height:8.5rem; padding:1rem .85rem 1rem 0; }
   .personal-effects__mobile-grid article:nth-child(even) { padding-left:.85rem; padding-right:0; }
-  .personal-effects__mobile-grid span { color:#80564a; display:block; font:700 .52rem/1.3 var(--font-family-display); letter-spacing:.13em; text-transform:uppercase; }
+  .personal-effects__mobile-grid span { color:var(--color-peach-700); display:block; font:700 .52rem/1.3 var(--font-family-display); letter-spacing:.13em; text-transform:uppercase; }
   .personal-effects__mobile-grid h3 { color:var(--text-primary); font:500 1.15rem/1.02 var(--font-family-display); letter-spacing:-.017em; margin:.5rem 0 .35rem; }
   .personal-effects__mobile-grid p { color:var(--text-secondary); font:.75rem/1.4 var(--font-family-body); margin:0; }
 }

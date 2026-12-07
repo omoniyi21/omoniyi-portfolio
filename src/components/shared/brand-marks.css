@@ -22,8 +22,8 @@
   padding: 20px;
 }
 .space-mark__pro-note { margin-top: 2px; margin-right: -4px; }
-.space-mark--pro.space-mark--light { background: var(--color-butter-100); color: #111111; }
-.space-mark--pro.space-mark--dark { background: #111111; color: var(--color-butter-100); }
+.space-mark--pro.space-mark--light { background: var(--color-butter-100); color: var(--color-ink-900); }
+.space-mark--pro.space-mark--dark { background: var(--color-ink-900); color: var(--color-butter-100); }
 
 /* 02 — The Engine: eye mark + Omoniyi / STUDIO (lockup B) */
 .space-mark--studio {
@@ -52,7 +52,7 @@
   text-transform: uppercase;
 }
 .space-mark--studio.space-mark--light { background: #ffffff; border-color: var(--color-lavender-50); color: #000000; }
-.space-mark--studio.space-mark--dark { background: #801919; border-color: #590000; color: var(--color-peach-50); }
+.space-mark--studio.space-mark--dark { background: var(--color-pink-800); border-color: var(--color-pink-900); color: var(--color-peach-50); }
 
 /* 03 — The Foundations: omoniyi. + ui tag */
 .space-mark--ui {
@@ -62,7 +62,7 @@
   padding: 20px;
 }
 .space-mark--ui.space-mark--light { background: var(--color-plum-300); border-color: var(--color-lavender-50); }
-.space-mark--ui.space-mark--dark { background: #111111; }
+.space-mark--ui.space-mark--dark { background: var(--color-ink-900); }
 
 /* Bare: the untiled lockup for page headers — no tile, inherits ink colour */
 .space-mark--bare {

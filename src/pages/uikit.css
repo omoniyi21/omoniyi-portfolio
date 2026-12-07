@@ -7,7 +7,7 @@
   --oui-soft: var(--background-page-alt, var(--color-lavender-50));
   --oui-accent: var(--color-plum-200);
   --oui-pink: var(--color-pink-100);
-  --oui-border: #dfd9cf;
+  --oui-border: var(--color-ink-200);
   --oui-success: #d9efdf;
   --oui-on-accent: var(--color-ink-900);
   background: var(--oui-page);
@@ -55,7 +55,7 @@
 .oui-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
 .oui-play-section { padding-block: 64px; scroll-margin-top: 24px; }
 .oui-playground { max-width: 1168px; margin-inline: auto; border: 1px solid var(--oui-border); border-radius: 24px; padding: 32px; background: var(--oui-surface); transition: background var(--motion-productive-long), color var(--motion-productive-long), border-color var(--motion-productive-long); }
-.oui-playground[data-theme="dark"] { --oui-ink: #fff; --oui-on-accent: #fff; --oui-muted: #d9cdec; --oui-surface: #302a3c; --oui-soft: #241f2e; --oui-accent: #74609e; --oui-pink: #66518c; --oui-border: #665775; --oui-success: #51466a; }
+.oui-playground[data-theme="dark"] { --oui-ink: #fff; --oui-on-accent: #fff; --oui-muted: var(--color-lavender-200); --oui-surface: var(--color-ink-800); --oui-soft: var(--color-ink-800); --oui-accent: var(--color-plum-600); --oui-pink: var(--color-plum-700); --oui-border: var(--color-ink-600); --oui-success: var(--color-plum-800); }
 .oui-demo-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
 .oui-theme-controls { display: flex; gap: 8px; }
 .oui-theme-controls button, .oui-switch { border: 0; min-height: 44px; border-radius: 999px; padding: 10px 14px; background: var(--oui-soft); color: var(--oui-ink); font-size: 12px; white-space: nowrap; }
@@ -103,7 +103,7 @@
 .oui-app-projects > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 8px; background: var(--oui-soft); }
 .oui-app-projects .oui-badge { font-size: 10px; white-space: nowrap; align-self: center; }
 .oui-preview figcaption { margin-top: 24px; font-size: 14px; }
-.oui-preview figcaption span { display: block; margin-top: 8px; font-size: 11px; color: #514662; }
+.oui-preview figcaption span { display: block; margin-top: 8px; font-size: 11px; color: var(--color-ink-700); }
 .oui-editions-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-block: 32px; }
 .oui-edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .oui-edition { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px; border: 1px solid var(--oui-border); border-radius: 24px; background: var(--oui-surface); min-width: 0; }
@@ -144,9 +144,9 @@
 .oui-dialog-body { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .oui-dialog-body .oui-field input { background: var(--oui-soft); }
 .oui-consent { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
-.oui-consent input { width: 20px; height: 20px; flex-shrink: 0; accent-color: #74609e; margin: 2px 0 0; }
+.oui-consent input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--color-plum-600); margin: 2px 0 0; }
 .oui-dialog a:not(.oui-button) { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.oui-page .oui-form-error { color: #a52b3f; font-size: 14px; }
+.oui-page .oui-form-error { color: var(--color-pink-700); font-size: 14px; }
 .oui-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .oui-revealed { animation: oui-entrance var(--motion-productive-long) var(--ease-productive) both; }
 @keyframes oui-entrance { from { opacity: .4; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
@@ -256,16 +256,16 @@ html[data-motion="reduce"] .oui-page .oui-button:hover, html[data-motion="reduce
    text, and lavender that stays lavender so the pills glow.
    ========================================================================== */
 .oui-page[data-theme="dark"] {
-  --oui-page: #1c1824; --oui-ink: var(--color-butter-100); --oui-muted: #d9cdec; --oui-surface: #302a3c; --oui-soft: #241f2e;
-  --oui-accent: var(--color-plum-200); --oui-pink: #66518c; --oui-border: #665775; --oui-success: #51466a;
+  --oui-page: var(--color-ink-900); --oui-ink: var(--color-butter-100); --oui-muted: var(--color-lavender-200); --oui-surface: var(--color-ink-800); --oui-soft: var(--color-ink-800);
+  --oui-accent: var(--color-plum-200); --oui-pink: var(--color-plum-700); --oui-border: var(--color-ink-600); --oui-success: var(--color-plum-800);
   color-scheme: dark;
 }
-.oui-page[data-theme="dark"] .oui-maker { background: #120f18; }
+.oui-page[data-theme="dark"] .oui-maker { background: var(--color-ink-900); }
 /* the drawn wordmark is a dark-ink file; flip it to light on the plum ground */
 .oui-page[data-theme="dark"] .ecosystem-wordmark img:first-child { filter: invert(1); }
 .oui-page[data-theme="dark"] :focus-visible { outline-color: var(--oui-ink); }
 /* the playground keeps its own light/dark switch, whatever the page theme */
-.oui-playground[data-theme="light"] { --oui-page: var(--color-butter-100); --oui-ink: var(--color-ink-900); --oui-muted: var(--color-ink-500); --oui-surface: #fff; --oui-soft: var(--color-lavender-50); --oui-accent: var(--color-plum-200); --oui-pink: var(--color-pink-100); --oui-border: #dfd9cf; --oui-success: #d9efdf; color: var(--oui-ink); }
+.oui-playground[data-theme="light"] { --oui-page: var(--color-butter-100); --oui-ink: var(--color-ink-900); --oui-muted: var(--color-ink-500); --oui-surface: #fff; --oui-soft: var(--color-lavender-50); --oui-accent: var(--color-plum-200); --oui-pink: var(--color-pink-100); --oui-border: var(--color-ink-200); --oui-success: #d9efdf; color: var(--oui-ink); }
 .oui-page-theme { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--oui-soft); }
 .oui-page .oui-page-theme button { min-height: 40px; background: transparent; color: var(--oui-ink); cursor: pointer; }
 .oui-page .oui-page-theme button[aria-pressed="true"] { background: var(--oui-accent); color: var(--oui-on-accent); }
@@ -307,7 +307,7 @@ html[data-motion="reduce"] .oui-page .oui-button:hover, html[data-motion="reduce
    dark glass, below the status bar drawn in the image, in the dark tokens. */
 .oui-phone {
   position: relative; width: 340px; aspect-ratio: 720 / 1306;
-  --oui-ink: var(--color-butter-100); --oui-muted: #d9cdec; --oui-surface: #302a3c; --oui-soft: #241f2e; --oui-pink: #66518c; --oui-border: #665775; --oui-success: #51466a; --oui-accent: var(--color-plum-200);
+  --oui-ink: var(--color-butter-100); --oui-muted: var(--color-lavender-200); --oui-surface: var(--color-ink-800); --oui-soft: var(--color-ink-800); --oui-pink: var(--color-plum-700); --oui-border: var(--color-ink-600); --oui-success: var(--color-plum-800); --oui-accent: var(--color-plum-200);
   color: var(--oui-ink); font-size: 12px; line-height: 1.35; text-align: left;
 }
 .oui-phone-frame { position: absolute; inset: 0; width: 100%; height: 100%; } /* the soft shadow is baked into the image */

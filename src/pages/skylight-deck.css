@@ -4,12 +4,12 @@
   --deck-paper: var(--background-page);
   --deck-ink: var(--color-black);
   --deck-iris: var(--color-lavender-500);
-  --deck-plum: #5b2a48;
+  --deck-plum: var(--color-pink-800);
   --deck-rule: rgb(23 23 23 / 7%);
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  background: #ece9dc;
+  background: var(--color-peach-100);
   color: var(--deck-ink);
   font-family: var(--font-family-body);
 }

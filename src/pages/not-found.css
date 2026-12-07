@@ -61,7 +61,7 @@
   margin: 0;
 }
 
-.not-found__eyebrow span { color: #ff5aa6; font-size: 1rem; margin-left: .3rem; }
+.not-found__eyebrow span { color: var(--color-pink-500); font-size: 1rem; margin-left: .3rem; }
 
 .not-found__stardust {
   align-self: center;
@@ -120,8 +120,8 @@
 }
 
 .not-found__dust { border-radius: 50%; filter: blur(1px); pointer-events: none; position: absolute; }
-.not-found__dust--one { background: var(--color-pink-400); box-shadow: 0 0 0 7px rgb(255 143 191 / 15%), 6rem 4rem 0 -2px var(--color-lavender-500), 12rem 8rem 0 -3px #ffbb70; height: .45rem; left: 7%; top: 20%; width: .45rem; }
-.not-found__dust--two { background: var(--color-lavender-500); bottom: 14%; box-shadow: 0 0 0 9px rgb(117 105 227 / 13%), -8rem -3rem 0 -2px var(--color-pink-400), 6rem -8rem 0 -1px #ffbb70; height: .5rem; right: 9%; width: .5rem; }
+.not-found__dust--one { background: var(--color-pink-400); box-shadow: 0 0 0 7px rgb(255 143 191 / 15%), 6rem 4rem 0 -2px var(--color-lavender-500), 12rem 8rem 0 -3px var(--color-peach-300); height: .45rem; left: 7%; top: 20%; width: .45rem; }
+.not-found__dust--two { background: var(--color-lavender-500); bottom: 14%; box-shadow: 0 0 0 9px rgb(117 105 227 / 13%), -8rem -3rem 0 -2px var(--color-pink-400), 6rem -8rem 0 -1px var(--color-peach-300); height: .5rem; right: 9%; width: .5rem; }
 
 @keyframes not-found-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
 
