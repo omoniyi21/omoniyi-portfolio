@@ -23,7 +23,7 @@
 
 .vouched__title {
   color: var(--color-ink-900);
-  font: 400 clamp(2.5rem, 5vw, 3.5rem) / 1.1 var(--font-family-display);
+  font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display);
   margin: 0;
 }
 

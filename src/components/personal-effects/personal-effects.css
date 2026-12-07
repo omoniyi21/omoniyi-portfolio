@@ -35,10 +35,10 @@
   margin-top: 3.25rem;
   color: var(--text-primary);
   font-family: var(--font-family-display);
-  font-size: clamp(3rem, 4.65vw, 5.5rem);
-  font-weight: 500;
+  font-size: var(--text-display-lg);
+  font-weight: var(--font-regular);
   letter-spacing: -.022em;
-  line-height: .88;
+  line-height: var(--leading-display);
   max-width: 7.25ch;
 }
 
