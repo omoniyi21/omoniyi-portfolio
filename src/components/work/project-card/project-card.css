@@ -30,9 +30,9 @@
 
     transition:
 
-        transform var(--motion-normal),
+        transform var(--motion-productive-long),
 
-        box-shadow var(--motion-normal);
+        box-shadow var(--motion-productive-long);
 
 }
 

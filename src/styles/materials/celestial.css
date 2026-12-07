@@ -67,8 +67,8 @@
     transform: scale(.96);
 
     transition:
-        opacity var(--motion-normal) var(--ease-standard),
-        transform var(--motion-normal) var(--ease-standard);
+        opacity var(--motion-productive-long) var(--ease-productive),
+        transform var(--motion-productive-long) var(--ease-productive);
 
     pointer-events: none;
 

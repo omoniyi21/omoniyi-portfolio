@@ -3,7 +3,8 @@
    Two tiers, modelled on IBM Carbon's productive / expressive split.
    Productive: everyday UI feedback — quick, ease-out, never in the way.
    Expressive: brand moments — slower, a little overshoot, used sparingly.
-   Each space picks its personality from the same scale:
+   One set of names. Portfolio is the default; Studio and LaunchKit are
+   themes at the bottom of this file that re-point the same names:
      Portfolio  "hand-placed"  expressive springs, small tilts, pen marks
      Studio     "typeset"      ease-out, no overshoot, longer settles
      LaunchKit  "productive"   productive curves only, no rotation
@@ -11,6 +12,7 @@
    on-site switch) turns movement into instant changes or plain fades.
    ========================================================================== */
 
+/* Theme: Portfolio (default) */
 :root {
   /* durations */
   --motion-productive-short: 150ms;
@@ -28,12 +30,27 @@
   --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);                 /* a hand drawing a line */
   --ease-launch: cubic-bezier(0.22, 1, 0.36, 1);             /* LaunchKit: quick start, soft landing */
   --ease-hand-placed: linear(0, 0.25 8%, 0.72 22%, 1.02 40%, 1.04 52%, 1.005 72%, 1);  /* soft spring, ~4% overshoot */
+}
 
-  /* legacy names, kept so older rules still resolve */
-  --motion-fast: var(--motion-productive-short);
-  --motion-normal: var(--motion-productive-long);
-  --motion-slow: var(--motion-expressive);
-  --ease-standard: var(--ease-productive);
-  --ease-out: var(--ease-productive);
-  --ease-in-out: var(--ease-expressive);
+/* Theme: Studio, "typeset". Longer, calm ease-out settles, no bounce. */
+.studio-page {
+  --motion-productive-short: 220ms;
+  --motion-productive: 280ms;
+  --motion-productive-long: 360ms;
+  --motion-expressive-short: 480ms;
+  --motion-expressive: 600ms;
+  --motion-expressive-long: 700ms;
+  --ease-productive: var(--ease-typeset);
+  --ease-expressive: var(--ease-typeset);
+  --ease-hand-placed: var(--ease-typeset);
+}
+
+/* Theme: LaunchKit, "productive". Expressive names are held to the
+   productive tier: no overshoot, no rotation. */
+.oui-page {
+  --motion-expressive-short: var(--motion-productive-long);
+  --motion-expressive: var(--motion-productive-long);
+  --motion-expressive-long: var(--motion-productive-long);
+  --ease-expressive: var(--ease-productive);
+  --ease-hand-placed: var(--ease-productive);
 }
