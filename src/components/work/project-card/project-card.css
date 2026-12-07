@@ -20,13 +20,13 @@
 
     overflow: hidden;
 
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-2xl);
 
     background: var(--surface-secondary);
 
     aspect-ratio: 16 / 10;
 
-    box-shadow: var(--shadow-floating);
+    box-shadow: var(--shadow-sheet);
 
     transition:
 
@@ -43,7 +43,7 @@
         translateY(-6px);
 
     box-shadow:
-        var(--shadow-floating-hover);
+        var(--shadow-folder);
 
 }
 

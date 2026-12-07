@@ -109,7 +109,7 @@
 
 .favorites-slider__artifact > img {
   display: block;
-  filter: drop-shadow(7px 11px 8px rgb(61 43 30 / 13%)) drop-shadow(14px 25px 20px rgb(61 43 30 / 11%));
+  filter: drop-shadow(7px 11px 8px var(--shadow-tint-16)) drop-shadow(14px 25px 20px var(--shadow-tint-10));
   height: auto;
   width: 100%;
 }

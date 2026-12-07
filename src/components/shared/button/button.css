@@ -120,7 +120,7 @@
 
 
   .button--secondary {
-    background: rgba(255,255,255,.92);
+    background: var(--glass-90);
   
     color: var(--text-primary);
   

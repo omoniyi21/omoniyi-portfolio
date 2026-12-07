@@ -52,7 +52,7 @@
 }
 
 /* brand marks keep their own colours; hover lifts them instead */
-.site-footer__social a { border-radius: 4px; transition: transform 150ms ease-out; }
+.site-footer__social a { border-radius: var(--radius-sm); transition: transform 150ms ease-out; }
 .site-footer__social a:hover,
 .site-footer__social a:focus-visible { transform: translateY(-1px); }
 .site-footer__social a:focus-visible { outline: 2px solid var(--color-lavender-500); outline-offset: 3px; }

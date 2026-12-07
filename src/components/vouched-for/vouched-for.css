@@ -154,7 +154,7 @@
 }
 
 .vouched-card__link:focus-visible {
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   outline: 2px solid var(--color-lavender-500);
   outline-offset: 3px;
 }
@@ -202,7 +202,7 @@
 .vouched__track::-webkit-scrollbar { display: none; }
 
 .vouched__track:focus-visible {
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   outline: 2px solid var(--color-lavender-500);
   outline-offset: 2px;
 }

@@ -10,7 +10,7 @@
 .hero-journal .hero__title { font-size:clamp(2.65rem,4.7vw,5.5rem); line-height:.98; letter-spacing:-.07em; }
 .hero-journal .hero__description { font-size:clamp(1rem,1.35vw,1.2rem); max-width:32rem; color:var(--color-ink-700); line-height:1.5; }
 .hero-journal .hero__button { margin-top:1.65rem; }
-.hero-message-sticker { position:relative; align-self:flex-start; display:grid; place-items:center; box-sizing:border-box; width:8.5rem; height:8.5rem; flex-shrink:0; padding:1rem; margin:1.5rem 0 0 .25rem; border:3px solid var(--color-butter-50); border-radius:50%; background:var(--color-ink-200) radial-gradient(var(--color-plum-500) 1.5px,transparent 1.7px) center/12px 12px; color:var(--color-ink-800); box-shadow:1px 3px 3px #47344426; transform:rotate(-5deg); text-align:center; }
+.hero-message-sticker { position:relative; align-self:flex-start; display:grid; place-items:center; box-sizing:border-box; width:8.5rem; height:8.5rem; flex-shrink:0; padding:1rem; margin:1.5rem 0 0 .25rem; border:3px solid var(--color-butter-50); border-radius:50%; background:var(--color-ink-200) radial-gradient(var(--color-plum-500) 1.5px,transparent 1.7px) center/12px 12px; color:var(--color-ink-800); box-shadow:1px 3px 3px var(--shadow-tint-16); transform:rotate(-5deg); text-align:center; }
 .hero-message-sticker span { display:grid; place-content:center; width:100%; height:100%; border-radius:50%; background:var(--color-butter-50); font:500 1.18rem/1.08 var(--font-family-personal); }
 .scorpio-scene { position:relative; width:110%; margin-left:-5%; aspect-ratio:700/560; isolation:isolate; }
 .scorpio-map,.scorpio-dust { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
@@ -105,7 +105,7 @@
 .hero-journal .hero-projects__controls { top:.15rem; }
 .hero-journal .hero-projects__controls button { width:36px; height:36px; font-size:1rem; }
 .hero-journal .hero-projects__rail { grid-auto-columns:calc((100% - 2.5rem)/3); margin-top:0; padding:.5rem 0 1.5rem; }
-.hero-journal .hero-project { min-height:12rem; padding:1.5rem 1.6rem 1.25rem; border:1px solid #b6a3c3aa; border-radius:1.3rem; background:#fffbedb3; box-shadow:0 3px 14px #73624208; column-gap:1rem; }
+.hero-journal .hero-project { min-height:12rem; padding:1.5rem 1.6rem 1.25rem; border:1px solid #b6a3c3aa; border-radius:var(--radius-2xl); background:#fffbedb3; box-shadow:0 3px 14px #73624208; column-gap:1rem; }
 .hero-journal .hero-project__client { font-family:var(--font-family-body); font-size:clamp(1.2rem,1.65vw,1.75rem); font-weight:700; letter-spacing:-.045em; }
 .hero-journal .hero-project__title { font-size:clamp(.875rem,1.15vw,1.125rem); margin-top:0; color:var(--color-ink-500); }
 .hero-journal .hero-project__description { font-size:.9375rem; line-height:1.4; margin-top:1.15rem; color:var(--color-ink-500); max-width:none; }
@@ -169,8 +169,8 @@
 /* Preserve the original slider copy and lifted card treatment. */
 .hero-journal .hero-projects__count { display:inline; }
 .hero-journal .hero-projects__heading::after { display:none; }
-.hero-journal .hero-project { box-shadow:var(--shadow-floating); border-color:rgb(111 94 185 / 16%); }
-.hero-journal .hero-project:hover { box-shadow:var(--shadow-floating-hover); }
+.hero-journal .hero-project { box-shadow:var(--shadow-sheet); border-color:rgb(111 94 185 / 16%); }
+.hero-journal .hero-project:hover { box-shadow:var(--shadow-folder); }
 .hero-journal .hero-projects__rail { padding-bottom:2.5rem; }
 .hero-journal .hero-project__footer { border-top:0; justify-content:space-between; gap:1rem; }
 .hero-journal .hero-project__description { color:rgb(40 36 49 / 88%); }

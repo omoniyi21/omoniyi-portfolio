@@ -937,7 +937,7 @@ html[data-motion="reduce"] .studio-work__track { transition: none; }
   height: 100%;
   object-fit: contain;
   object-position: center top;
-  border-radius: 0.3rem;
+  border-radius: var(--radius-sm);
   transition: transform var(--motion-slow) var(--ease-standard);
 }
 
@@ -1557,7 +1557,7 @@ html[data-motion="reduce"] .studio-work__track { transition: none; }
 .studio-client-roll__label p { margin: 0; }
 .studio-client-roll__pause {
   border: 1px solid var(--studio-border-light);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: none;
   color: inherit;
   font: inherit;
@@ -1584,7 +1584,7 @@ html[data-motion="reduce"] .studio-client-roll__pause { display: none; }
 
 /* Team offers (fractional lane) ---------------------------------------- */
 .studio-team{margin-top:clamp(2.5rem,5vw,3.5rem)}
-.studio-team__card{align-items:center;border:1px solid rgba(23,21,29,.16);border-radius:1.25rem;display:grid;gap:1.5rem 3rem;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;padding:clamp(1.5rem,3vw,2.25rem)}
+.studio-team__card{align-items:center;border:1px solid rgba(23,21,29,.16);border-radius:var(--radius-2xl);display:grid;gap:1.5rem 3rem;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;padding:clamp(1.5rem,3vw,2.25rem)}
 .studio-team__card h3{font-family:var(--studio-serif);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:400;line-height:1.15;margin:.5rem 0 .75rem}
 .studio-team__desc{margin:0;max-width:52ch;opacity:.8}
 .studio-team__card ul{display:grid;gap:.6rem;list-style:none;margin:0;padding:0}
