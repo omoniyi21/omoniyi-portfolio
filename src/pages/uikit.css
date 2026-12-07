@@ -230,23 +230,6 @@
 @media(max-width:1100px){.oui-nav nav{display:none}}
 @media(max-width:600px){.oui-nav{min-height:100px}.oui-nav .ecosystem-switcher a{font-size:.72rem}}
 
-/* ==========================================================================
-   LaunchKit motion personality: "productive"
-   Productive curves only (150–240 ms), no overshoot, no rotation. Motion
-   here exists to show component states, because that is what builders
-   are evaluating. Expressive tokens are clamped to the productive tier.
-   ========================================================================== */
-.oui-page {
-  --motion-expressive-short: var(--motion-productive-long);
-  --motion-expressive: var(--motion-productive-long);
-  --motion-expressive-long: var(--motion-productive-long);
-  --ease-expressive: var(--ease-productive);
-  --ease-hand-placed: var(--ease-productive);
-  --motion-slow: var(--motion-productive-long);
-  --ease-standard: var(--ease-productive);
-  --ease-in-out: var(--ease-productive);
-  --ease-out: var(--ease-productive);
-}
 .oui-page .oui-button, .oui-preview { transition-timing-function: var(--ease-productive); }
 html[data-motion="reduce"] .oui-page *, html[data-motion="reduce"] .oui-page *::before, html[data-motion="reduce"] .oui-page *::after { animation: none !important; transition: none !important; }
 html[data-motion="reduce"] .oui-page .oui-button:hover, html[data-motion="reduce"] .oui-preview:hover { transform: none; }

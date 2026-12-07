@@ -26,12 +26,12 @@
     user-select: none;
   
     transition:
-      background-color var(--motion-fast) var(--ease-standard),
-      border-color var(--motion-fast) var(--ease-standard),
-      color var(--motion-fast) var(--ease-standard),
-      transform var(--motion-fast) var(--ease-standard),
-      box-shadow var(--motion-fast) var(--ease-standard),
-      filter var(--motion-fast) var(--ease-standard);
+      background-color var(--motion-productive-short) var(--ease-productive),
+      border-color var(--motion-productive-short) var(--ease-productive),
+      color var(--motion-productive-short) var(--ease-productive),
+      transform var(--motion-productive-short) var(--ease-productive),
+      box-shadow var(--motion-productive-short) var(--ease-productive),
+      filter var(--motion-productive-short) var(--ease-productive);
   }
   
   .button:focus-visible {
@@ -68,7 +68,7 @@
     flex-shrink: 0;
   
     transition:
-      transform var(--motion-fast) var(--ease-standard);
+      transform var(--motion-productive-short) var(--ease-productive);
   }
 
     /* primary button */

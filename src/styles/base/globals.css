@@ -134,7 +134,7 @@
     text-decoration: none;
   
     transition:
-      color var(--motion-normal) var(--ease-standard);
+      color var(--motion-productive-long) var(--ease-productive);
   }
   
   a:hover {
