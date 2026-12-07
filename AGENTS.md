@@ -83,3 +83,5 @@ changing digits, and spending motion only on rare moments.
 - Recommendation highlights come from `highlights` in `src/data/recommendations.js`; the quotes stay verbatim.
 
 - Portfolio page and section headings have no decorative eyebrow or kicker rows. Keep useful article metadata, form field labels, navigation and alternate Studio/UI Kit themes intact.
+
+- Observations index uses natural-height cards aligned to the start of two-column rows, one column on phones; center covers in their media area without cropping or fixed card heights to fit each post’s content.
