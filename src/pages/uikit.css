@@ -135,7 +135,7 @@
 .oui-footer { width: min(100% - 64px, 1376px); display: flex; align-items: center; gap: 32px; padding-block: 32px; font-size: 14px; }
 .oui-footer .oui-wordmark { margin-right: auto; }
 .oui-footer > span { color: var(--oui-muted); }
-.oui-skip { position: fixed; top: -100px; left: 24px; padding: 12px 24px; z-index: 1000; background: white; border-radius: var(--radius-md); }
+.oui-skip { position: fixed; top: -100px; left: 24px; padding: 12px 24px; z-index: var(--z-modal); background: white; border-radius: var(--radius-md); }
 .oui-skip:focus { top: 16px; }
 .oui-dialog { --oui-surface: #fff; --oui-ink: var(--color-ink-900); --oui-muted: var(--color-ink-500); --oui-soft: var(--color-lavender-50); border: 1px solid var(--oui-border); border-radius: var(--radius-2xl); background: white; color: var(--color-ink-900); width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 40px; margin: auto; box-shadow: 0 24px 80px var(--shadow-tint-16); overflow-y: auto; }
 .oui-dialog::backdrop { background: #17171770; backdrop-filter: blur(4px); }

@@ -19,8 +19,8 @@
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: .85rem;
-  margin: 0 0 1.35rem;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
 }
 
 .favorites-slider .favorites-slider__eyebrow {
@@ -28,7 +28,7 @@
   color: var(--text-pink);
   display: inline-flex;
   font: 700 .78rem/1 var(--font-family-display);
-  gap: .5rem;
+  gap: var(--space-2);
   letter-spacing: .18em;
   margin: 0;
   max-width: none;
@@ -52,7 +52,7 @@
 
 .favorites-slider__controls {
   display: inline-flex;
-  gap: .4rem;
+  gap: var(--space-2);
   margin-left: auto;
 }
 
@@ -94,7 +94,7 @@
   flex: 1;
   justify-content: center;
   min-height: 30rem;
-  padding: 1rem 0;
+  padding: var(--space-4) 0;
   position: relative;
 }
 
@@ -125,7 +125,7 @@
   position: absolute;
   top: 87%;
   width: 76%;
-  z-index: -1;
+  z-index: var(--z-below);
 }
 
 .favorites-slider__artifact figcaption {
@@ -138,14 +138,14 @@
   color: var(--color-peach-700);
   font: 700 .58rem/1 var(--font-family-display);
   letter-spacing: .12em;
-  margin: 0 0 .5rem;
+  margin: 0 0 var(--space-2);
   text-transform: uppercase;
 }
 
 .favorites-slider__artifact h3 {
   font: 500 clamp(1.15rem, 2.2vw, 1.6rem)/1.05 var(--font-family-display);
   letter-spacing: -.012em;
-  margin: 0 0 .5rem;
+  margin: 0 0 var(--space-2);
 }
 
 .favorites-slider .favorites-slider__detail {

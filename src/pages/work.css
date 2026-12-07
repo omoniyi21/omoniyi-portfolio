@@ -4,14 +4,14 @@
 .work-page__header>p:first-child,.work-card__meta,.work-card__tags li{font:700 .68rem var(--font-family-display);letter-spacing:.16em;text-transform:uppercase}
 .work-page__header>p:first-child{margin:0}
 .work-page__header>p:first-child span{color:var(--color-lavender-500)}
-.work-page__header h1{font:500 clamp(3.7rem,7.5vw,7.5rem)/.86 var(--font-family-display);letter-spacing:-.027em;margin:1.35rem 0 1.8rem}
+.work-page__header h1{font:500 clamp(3.7rem,7.5vw,7.5rem)/.86 var(--font-family-display);letter-spacing:-.027em;margin:var(--space-5) 0 var(--space-8)}
 .work-page__header h1 em{font-style:normal}
 .work-page__header>p:last-child{color:var(--text-secondary);font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.6;max-width:42ch}
 
 /* ---------- bento grid: one intentional pattern (a full-width lead card,
    then a plain 2-up grid for the rest) instead of relying on :last-child
    to coincidentally fill the row for exactly five case studies ---------- */
-.work-bento{display:grid;gap:1.25rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.work-bento{display:grid;gap:var(--space-5);grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .work-card{
   background:var(--card-tint,var(--color-butter-50));
@@ -35,24 +35,24 @@
 .work-card:last-child:nth-child(even){grid-column:1/-1}
 
 .work-card__meta{display:flex;justify-content:space-between}
-.work-card__meta span:first-child b{color:var(--color-lavender-500);font-size:var(--text-caption);font-style:normal;margin-left:.4rem}
+.work-card__meta span:first-child b{color:var(--color-lavender-500);font-size:var(--text-caption);font-style:normal;margin-left:var(--space-2)}
 .work-card__meta span:last-child{color:var(--text-secondary)}
-.work-card h2{font:500 clamp(2.15rem,3.3vw,3.7rem)/.9 var(--font-family-display);letter-spacing:-.021em;margin:.85rem 0 1.4rem}
+.work-card h2{font:500 clamp(2.15rem,3.3vw,3.7rem)/.9 var(--font-family-display);letter-spacing:-.021em;margin:var(--space-3) 0 var(--space-6)}
 .work-card--house h2{font-size:clamp(2.6rem,4.5vw,5rem)}
-.work-card__title{font:500 clamp(1.15rem,1.7vw,1.6rem)/1.2 var(--font-family-display);margin:1.45rem 0 1.3rem}
+.work-card__title{font:500 clamp(1.15rem,1.7vw,1.6rem)/1.2 var(--font-family-display);margin:var(--space-6) 0 var(--space-5)}
 
-.work-card footer{align-items:center;display:flex;gap:1rem;justify-content:space-between;margin-top:auto}
+.work-card footer{align-items:center;display:flex;gap:var(--space-4);justify-content:space-between;margin-top:auto}
 .work-card footer>svg{color:var(--color-lavender-500);flex:0 0 auto;height:1.25rem;width:1.25rem}
 
 /* pill tags — same fill language as the case-study detail pages' .study-tags,
    given a visible background so they read as chips against the page's own
    pale yellow rather than nearly-invisible outlines */
-.work-card__tags{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.work-card__tags{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;margin:0;padding:0}
 .work-card__tags li{
   background:rgb(255 255 255 / 62%);
   border:1px solid rgb(23 21 29 / 15%);
   border-radius:var(--radius-pill);
-  padding:.4rem .7rem;
+  padding:var(--space-2) var(--space-3);
   white-space:nowrap;
   margin-top:0;
 }
@@ -67,7 +67,7 @@
   box-sizing:border-box;
   height:19rem;
   min-height:0;
-  padding:.9rem;
+  padding:var(--space-4);
 }
 .work-visual--screenshot img{border-radius:var(--radius-md);height:100%;object-fit:contain;object-position:top;width:100%}
 .work-card--house .work-visual--screenshot{height:28rem}
@@ -79,7 +79,7 @@
   .work-card,.work-card--house{grid-column:auto;min-height:30rem}
   .work-card--house{min-height:36rem}
   .work-visual--screenshot,.work-card--house .work-visual--screenshot,.work-card:last-child .work-visual--screenshot{height:17rem}
-  .work-card__meta{font-size:var(--text-micro);gap:1rem;letter-spacing:.04em}
+  .work-card__meta{font-size:var(--text-micro);gap:var(--space-4);letter-spacing:.04em}
 }
 @media(prefers-reduced-motion:reduce){.work-card{transition:none}.work-card:hover{transform:none}}
 
@@ -89,9 +89,9 @@
 .work-visual--screenshot img{opacity:0}
 
 /* Link to the visual archive, kept quieter than the case-study cards. */
-.work-archive{align-items:center;border-block:1px solid rgb(23 21 29 / 15%);color:inherit;display:grid;gap:.6rem 2rem;grid-template-columns:auto 1fr auto;margin:3rem auto 0;max-width:100rem;padding:1.6rem .25rem;text-decoration:none}
+.work-archive{align-items:center;border-block:1px solid rgb(23 21 29 / 15%);color:inherit;display:grid;gap:var(--space-2) var(--space-8);grid-template-columns:auto 1fr auto;margin:var(--space-12) auto 0;max-width:100rem;padding:var(--space-6) var(--space-1);text-decoration:none}
 .work-archive__meta{font:700 .68rem var(--font-family-display);letter-spacing:.16em;text-transform:uppercase}
-.work-archive__meta b{color:var(--color-lavender-500);margin-left:.4rem}
+.work-archive__meta b{color:var(--color-lavender-500);margin-left:var(--space-2)}
 .work-archive strong{font:500 clamp(1.15rem,1.8vw,1.6rem)/1.2 var(--font-family-display);letter-spacing:-.009em}
 .work-archive svg{color:var(--color-lavender-500);height:1.25rem;width:1.25rem}
 .work-archive:hover strong{text-decoration:underline;text-underline-offset:4px}
@@ -99,15 +99,15 @@
 @media(max-width:760px){.work-archive{grid-template-columns:1fr auto}.work-archive__meta{grid-column:1/-1}}
 
 /* ---------- card facts: role and one stated result ---------- */
-.work-card__facts{display:grid;gap:.45rem;margin:-.4rem 0 1.4rem}
-.work-card__facts div{display:grid;gap:.75rem;grid-template-columns:4.5rem 1fr}
+.work-card__facts{display:grid;gap:var(--space-2);margin:-.4rem 0 var(--space-6)}
+.work-card__facts div{display:grid;gap:var(--space-3);grid-template-columns:4.5rem 1fr}
 .work-card__facts dt{color:var(--text-secondary);font:700 .62rem/1.7 var(--font-family-display);letter-spacing:.14em;text-transform:uppercase}
 .work-card__facts dd{font-size:var(--text-body-sm);line-height:1.45;margin:0}
 
 /* ---------- groups: product work first, studio work after ---------- */
 .work-group--studio{margin:clamp(3.5rem,7vw,6rem) auto 0;max-width:100rem}
-.work-group__label{font:700 .68rem var(--font-family-display);letter-spacing:.16em;margin:0 0 1.4rem;text-transform:uppercase}
-.work-group__label b{color:var(--color-lavender-500);margin-left:.4rem}
+.work-group__label{font:700 .68rem var(--font-family-display);letter-spacing:.16em;margin:0 0 var(--space-6);text-transform:uppercase}
+.work-group__label b{color:var(--color-lavender-500);margin-left:var(--space-2)}
 .work-bento--studio{grid-template-columns:repeat(3,minmax(0,1fr))}
 .work-bento--studio .work-card{min-height:28rem}
 .work-bento--studio .work-card:last-child:nth-child(even){grid-column:auto}

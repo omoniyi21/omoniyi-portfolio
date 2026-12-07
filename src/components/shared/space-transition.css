@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: var(--space-6);
   width: min(360px, calc(100vw - 64px));
 }
 .space-curtain__character { position: relative; height: 160px; display: grid; place-items: center; }
@@ -75,7 +75,7 @@
 .space-curtain__dio .studio-eye__sketch { opacity: .3; }
 .space-curtain__stage > .space-mark--studio { gap: 0; }
 .space-curtain__stage > .space-mark--studio > .studio-eye { display: none; }
-.space-curtain__stage .space-mark__studio-words { align-items: center; gap: 10px; }
+.space-curtain__stage .space-mark__studio-words { align-items: center; gap: var(--space-3); }
 .space-curtain__stage .space-mark__studio-name { font-size: clamp(42px, 10vw, 56px); }
 .space-curtain__stage .space-mark__studio-label { font-size: var(--text-micro); }
 @keyframes space-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -86,7 +86,7 @@
 @keyframes space-spark { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
 @keyframes space-blink { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.06); } }
 @media (max-height: 450px) {
-  .space-curtain__stage { gap: 12px; }
+  .space-curtain__stage { gap: var(--space-3); }
   .space-curtain__character { height: 110px; }
   .space-curtain__character > img, .space-curtain__character--ui > svg { height: 110px; width: 110px; }
 }

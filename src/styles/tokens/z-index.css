@@ -1,12 +1,17 @@
 /* ==========================================================================
    Z INDEX
+   below, raised and top order layers inside one component.
+   dropdown and up order whole layers of the page.
    ========================================================================== */
 
-   :root {
-    --z-base: 0;
-    --z-dropdown: 100;
-    --z-sticky: 200;
-    --z-overlay: 300;
-    --z-modal: 400;
-    --z-toast: 500;
-  }
+:root {
+  --z-below: -1;      /* behind its card */
+  --z-base: 0;
+  --z-raised: 1;      /* lifted inside a component */
+  --z-top: 2;         /* top of a component */
+  --z-dropdown: 100;  /* menus */
+  --z-sticky: 200;    /* header */
+  --z-overlay: 300;   /* scrims */
+  --z-modal: 400;     /* popups */
+  --z-toast: 500;     /* toasts */
+}
