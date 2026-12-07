@@ -77,7 +77,6 @@ export default function ProcessSection() {
       <header className="process-section__head">
         <p className="process-section__eyebrow">
           <span>How I Think</span>
-          <span aria-hidden="true">✦</span>
         </p>
         <h2 id="process-title">Five steps, one way of thinking.</h2>
         <p className="process-section__intro">

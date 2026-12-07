@@ -33,7 +33,6 @@ export default function SectionHeader({
                     {eyebrow && (
                         <span className="section-header__eyebrow">
                             {eyebrow}
-                            <span className="section-header__eyebrow-glyph" aria-hidden="true">✦</span>
                         </span>
                     )}
 

@@ -32,14 +32,14 @@ export default function Work() {
   return (
     <main className="work-page">
       <section className="work-page__header">
-        <p>Selected work / {String(PRODUCT_COUNT).padStart(2, '0')} <span>✦</span></p>
+        <p>Selected work / {String(PRODUCT_COUNT).padStart(2, '0')}</p>
         <h1>Systems made <em>navigable.</em></h1>
         <p>I design digital products that make complex work feel clear, useful, and human, and the design systems that keep them consistent.</p>
       </section>
       {groups.map(group => (
         <section key={group.key} className={`work-group work-group--${group.key}`} aria-label={group.key === 'product' ? 'Product case studies' : 'Studio and self-initiated work'}>
           {group.key === 'studio' && (
-            <p className="work-group__label">Also / Studio &amp; self-initiated / {String(group.studies.length).padStart(2, '0')} <b aria-hidden="true">✦</b></p>
+            <p className="work-group__label">Also / Studio &amp; self-initiated / {String(group.studies.length).padStart(2, '0')}</p>
           )}
           <div className={`work-bento${group.key === 'studio' ? ' work-bento--studio' : ''}`}>
             {group.studies.map((s, n) => {
@@ -53,7 +53,7 @@ export default function Work() {
                   style={{ '--card-tint': cardTints[i % cardTints.length] }}
                 >
                   <div className="work-card__meta">
-                    <span>{s.number} <b aria-hidden="true">✦</b></span>
+                    <span>{s.number}</span>
                     <span>{s.facts.find(f => f[0] === 'Timeline')[1]}</span>
                   </div>
                   <h2>{s.client}</h2>
@@ -85,7 +85,7 @@ export default function Work() {
         </section>
       ))}
       <Link className="work-archive" to="/visual">
-        <span className="work-archive__meta">Also / Visual &amp; illustration <b aria-hidden="true">✦</b></span>
+        <span className="work-archive__meta">Also / Visual &amp; illustration</span>
         <strong>Illustration, custom lettering, and brand identity</strong>
         <Icon name="arrow-right" strokeWidth={1.5} />
       </Link>

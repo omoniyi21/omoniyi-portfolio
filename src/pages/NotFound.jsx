@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="not-found__dust not-found__dust--two" aria-hidden="true" />
 
       <section className="not-found__panel">
-        <p className="not-found__eyebrow">404 · LOST IN THE CONSTELLATION <span>✦</span></p>
+        <p className="not-found__eyebrow">404 · LOST IN THE CONSTELLATION</p>
         <img
           className="not-found__stardust"
           src={confusedStardust}

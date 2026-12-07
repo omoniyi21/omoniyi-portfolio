@@ -8,7 +8,7 @@ import ObservationCover from "../components/observations/ObservationCover";
 
 export default function Observations() {
   return <main className="observations-page">
-    <header><p><b>04</b> Observations (Blog) <i>✦</i></p><span>Field notes · vol. 03</span></header>
+    <header><p><b>04</b> Observations (Blog)</p><span>Field notes · vol. 03</span></header>
     <section className="observations-page__hero">
       <p className="observations-page__eyebrow">A living record</p>
       <h1>Things I’m <em>noticing.</em></h1>

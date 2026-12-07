@@ -47,7 +47,6 @@ export default function RecommendationForm() {
     <form data-analytics-form="contact" className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form__masthead">
         <span>Drop a note</span>
-        <span aria-hidden="true">✦</span>
       </div>
       <p className="contact-form__masthead-note">I love thoughtful emails, half-finished ideas, favorite movies, and conversations about design.</p>
 
