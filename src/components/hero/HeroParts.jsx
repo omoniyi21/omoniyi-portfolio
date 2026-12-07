@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../shared/icons/Icon";
+import PenLink from "../shared/paper/PenLink";
 import { useSpaceTransition } from "../shared/spaceTransitionContext";
 import { WORK } from "./heroContent";
 import canyonPhoto from "../../assets/images/hero/antelope-canyon-stamp.webp";
@@ -49,12 +50,12 @@ export function AirmailLink({ action, block = false, track }) {
   );
 }
 
-// Secondary action: a pen link. A faint hand-drawn line rests under it; a
-// darker stroke draws over it on hover and focus.
+// Secondary action uses the same typed link control as the personal pages.
+// Keep the persona transition and analytics attributes unchanged.
 export function HeroPenLink({ action, className = "", track }) {
   const onClick = useSpaceClick(action.to, action.tone);
   return (
-    <Link
+    <PenLink
       to={action.to}
       onClick={onClick}
       className={`hero-pen ${className}`.trim()}
@@ -63,12 +64,7 @@ export function HeroPenLink({ action, className = "", track }) {
       data-location={track}
     >
       {action.label}
-      <Icon name="arrow-right" size={16} strokeWidth={1.5} className="hero-arrow" />
-      <svg className="hero-pen__line" viewBox="0 0 160 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path className="hero-pen__pencil" d="M2 5 C 30 2, 60 7, 90 4 S 140 3, 158 5" />
-        <path className="hero-pen__ink" pathLength="1" d="M2 5 C 30 2, 60 7, 90 4 S 140 3, 158 5" />
-      </svg>
-    </Link>
+    </PenLink>
   );
 }
 

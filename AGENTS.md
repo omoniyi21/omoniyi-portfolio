@@ -62,6 +62,11 @@ changing digits, and spending motion only on rare moments.
   `var(--focus-ring-width) solid var(--focus-ring-color)` (2px lavender/700,
   from `tokens/semantic.css`); pick only the offset per shape. Studio,
   LaunchKit, the résumé and decks keep their own accent.
+- Links: use the shared `PenLink` for secondary actions on personal pages;
+  Satoshi inherits its text size, lavender/700 with a 1px underline at 4px
+  offset, ink/900 on hover, underline fades and arrows glide 4px in
+  productive-long timing. Keep router, analytics and persona transitions
+  unchanged so presentation updates cannot alter navigation.
 - Accessibility: visible focus on every control, decorative art
   `aria-hidden`, text contrast at WCAG AA, and nothing that moves for more
   than five seconds without a way to stop it.
