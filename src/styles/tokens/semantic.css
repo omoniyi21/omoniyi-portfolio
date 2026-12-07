@@ -4,7 +4,7 @@
    /* Text */
    --text-primary: var(--color-black);
    --text-secondary: var(--color-gray-500);
-   --text-on-brand: #000;
+   --text-on-brand: var(--color-ink-900);
  
    /* Borders */
    --border-default: var(--color-gray-200);
@@ -14,8 +14,33 @@
    --brand-secondary: var(--color-lilac-300);
  
    /* Links */
-   --link-default: var(--brand-primary);
-   
+   --link-default: var(--color-lavender-700);
+   --link-hover: var(--color-ink-900);
 
-   
- }
+   /* Roles from the color system (light). Use the role, not the hex. */
+   --bg-canvas: var(--color-butter-100);
+   --bg-paper: var(--color-butter-50);
+   --bg-quiet: var(--color-lavender-50);
+   --bg-sky: var(--color-sky-100);
+
+   --text-label: var(--color-lavender-700);
+   --text-note: var(--color-plum-700);
+   --text-name: var(--color-plum-800);
+   --text-pink: var(--color-pink-700);
+   --text-placeholder: var(--color-ink-500);
+   --text-inverse: var(--color-butter-50);
+
+   --edge-default: var(--color-ink-200);
+   --edge-strong: var(--color-ink-300);
+   --border-control: var(--color-ink-500);
+
+   --accent-brand: var(--color-lavender-500);
+   --accent-pink: var(--color-pink-400);
+   --accent-peach: var(--color-peach-300);
+
+   --error: var(--color-pink-700);
+
+   /* 2px ring, 2px off the element, in lavender ink */
+   --focus-ring-color: var(--color-lavender-700);
+   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--focus-ring-color);
+}

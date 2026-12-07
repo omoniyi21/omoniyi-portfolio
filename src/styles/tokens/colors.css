@@ -5,44 +5,40 @@
 :root {
     /* Neutral */
     --color-white: #ffffff;
-    --color-black: #171717;
+    --color-black: var(--color-ink-900);
 
-    --color-gray-50: #faf8f6;
-    --color-gray-200: #e8e5e2;
-    --color-gray-500: #66666f;
+    --color-gray-50: var(--color-ink-50);
+    --color-gray-200: var(--color-ink-200);
+    --color-gray-500: var(--color-ink-500);
 
     /* Brand */
-    --color-lavender-500: #7569e3;
-    --color-lilac-300: #d9b8f3;
-    --color-peach-300: #f5c7a6;
+    --color-lilac-300: var(--color-plum-300);
 
     /* Status (future-proofing) */
-    --color-error: #d14343;
-    --color-info: #276ef1;
+    --color-error: var(--color-pink-700);
+    --color-info: var(--color-sky-700);
 
     /* Page */
 
-    --background-page: #FFFAD6;
+    --background-page: var(--color-butter-100);
     /* the yellow stays the page colour; the edges of the screen deepen a
        touch toward butter, like paper under warm light */
     --background-page-edge: rgb(242 222 146 / 42%);
-    --background-page-alt: #F7F4FD;
+    --background-page-alt: var(--color-lavender-50);
 
     /* Surfaces */
 
     --surface-primary: #FFFFFF;
-    --surface-secondary: #F9F8FC;
+    --surface-secondary: var(--color-ink-50);
     --surface-paper: var(--color-peach-300);
 
     /* dividers */
 
-    --paper-grid-color: rgba(148,132,215,.14);
-    --paper-rule-color:rgba(176,166,145,.18);
+    --paper-grid-color: rgb(162 163 253 / 14%);
+    --paper-rule-color: rgb(157 157 167 / 18%);
 
     /* Text */
 
-    --text-primary: #111111;
-    --text-secondary: #555555;
     --text-tertiary: #888888;
 
 
@@ -50,23 +46,23 @@
 /* Materials: the physical objects on the paper (header pill and beyond).
    Light comes from above; objects rest flat and only lift when touched. */
 :root {
-    --material-paper: #FFFCF0;
+    --material-paper: var(--color-butter-50);
     /* header pill paper: the sky from the Antelope Canyon stamp, so the pill
        lifts off the butter page */
-    --material-pill-sky: #E6F5FB;
+    --material-pill-sky: var(--color-sky-100);
 
     /* wax seal */
-    --material-seal-light: #A982D1;
-    --material-seal: #75499D;
-    --material-seal-deep: #4F2B6D;
-    --material-seal-drip: #5A3179;
+    --material-seal-light: var(--color-plum-500);
+    --material-seal: var(--color-plum-700);
+    --material-seal-deep: var(--color-plum-800);
+    --material-seal-drip: var(--color-plum-800);
 
     /* tape: see-through where it lies flat, solid where it folds back */
     --material-tape: rgb(245 199 166 / 74%);
-    --material-tape-fold: rgb(245 210 184);
+    --material-tape-fold: var(--color-peach-200);
 
     /* paper clip wire */
     --material-wire: #77718F;
-    --material-wire-back: #6C6684;
-    --material-wire-shine: #F3F0FA;
+    --material-wire-back: var(--color-ink-600);
+    --material-wire-shine: var(--color-lavender-50);
 }

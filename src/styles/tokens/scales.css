@@ -1,0 +1,103 @@
+/* ==========================================================================
+   COLOR SCALES
+   Source: Portfolio World color system (Dec 2026). Built in OKLCH around the
+   anchor colors. Use a role from semantic.css where one exists; reach for a
+   scale step only when no role fits.
+   ========================================================================== */
+
+:root {
+    /* Lavender */
+    --color-lavender-50: #F7F4FD;
+    --color-lavender-100: #E9EBFF;
+    --color-lavender-200: #D7D9FD;
+    --color-lavender-300: #BEC1FD;
+    --color-lavender-400: #A2A3FD;
+    --color-lavender-500: #7569E3;
+    --color-lavender-600: #685CD6;
+    --color-lavender-700: #5B4FC9;
+    --color-lavender-800: #3E3B7C;
+    --color-lavender-900: #262453;
+
+    /* Plum */
+    --color-plum-50: #F9F4FF;
+    --color-plum-100: #F2E8FF;
+    --color-plum-200: #E7D2FE;
+    --color-plum-300: #D5B9F4;
+    --color-plum-400: #BE9DE1;
+    --color-plum-500: #A680CD;
+    --color-plum-600: #895CB2;
+    --color-plum-700: #75499D;
+    --color-plum-800: #53346F;
+    --color-plum-900: #361D4C;
+
+    /* Pink */
+    --color-pink-50: #FFF3F7;
+    --color-pink-100: #FFE5ED;
+    --color-pink-200: #FECDDE;
+    --color-pink-300: #FFAAC9;
+    --color-pink-400: #FF8FBF;
+    --color-pink-500: #DA6797;
+    --color-pink-600: #B4537B;
+    --color-pink-700: #A8396B;
+    --color-pink-800: #692E47;
+    --color-pink-900: #451A2C;
+
+    /* Sky */
+    --color-sky-50: #ECF9FF;
+    --color-sky-100: #E6F5FB;
+    --color-sky-200: #AEE7FC;
+    --color-sky-300: #8CD3EE;
+    --color-sky-400: #64BBDA;
+    --color-sky-500: #31A2C5;
+    --color-sky-600: #2785A2;
+    --color-sky-700: #1D6880;
+    --color-sky-800: #124C5F;
+    --color-sky-900: #06303E;
+
+    /* Peach */
+    --color-peach-50: #FFF5ED;
+    --color-peach-100: #FFE8D8;
+    --color-peach-200: #F9D4BB;
+    --color-peach-300: #F5C7A6;
+    --color-peach-400: #D4A27D;
+    --color-peach-500: #BE855B;
+    --color-peach-600: #9C6D4A;
+    --color-peach-700: #7B5539;
+    --color-peach-800: #5B3E28;
+    --color-peach-900: #3B2616;
+
+    /* Butter */
+    --color-butter-50: #FFFCF0;
+    --color-butter-100: #FFFAD6;
+    --color-butter-200: #E9DF99;
+    --color-butter-300: #DAC876;
+    --color-butter-400: #C5AD51;
+    --color-butter-500: #AE9134;
+    --color-butter-600: #937421;
+    --color-butter-700: #765A16;
+    --color-butter-800: #59400A;
+    --color-butter-900: #3A2705;
+
+    /* Ink */
+    --color-ink-50: #FAFAFD;
+    --color-ink-100: #F0F0F3;
+    --color-ink-200: #E1E1E4;
+    --color-ink-300: #CACACD;
+    --color-ink-400: #9D9DA7;
+    --color-ink-500: #66666F;
+    --color-ink-600: #5A5A63;
+    --color-ink-700: #41414A;
+    --color-ink-800: #2A2A32;
+    --color-ink-900: #171717;
+
+    /* Glass: white overlays */
+    --glass-40: rgb(255 255 255 / 40%);
+    --glass-70: rgb(255 255 255 / 70%);
+    --glass-90: rgb(255 255 255 / 90%);
+
+    /* Shadow tint: the one plum shadow color, #4C3A5C, at four strengths */
+    --shadow-tint-6: rgb(76 58 92 / 6%);
+    --shadow-tint-10: rgb(76 58 92 / 10%);
+    --shadow-tint-16: rgb(76 58 92 / 16%);
+    --shadow-tint-22: rgb(76 58 92 / 22%);
+}
