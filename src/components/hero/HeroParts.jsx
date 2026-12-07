@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../shared/icons/Icon";
 import PenLink from "../shared/paper/PenLink";
+import AirmailButton from "../shared/paper/AirmailButton";
 import { useSpaceTransition } from "../shared/spaceTransitionContext";
 import { WORK } from "./heroContent";
 import canyonPhoto from "../../assets/images/hero/antelope-canyon-stamp.webp";
@@ -24,29 +25,14 @@ function useSpaceClick(to, tone) {
   };
 }
 
-const Arrow = () => <Icon name="arrow-right" size={17} strokeWidth={1.5} className="hero-arrow" />;
-
-// Primary action: an airmail label. Lilac and peach stripes, a small
-// "BY OTA" tag. Lifts and straightens on hover, sinks flat when pressed.
+// Shared airmail skin; keep the persona transition and analytics intact.
 export function AirmailLink({ action, block = false, track }) {
   const onClick = useSpaceClick(action.to, action.tone);
   return (
-    <Link
-      to={action.to}
-      onClick={onClick}
-      className={`airmail${block ? " airmail--block" : ""}`}
-      data-track="hero_cta_click"
-      data-label={action.label}
-      data-location={track}
-    >
-      <span className="airmail__paper">
-        <span className="airmail__label">
-          <span className="airmail__tag" aria-hidden="true">BY<br />OTA</span>
-          {action.label}
-          <Arrow />
-        </span>
-      </span>
-    </Link>
+    <AirmailButton to={action.to} onClick={onClick} block={block}
+      data-track="hero_cta_click" data-label={action.label} data-location={track}>
+      {action.label}
+    </AirmailButton>
   );
 }
 
