@@ -1,4 +1,4 @@
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .site-header { right: 1rem; top: 1rem; }
   .header-stardust, .site-brand__mark, .site-brand__wordmark, .menu-icon { display: none !important; }
   .mobile-menu-icon { color: var(--text-primary); display: block !important; }

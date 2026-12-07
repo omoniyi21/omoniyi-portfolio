@@ -113,7 +113,7 @@
 .hero-journal .hero-project__icon { z-index:var(--z-raised); margin-right:-.5rem; }
 .hero-journal .hero-project__footer { border-top:1px solid #bbaaac40; padding-top:var(--space-4); font-size:var(--text-micro); letter-spacing:.22em; justify-content:flex-start; gap:var(--space-2); }
 .hero-journal .hero-project__number { font-size:var(--text-caption); }
-@media(min-width:981px) and (max-width:1199px) {
+@media(min-width:981px) and (max-width:1200px) {
  .hero-journal .hero__main { padding-top:6rem; min-height:34rem; }
  .hero-journal .hero-project { padding:var(--space-5); column-gap:var(--space-2); }
  .hero-journal .hero-project__icon { width:1.5rem; }
@@ -162,7 +162,7 @@
  .hero-journal .scorpio-scene { margin-top:-3.5rem; }
  .hero-journal .scorpio-companion { right:17%; }
 }
-@media(max-width:360px) {
+@media(max-width:400px) {
  .hero-journal .hero__title { font-size:8.448vw; }
 }
 

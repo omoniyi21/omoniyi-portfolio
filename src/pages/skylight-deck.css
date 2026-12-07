@@ -195,7 +195,7 @@ html[data-motion="reduce"] .deck__sd { animation: none; }
 .deck__controls button:focus-visible { outline: 2px solid var(--deck-iris); outline-offset: 2px; }
 .deck__arrows, .deck__tools { display: flex; align-items: center; gap: 4px; }
 .deck__count-sm { margin-right: 8px; font-family: var(--font-family-display); font-variant-numeric: tabular-nums; }
-.deck__dots { display: flex; gap: 6px; }
+.deck__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-width: 0; }
 .deck__controls .deck__dots button { width: 12px; height: 6px; padding: 0; border-radius: var(--radius-pill); background: rgb(23 23 23 / 20%); transition: width var(--motion-productive) var(--ease-productive), background-color var(--motion-productive) var(--ease-productive); }
 .deck__controls .deck__dots button:hover { background: rgb(23 23 23 / 40%); }
 .deck__controls .deck__dots button.is-current { width: 32px; background: var(--deck-plum); }

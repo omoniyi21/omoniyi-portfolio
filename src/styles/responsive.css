@@ -82,7 +82,7 @@
 }
 
 /* Tablet: show two comfortable project cards instead of three narrow ones. */
-@media (min-width: 701px) and (max-width: 1100px) {
+@media (min-width: 601px) and (max-width: 1200px) {
   .hero-projects__rail {
     grid-auto-columns: minmax(20rem, 44vw);
   }
@@ -133,7 +133,7 @@
 
 /* Compact layouts: remove intrinsic grid widths that previously clipped
    system boards and the House headline behind the viewport edge. */
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .project-case__hero,
   .project-case__story,
   .project-case__system,
@@ -179,7 +179,7 @@
   }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 400px) {
   .project-case__system-board section {
     grid-template-columns: 1fr;
   }

@@ -112,7 +112,7 @@
  .notebook-signup { padding:var(--space-10) var(--space-6) var(--space-6); }
  .notebook-clip { width:1.5rem; height:5.2rem; top:-1.8rem; }
 }
-@media(max-width:380px) {
+@media(max-width:400px) {
  .notebook-cover { padding:var(--space-8) var(--space-4) var(--space-6); }
  .notebook-cover h3 { font-size:1.9rem; }
  .notebook-tape { width:4.5rem; height:1.7rem; right:.5rem; }
@@ -139,7 +139,7 @@
 @media(max-width:980px) {
  .notebook-cover { --paper-rest:-1deg; }
 }
-@media(max-width:380px) {
+@media(max-width:400px) {
  .notebook-latest-label { font-size:var(--text-micro); padding:var(--space-4); letter-spacing:.05em; }
  .notebook-cover .notebook-cover__excerpt { padding:var(--space-4); }
 }
@@ -149,14 +149,14 @@
 }
 
 .notebook-latest-label { display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:10.75rem; min-height:3.2rem; padding:var(--space-3) var(--space-4); font-size:var(--text-micro); letter-spacing:.07em; text-align:center; }
-@media(max-width:380px) {
+@media(max-width:400px) {
  .notebook-latest-label { width:10rem; font-size:var(--text-micro); padding:var(--space-3) var(--space-4); }
 }
 
 .notebook-masthead { align-items:center; flex-wrap:wrap; }
 .notebook-masthead__meta { display:flex; align-items:center; gap:var(--space-3); color:var(--text-secondary); font:700 .75rem/1.5 var(--font-family-body); letter-spacing:.19em; text-transform:uppercase; }
 .notebook-masthead__meta > span:last-child { color:var(--color-lavender-500); font-size:var(--text-body-sm); letter-spacing:0; }
-@media(max-width:560px) { .notebook-masthead__meta { font-size:var(--text-micro); gap:var(--space-3); letter-spacing:.12em; } }
+@media(max-width:600px) { .notebook-masthead__meta { font-size:var(--text-micro); gap:var(--space-3); letter-spacing:.12em; } }
 
 /* Paper posts float on the page; only the signup invitation has a card. */
 .observations-notebook .notebook-page{background:none;border:0;box-shadow:none;border-radius:0;margin:var(--space-4) 0;padding:var(--space-6) var(--space-4)}
@@ -173,7 +173,7 @@
  .notebook-cover .notebook-cover__excerpt { padding:var(--space-6) var(--space-8); }
  .notebook-cover footer { margin-top:var(--space-10); }
 }
-@media(min-width:381px) and (max-width:980px) {
+@media(min-width:401px) and (max-width:980px) {
  .notebook-cover > a { padding:var(--space-5) var(--space-4); }
  .notebook-cover h3 { margin:var(--space-8) 0 var(--space-8); }
 }

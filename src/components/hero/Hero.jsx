@@ -10,8 +10,8 @@ import "./hero.css";
 // The hero is a stack of real postcard backs, one per reader. The card for
 // the current reader (the header's reading toggle) is on top; the other one
 // peeks out underneath, with a blank sheet below both.
-//   1024px and up: the landscape card, scaled to the width; it may run past the fold
-//   601 to 1023px: the portrait card (tablets held upright)
+//   981px and up: the landscape card, scaled to the width; it may run past the fold
+//   601 to 980px: the portrait card (tablets held upright)
 //   600px and down: no card, see HeroPhone
 const CARDS = {
   landscape: { width: 1248, height: 740, Card: LandscapePostcard },
@@ -20,7 +20,7 @@ const CARDS = {
 const PERSONAS = ["hiring", "building"];
 export default function Hero({ persona }) {
   const phone = useMediaQuery("(max-width: 600px)");
-  const wide = useMediaQuery("(min-width: 1024px)");
+  const wide = useMediaQuery("(min-width: 981px)");
   // Which picture card is on top, remembered per reader.
   const [tops, setTops] = useState({ hiring: 0, building: 0 });
   const pick = (who) => (index) => setTops((current) => ({ ...current, [who]: index }));
