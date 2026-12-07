@@ -7,8 +7,7 @@ import PenMark from "../components/shared/pen-mark/PenMark";
 import PrototypeEmbed from "../components/case-study/PrototypeEmbed";
 import MotionClip from "../components/case-study/MotionClip";
 import { Icon } from "../components/shared/icons/Icon";
-import StampButton from "../components/shared/paper/StampButton";
-import TagButton from "../components/shared/paper/TagButton";
+import Button from "../components/shared/button/Button";
 
 const chapters = ["Snapshot", "Problem", "Understanding the System", "What I Learned", "Decisions That Shaped the Product", "The Experience", "The System Behind the Product", "Outcome & Reflection"];
 const imagePath = name => `/case-studies/${name}.webp${name.startsWith("payments-") ? "?redacted=1" : ""}`;
@@ -29,7 +28,7 @@ export default function ProjectCaseStudy({ studyKey, study: studyProp }) {
   return <main className={`portfolio-study portfolio-study--${study.slug}`} style={{ "--study-tint": tint }}>
     <div className="study-bar"><BackToPreviousPage/><span>{study.client} / {study.number}</span></div>
     <header className="study-hero">
-      <div className="study-hero__copy"><p className="study-kicker">Case study {study.number} <b aria-hidden="true">✦</b></p><p className="study-client">{study.client}</p><h1>{study.title}</h1><p className="study-summary">{study.summary}</p><ul className="study-tags">{study.tags.map(t=><li key={t}>{t}</li>)}</ul><div className="study-actions"><a href="#snapshot">Explore the story <Icon name="arrow-right" size={16} strokeWidth={1.5} /></a>{study.figma && <a href={study.figma} target="_blank" rel="noopener noreferrer">View Figma <Icon name="arrow-up-right" size={16} strokeWidth={1.5} /></a>}</div></div>
+      <div className="study-hero__copy"><p className="study-kicker">Case study {study.number} <b aria-hidden="true">✦</b></p><p className="study-client">{study.client}</p><h1>{study.title}</h1><p className="study-summary">{study.summary}</p><ul className="study-tags">{study.tags.map(t=><li key={t}>{t}</li>)}</ul><div className="study-actions"><Button appearance="portfolio" href="#snapshot">Explore the story</Button>{study.figma && <Button appearance="portfolio" variant="secondary" href={study.figma}>View Figma</Button>}</div></div>
       <div className="study-anatomy"><p className="study-kicker">Anatomy of the project <b aria-hidden="true">✦</b></p>{study.hero.map(([image,caption])=><Evidence key={image} image={image} caption={caption} compact/>)}</div>
     </header>
     <nav className="study-contents" aria-label="Case study sections">{chapterNames.map((c,i)=><a key={c} href={`#${i===0?'snapshot':`chapter-${i+1}`}`}><span>{String(i+1).padStart(2,'0')}</span>{c}</a>)}</nav>
@@ -45,10 +44,10 @@ export default function ProjectCaseStudy({ studyKey, study: studyProp }) {
       {s.quote && <blockquote><span className="study-quote-text">{s.quote}<PenMark color="#f0a878" /></span></blockquote>}
     </section>)}
     <nav className="study-next" aria-label="More case studies">
-      <TagButton to="/work">All {["zero","one","two","three","four","five","six","seven","eight","nine"][portfolioStudies.length] || portfolioStudies.length} case studies</TagButton>
+      <Button appearance="portfolio" variant="secondary" to="/work">All {["zero","one","two","three","four","five","six","seven","eight","nine"][portfolioStudies.length] || portfolioStudies.length} case studies</Button>
       <div className="study-next__up">
         <p className="study-next__kicker">Next / {next.client}</p>
-        <StampButton className="study-next__stamp" to={`/${next.slug}`}>{next.title}</StampButton>
+        <Button appearance="portfolio" className="study-next__stamp" to={`/${next.slug}`}>{next.title}</Button>
       </div>
     </nav>
   </main>;

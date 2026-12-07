@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
-import PenLink from "../shared/paper/PenLink";
+import Button from "../shared/button/Button";
 
 // Converts a Figma prototype share link into its embed URL.
 function toEmbed(url) {
@@ -36,7 +36,7 @@ export default function PrototypeEmbed({ url, poster, title, caption }) {
       </div>
       <figcaption>
         {caption}{" "}
-        <PenLink className="study-prototype__open" href={url}>Open in Figma</PenLink>
+        <Button appearance="portfolio" variant="secondary" className="study-prototype__open" href={url}>Open in Figma</Button>
       </figcaption>
     </figure>
   );

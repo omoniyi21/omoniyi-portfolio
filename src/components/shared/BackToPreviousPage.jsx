@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import PenLink from "./paper/PenLink";
+import Button from "./button/Button";
 
 export default function BackToPreviousPage() {
   const navigate = useNavigate();
@@ -15,5 +15,5 @@ export default function BackToPreviousPage() {
     navigate("/work");
   };
 
-  return <PenLink back className="study-back" href="/work" onClick={returnToPreviousPage}>Back to previous page</PenLink>;
+  return <Button appearance="portfolio" variant="secondary" back className="study-back" href="/work" onClick={returnToPreviousPage}>Back to previous page</Button>;
 }

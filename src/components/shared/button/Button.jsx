@@ -9,6 +9,8 @@ const arrowFor = (to, href) => (/^https?:/.test(href || to || "") ? "arrow-up-ri
 export default function Button({
   children,
   variant = "primary",
+  appearance = "default",
+  back = false,
   type = "button",
   disabled = false,
   icon = true, // true for the default arrow, an icon name, or false
@@ -19,10 +21,10 @@ export default function Button({
 }) {
   const buttonClassName = clsx(
         "button",
-        "surface--stroke",
+        appearance === "portfolio" ? "button--portfolio" : "surface--stroke",
         {
-            "button--primary surface--celestial":
-                variant === "primary",
+            "button--primary": variant === "primary",
+            "surface--celestial": variant === "primary" && appearance !== "portfolio",
 
             "button--secondary":
                 variant === "secondary",
@@ -33,18 +35,17 @@ export default function Button({
         className
       );
 
+  const arrow = icon && (
+    <Icon name={typeof icon === "string" ? icon : back ? "arrow-left" : arrowFor(to, href)}
+      size={18} strokeWidth={appearance === "portfolio" ? 1.25 : 1.5} className="button__icon" />
+  );
+
   const content = (
       <span className="button__content">
+        {back && arrow}
         <span className="button__label">{children}</span>
 
-        {icon && (
-          <Icon
-            name={typeof icon === "string" ? icon : arrowFor(to, href)}
-            size={18}
-            strokeWidth={1.5}
-            className="button__icon"
-          />
-        )}
+        {!back && arrow}
       </span>
   );
 
@@ -58,7 +59,8 @@ export default function Button({
 
   if (href) {
     return (
-      <a href={href} className={buttonClassName} {...props}>
+      <a href={href} className={buttonClassName}
+        {...(appearance === "portfolio" && /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...props}>
         {content}
       </a>
     );

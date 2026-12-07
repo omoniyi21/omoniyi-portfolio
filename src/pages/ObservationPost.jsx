@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useParams } from "react-router-dom";
-import PenLink from "../components/shared/paper/PenLink";
+import Button from "../components/shared/button/Button";
 import { isMotionReduced } from "../lib/motionPreference";
 import { Icon } from "../components/shared/icons/Icon";
 import { topicIcon } from "../components/shared/icons/topics";
@@ -40,7 +40,7 @@ export default function ObservationPost() {
   return (
     <main className="observation-post">
       <header className="observation-post__masthead">
-        <PenLink back className="observation-post__back" to="/observations">Observations</PenLink>
+        <Button appearance="portfolio" variant="secondary" back className="observation-post__back" to="/observations">Observations</Button>
         <span>Field notes · vol. 03</span>
       </header>
 
@@ -72,8 +72,8 @@ export default function ObservationPost() {
         <footer className="observation-post__footer">
           <span>End of observation {post.number}</span>
           <div className="observation-post__footer-links">
-            <PenLink to="/observations">More field notes</PenLink>
-            <PenLink icon="arrow-up" onClick={backToTop}>Back to top</PenLink>
+            <Button appearance="portfolio" variant="secondary" to="/observations">More field notes</Button>
+            <Button appearance="portfolio" variant="secondary" icon="arrow-up" onClick={backToTop}>Back to top</Button>
           </div>
         </footer>
       </article>

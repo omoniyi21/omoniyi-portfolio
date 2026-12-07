@@ -3,8 +3,7 @@ import { useLocation } from "react-router-dom";
 import { trackNotFound } from "../lib/analytics";
 import confusedStardust from "../assets/branding/stardust-creature-kit/png/1024/lost-confused.webp";
 import "./not-found.css";
-import TagButton from "../components/shared/paper/TagButton";
-import StampButton from "../components/shared/paper/StampButton";
+import Button from "../components/shared/button/Button";
 
 export default function NotFound() {
   const { pathname, search } = useLocation();
@@ -30,8 +29,8 @@ export default function NotFound() {
           <p>Let’s find the way together.</p>
         </div>
         <div className="not-found__actions" aria-label="Choose where to go next">
-          <StampButton to="/#contact">Message me</StampButton>
-          <TagButton to="/">Go home</TagButton>
+          <Button appearance="portfolio" to="/#contact">Message me</Button>
+          <Button appearance="portfolio" variant="secondary" to="/">Go home</Button>
         </div>
         <p className="not-found__note">SD’s trail got a little tangled. It happens.</p>
       </section>

@@ -2,7 +2,7 @@ import { trackEvent } from "../../lib/analytics";
 import { useState } from "react";
 
 import "./contact.css";
-import StampButton from "../shared/paper/StampButton";
+import Button from "../shared/button/Button";
 
 export default function RecommendationForm() {
   const [status, setStatus] = useState("idle");
@@ -74,9 +74,9 @@ export default function RecommendationForm() {
         <p className={status === "error" ? "contact-form__status contact-form__status--error" : "contact-form__status"} aria-live="polite">
           {message || "I usually reply within 2–3 business days."}
         </p>
-        <StampButton type="submit" icon="deliver" disabled={status === "sending"}>
+        <Button appearance="portfolio" type="submit" icon="deliver" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send a note"}
-        </StampButton>
+        </Button>
       </div>
     </form>
   );
