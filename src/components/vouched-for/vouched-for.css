@@ -28,7 +28,7 @@
 }
 
 .vouched__subtitle {
-  color: #555;
+  color: var(--color-ink-600);
   font: 400 clamp(1.05rem, 1.6vw, 1.25rem) / 1.35 var(--font-family-body);
   margin: 0;
 }
@@ -38,7 +38,7 @@
 .vouched-card {
   aspect-ratio: 549 / 300;
   background: var(--color-butter-50) url("../../assets/textures/cardstock.webp") center / 100% 100% no-repeat;
-  border: 1px solid #f2decf;
+  border: 1px solid var(--color-peach-200);
   border-radius: 3px;
   box-shadow:
     /* the Figma's burned paper edges */

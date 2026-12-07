@@ -7,7 +7,7 @@
 .tag,
 .pen-link {
     --paper-ease: cubic-bezier(.22, 1, .36, 1);
-    --paper-ink: #4a3d7a;
+    --paper-ink: var(--color-lavender-800);
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -129,9 +129,9 @@
     gap: .5rem;
     padding: .66rem 1rem .66rem 2rem;
     background:
-        radial-gradient(circle at var(--hole) 50%, transparent 4px, #dcc28c 4.5px 7px, transparent 7.5px),
-        linear-gradient(170deg, #f6e8c6, #efdcb0);
-    color: #3e3320;
+        radial-gradient(circle at var(--hole) 50%, transparent 4px, var(--color-butter-300) 4.5px 7px, transparent 7.5px),
+        linear-gradient(170deg, var(--color-peach-100), var(--color-peach-200));
+    color: var(--color-peach-900);
     clip-path: polygon(.8rem 0, 100% 0, 100% 100%, .8rem 100%, 0 50%);
     -webkit-mask: radial-gradient(circle at var(--hole) 50%, #0000 4px, #000 4.5px);
     mask: radial-gradient(circle at var(--hole) 50%, #0000 4px, #000 4.5px);

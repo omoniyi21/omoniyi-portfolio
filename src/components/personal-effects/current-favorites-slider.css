@@ -100,7 +100,7 @@
 
 .favorites-slider__artifact {
   animation: favorites-fade-in .4s ease both;
-  color: #28231f;
+  color: var(--color-ink-800);
   max-width: 21rem;
   position: relative;
   transform: rotate(var(--rotation));
@@ -135,7 +135,7 @@
 }
 
 .favorites-slider .favorites-slider__eyebrow-tag {
-  color: #a04f39;
+  color: var(--color-peach-700);
   font: 700 .58rem/1 var(--font-family-display);
   letter-spacing: .12em;
   margin: 0 0 .5rem;
