@@ -25,7 +25,7 @@
 
 .favorites-slider .favorites-slider__eyebrow {
   align-items: baseline;
-  color: var(--color-pink-500);
+  color: var(--text-pink);
   display: inline-flex;
   font: 700 .78rem/1 var(--font-family-display);
   gap: .5rem;
