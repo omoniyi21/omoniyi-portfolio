@@ -65,3 +65,12 @@
   
     --tracking-tight: -0.04em;
   }
+
+/* Themes: Studio, LaunchKit and the résumé keep their own base type.
+   Portfolio (default) reads at body 18 / 1.6 from <body>. */
+.studio-page,
+.oui-page,
+.resume-page {
+  font-size: 1rem;
+  line-height: normal;
+}

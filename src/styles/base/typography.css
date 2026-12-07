@@ -1,200 +1,157 @@
 /* ==========================================================================
    TYPOGRAPHY
-   Portfolio Design System v1.0
+   Applies the type scale (tokens/typography.css) to plain HTML elements.
 
-   Purpose:
-   Apply typography tokens to semantic HTML elements.
-
-   This file is responsible for:
-
-   • Headings
-   • Paragraphs
-   • Lists
-   • Links
-   • Quotes
-   • Code
-   • Small text
-   • Strong & emphasis
-
+   Three parts:
+   1. Everywhere: family, colour and wrapping.
+   2. Portfolio theme: heading sizes, weights and leading from the Type
+      page. Wrapped in :where() so they carry no specificity and any
+      component rule wins.
+   3. Other themes: Studio, LaunchKit and the résumé size their own text
+      from their containers, so there these elements keep inheriting.
    ========================================================================== */
 
 
 /* ==========================================================================
-   Headings
+   1. Everywhere
    ========================================================================== */
 
-   h1,
-   h2,
-   h3,
-   h4,
-   h5,
-   h6 {
-     color: var(--text-primary);
-   
-     font-family: var(--font-family-display);
-   
-     font-weight: var(--font-weight-medium);
-   
-     line-height: var(--line-height-heading);
-   
-     letter-spacing: var(--letter-spacing-tight);
-   
-     text-wrap: balance;
-   }
-   
-   h1 {
-     font-size: var(--font-size-display-xl);
-   }
-   
-   h2 {
-     font-size: var(--font-size-display-lg);
-   }
-   
-   h3 {
-     font-size: var(--font-size-heading-xl);
-   }
-   
-   h4 {
-     font-size: var(--font-size-heading-lg);
-   }
-   
-   h5 {
-     font-size: var(--font-size-heading-md);
-   }
-   
-   h6 {
-     font-size: var(--font-size-heading-sm);
-   }
-   
-   
-   /* ==========================================================================
-      Paragraphs
-      ========================================================================== */
-   
-   p {
-     color: var(--text-secondary);
-   
-     font-family: var(--font-family-body);
-   
-     font-size: var(--font-size-body);
-   
-     font-weight: var(--font-weight-regular);
-   
-     line-height: var(--line-height-body);
-   
-     text-wrap: pretty;
-   }
-   
-   
-   /* ==========================================================================
-      Lists
-      ========================================================================== */
-   
-   ul,
-   ol {
-     font-family: var(--font-family-body);
-   
-     font-size: var(--font-size-body);
-   
-     line-height: var(--line-height-body);
-   }
-   
-   li + li {
-     margin-top: var(--space-2);
-   }
-   
-   
-   /* ==========================================================================
-      Links
-      ========================================================================== */
-   
-   a {
-     color: inherit;
-   }
-   
-   
-   /* ==========================================================================
-      Strong
-      ========================================================================== */
-   
-   strong,
-   b {
-     font-weight: var(--font-weight-bold);
-   }
-   
-   
-   /* ==========================================================================
-      Emphasis
-      ========================================================================== */
-   
-   em,
-   i {
-     font-style: italic;
-   }
-   
-   
-   /* ==========================================================================
-      Small Text
-      ========================================================================== */
-   
-   small {
-     font-size: var(--font-size-small);
-   
-     line-height: var(--line-height-body);
-   }
-   
-   
-   /* ==========================================================================
-      Blockquotes
-      ========================================================================== */
-   
-   blockquote {
-     padding-left: var(--space-6);
-   
-     border-left: 2px solid var(--border-default);
-   
-     color: var(--text-secondary);
-   
-     font-size: var(--font-size-body-lg);
-   
-     font-style: italic;
-   }
-   
-   
-   /* ==========================================================================
-      Code
-      ========================================================================== */
-   
-   code,
-   kbd,
-   samp,
-   pre {
-     font-family:
-       ui-monospace,
-       SFMono-Regular,
-       Consolas,
-       "Liberation Mono",
-       monospace;
-   }
-   
-   pre {
-     overflow-x: auto;
-   }
-   
-   
-   /* ==========================================================================
-      Horizontal Rule
-      ========================================================================== */
-   
-   hr {
-     margin-block: var(--space-12);
-   }
-   
-   
-   /* ==========================================================================
-      Text Selection Helpers
-      ========================================================================== */
-   
-   ::marker {
-     color: var(--text-secondary);
-   }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  font-family: var(--font-family-display);
+  text-wrap: balance;
+}
+
+p {
+  color: var(--text-secondary);
+  font-family: var(--font-family-body);
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  font-family: var(--font-family-body);
+}
+
+li + li {
+  margin-top: var(--space-2);
+}
+
+a {
+  color: inherit;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+blockquote {
+  padding-left: var(--space-6);
+  border-left: 2px solid var(--border-default);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    "Liberation Mono",
+    monospace;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+hr {
+  margin-block: var(--space-12);
+}
+
+::marker {
+  color: var(--text-secondary);
+}
+
+
+/* ==========================================================================
+   2. Portfolio theme
+   ========================================================================== */
+
+/* h1 to h3 · Newsreader */
+
+:where(:is(h1, h2, h3, h4, h5, h6):not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-weight: var(--font-medium);
+  line-height: var(--leading-heading);
+}
+
+:where(h1:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-h1);
+  font-weight: var(--font-regular);
+  line-height: var(--leading-display);
+}
+
+:where(h2:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-h2);
+}
+
+:where(h3:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-h3);
+}
+
+/* h4 to h6 · Satoshi */
+
+:where(:is(h4, h5, h6):not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-family: var(--font-family-body);
+}
+
+:where(h4:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-h4);
+}
+
+:where(h5:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-body-lg);
+}
+
+:where(h6:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-body);
+}
+
+/* body · 18 / 1.6 comes from <body> (globals.css). Paragraphs and lists
+   inherit it, so a container that sets its own size or leading still wins. */
+
+:where(blockquote:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-body-lg);
+}
+
+:where(small:not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+
+:where(:is(strong, b):not(.studio-page *, .oui-page *, .resume-page *)) {
+  font-weight: var(--font-bold);
+}
+
+
+/* ==========================================================================
+   3. Other themes
+   ========================================================================== */
+
+:where(:is(h1, h2, h3, h4, h5, h6, small, blockquote):is(.studio-page *, .oui-page *, .resume-page *)) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(:is(h1, h2, h3, h4, h5, h6, strong, b):is(.studio-page *, .oui-page *, .resume-page *)) {
+  font-weight: inherit;
+}
