@@ -5,8 +5,8 @@
   .mobile-close-icon { display: none; }
   .site-brand, .site-brand:hover, .site-header:focus-within .site-brand {
     align-items: center;
-    background: rgb(255 255 255 / 92%);
-    border-radius: .9rem;
+    background: var(--glass-90);
+    border-radius: var(--radius-xl);
     height: 48px;
     justify-content: center;
     padding: 0;

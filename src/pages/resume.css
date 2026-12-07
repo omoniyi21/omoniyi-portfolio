@@ -26,7 +26,7 @@
 .resume-toolbar__pill {
   background: rgb(255 255 255 / 62%);
   border: 1px solid var(--resume-line);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   color: var(--text-primary);
   cursor: pointer;
   font: 600 .75rem/1 var(--font-family-display);
@@ -55,8 +55,8 @@
 .resume-sheet {
   background: #fff;
   border: 1px solid var(--resume-line);
-  border-radius: 1rem;
-  box-shadow: 0 24px 60px rgb(49 35 48 / 8%);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 60px var(--shadow-tint-10);
   font-family: var(--font-family-body);
   line-height: 1.55;
   margin: 0 auto;

@@ -32,7 +32,7 @@
   height: var(--pill-h);
   padding: 0 0 0 var(--pill-pad);
   border: 1px solid rgb(40 30 50 / 9%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--material-pill-sky);
   color: var(--text-primary);
   font-family: var(--font-family-body);
@@ -40,7 +40,7 @@
   /* centering uses `translate`, so `transform` is free for the hover lift */
   translate: -50% 0;
   /* resting: flat on the page, just a hairline of contact */
-  box-shadow: 0 .5px 0 rgb(40 30 50 / 8%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  box-shadow: 0 .5px 0 var(--shadow-tint-10), inset 0 1px 0 var(--glass-90);
   transition:
     transform 140ms ease-out,
     box-shadow 140ms ease-out,
@@ -81,7 +81,7 @@
 }
 
 /* ---------- wordmark ---------- */
-.paper-pill__brand { display: flex; flex: none; align-items: center; border-radius: 6px; }
+.paper-pill__brand { display: flex; flex: none; align-items: center; border-radius: var(--radius-md); }
 .paper-pill__wordmark { display: block; width: auto; height: var(--wordmark-h); }
 .paper-pill__monogram { display: none; width: auto; height: 1.25rem; }
 .paper-pill__brand:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 5px; }
@@ -104,7 +104,7 @@
   position: relative;
   padding: var(--slip-pad);
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-ink-500);
   font: inherit;
@@ -119,7 +119,7 @@
 .reading-toggle__slip.is-active {
   background: var(--color-white);
   color: var(--text-primary);
-  box-shadow: 0 .5px 1px rgb(40 30 50 / 14%), 0 2px 5px rgb(76 58 92 / 8%);
+  box-shadow: 0 .5px 1px var(--shadow-tint-16), 0 2px 5px var(--shadow-tint-10);
   transform: rotate(-1.2deg);
 }
 .reading-toggle__slip:focus-visible { outline: 3px solid var(--color-lavender-500); outline-offset: 3px; }
@@ -152,7 +152,7 @@
   margin-right: calc(var(--seal) * -.16);
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -164,11 +164,11 @@
   top: calc(100% + .5rem);
   left: 50%;
   padding: .25rem .5rem;
-  border-radius: .3125rem;
+  border-radius: var(--radius-sm);
   background: var(--color-white);
   color: var(--text-primary);
   font: var(--font-medium) .8125rem/1.25 var(--font-family-body);
-  box-shadow: 0 .5px 1px rgb(40 30 50 / 14%), 0 2px 5px rgb(76 58 92 / 8%);
+  box-shadow: 0 .5px 1px var(--shadow-tint-16), 0 2px 5px var(--shadow-tint-10);
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -2px);
@@ -240,7 +240,7 @@
   height: 20px;
   border-radius: 50% / 18%;
   background: linear-gradient(90deg, rgb(233 170 132 / 95%) 0%, rgb(255 236 222 / 98%) 45%, rgb(238 184 150 / 95%) 100%);
-  box-shadow: 0 1px 1.5px rgb(70 35 15 / 22%);
+  box-shadow: 0 1px 1.5px var(--shadow-tint-22);
   opacity: 0;
   transform: scaleX(.3);
   transform-origin: left center;
@@ -251,9 +251,9 @@
 @media (hover: hover) {
   .paper-pill:hover {
     transform: translateY(-1.5px);
-    box-shadow: 0 1px 2px rgb(23 23 23 / 6%), 0 12px 28px rgb(76 58 92 / 17%), inset 0 1px 0 rgb(255 255 255 / 90%);
+    box-shadow: 0 1px 2px var(--shadow-tint-6), 0 12px 28px var(--shadow-tint-16), inset 0 1px 0 var(--glass-90);
   }
-  .paper-pill:hover .paper-tape__flap { transform: translateX(3px) rotateY(132deg); filter: drop-shadow(-1px 1.5px 1.5px rgb(70 35 15 / 20%)); }
+  .paper-pill:hover .paper-tape__flap { transform: translateX(3px) rotateY(132deg); filter: drop-shadow(-1px 1.5px 1.5px var(--shadow-tint-22)); }
   .paper-pill:hover .paper-tape__flap-fill { fill: var(--material-tape-fold); }
   .paper-pill:hover .paper-tape__flap-impression { opacity: 0; }
   .paper-pill:hover .paper-tape__curl { opacity: 1; transform: scaleX(1); }
@@ -288,9 +288,9 @@
   overflow: auto;
   padding: 1.25rem;
   border: 1px solid #17151D26;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-2xl);
   background: var(--color-butter-50);
-  box-shadow: 0 16px 36px #271F2B20;
+  box-shadow: 0 16px 36px var(--shadow-tint-10);
   white-space: normal;
 }
 .site-menu__pages { display: flex; flex-direction: column; gap: .125rem; }
@@ -298,7 +298,7 @@
   display: flex;
   align-items: center;
   gap: .5rem;
-  border-radius: .375rem;
+  border-radius: var(--radius-md);
   color: inherit;
   text-decoration: none;
 }

@@ -1,9 +1,9 @@
 /* ---------- Marks (sizes from the Figma brand sheet, at 1x) ---------- */
 .space-mark {
   box-sizing: border-box;
-  border-radius: 20px;
+  border-radius: var(--radius-2xl);
   border: 1px solid transparent;
-  box-shadow: 0 6px 9px rgba(17, 17, 17, 0.05), 0 1px 1px rgba(17, 17, 17, 0.04);
+  box-shadow: 0 6px 9px var(--shadow-tint-6), 0 1px 1px var(--shadow-tint-6);
 }
 .space-mark img { display: block; }
 

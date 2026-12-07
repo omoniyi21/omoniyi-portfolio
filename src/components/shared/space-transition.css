@@ -16,7 +16,7 @@
   display: grid;
   place-items: center;
   transform: translateY(100%);
-  box-shadow: 0 -24px 64px rgb(17 17 17 / .12);
+  box-shadow: 0 -24px 64px var(--shadow-tint-10);
 }
 .space-curtain[data-phase="cover"] .space-curtain__panel {
   transform: translateY(0);

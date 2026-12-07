@@ -6,7 +6,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-2xl);
     max-width: min(30rem, calc(100vw - 2rem));
     width: 100%;
     background: transparent;
@@ -58,8 +58,8 @@
         padding: 1.3rem 0;
         gap: .7rem;
         background: var(--color-lavender-500);
-        border-top-right-radius: var(--radius-xl);
-        border-bottom-right-radius: var(--radius-xl);
+        border-top-right-radius: var(--radius-2xl);
+        border-bottom-right-radius: var(--radius-2xl);
         box-shadow: inset 2px 0 0 rgb(255 255 255 / 20%);
     }
 
@@ -69,7 +69,7 @@
         top: .6rem;
         bottom: .6rem;
         left: 0;
-        border-left: 2px dashed rgb(255 255 255 / 45%);
+        border-left: 2px dashed var(--glass-40);
     }
 
     .lk-popup__stub-spark {
@@ -93,7 +93,7 @@
         font-family: var(--font-family-body);
         font-size: .58rem;
         letter-spacing: .04em;
-        color: rgb(255 255 255 / 65%);
+        color: var(--glass-70);
         writing-mode: vertical-rl;
         transform: rotate(180deg);
     }
@@ -104,9 +104,9 @@
     box-sizing: border-box;
     padding: 2.4rem 2.2rem 2rem;
     background: var(--background-page);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-2xl);
     border: 1px solid rgb(17 17 17 / 8%);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-folder);
 }
 
 @media (min-width: 560px) {

@@ -85,7 +85,7 @@
   inset: 0;
   border-radius: 14px;
   background: var(--postcard-ghost-paper);
-  box-shadow: 0 1px 2px rgb(40 30 50 / 7%), 0 10px 22px -10px rgb(76 58 92 / 16%);
+  box-shadow: 0 1px 2px var(--shadow-tint-6), 0 10px 22px -10px var(--shadow-tint-16);
   transform: translate(-16px, 34px) rotate(-1.4deg);
 }
 .postcard-stack__card {
@@ -93,9 +93,9 @@
   inset: 0;
   border-radius: 14px;
   box-shadow:
-    0 1px 2px rgb(40 30 50 / 7%),
-    0 18px 40px -12px rgb(76 58 92 / 18%),
-    0 40px 80px -30px rgb(76 58 92 / 16%);
+    0 1px 2px var(--shadow-tint-6),
+    0 18px 40px -12px var(--shadow-tint-16),
+    0 40px 80px -30px var(--shadow-tint-16);
 }
 .postcard-stack__card.is-top { z-index: 3; transform: rotate(-.4deg); }
 .postcard-stack__card.is-under { z-index: 1; transform: translate(22px, 26px) rotate(1.6deg); pointer-events: none; }
@@ -122,7 +122,7 @@
 .card-paper__stock { position: absolute; pointer-events: none; }
 .card-paper__sheen { inset: 0; border-radius: inherit; background: linear-gradient(160deg, rgb(255 255 255 / 55%), transparent 55%); box-shadow: var(--shadow-cardstock-edge); }
 /* the printed frame, dashed */
-.card-paper__frame { inset: 12px; border: 1.2px dashed rgb(74 61 122 / 26%); border-radius: 8px; }
+.card-paper__frame { inset: 12px; border: 1.2px dashed rgb(74 61 122 / 26%); border-radius: var(--radius-md); }
 /* browned edges: an inset burn that follows the rectangle */
 .card-paper__burn {
   inset: 0;
@@ -172,7 +172,7 @@
   mask: conic-gradient(#000 0 0) content-box, radial-gradient(circle, transparent var(--perf-hole), #000 var(--perf-edge)) 50% 50% / var(--perf-step) var(--perf-step);
   border: 0;
   border-radius: 0;
-  filter: drop-shadow(0 .5px .5px rgb(40 30 50 / 18%));
+  filter: drop-shadow(0 .5px .5px var(--shadow-tint-16));
   transform: rotate(2deg);
   cursor: pointer;
   transition: transform 140ms ease-out, filter 140ms ease-out;
@@ -188,10 +188,10 @@
 .hero-stamp:focus-visible .hero-stamp__vector { opacity: 0; animation: none; transform: translateY(6px); }
 .hero-stamp.is-inspecting .hero-stamp__az,
 .hero-stamp:focus-visible .hero-stamp__az { opacity: 0; animation: none; }
-.hero-stamp:focus-visible { outline: none; filter: drop-shadow(0 1px 2px rgb(40 30 50 / 12%)) drop-shadow(0 4px 8px rgb(76 58 92 / 16%)); }
+.hero-stamp:focus-visible { outline: none; filter: drop-shadow(0 1px 2px var(--shadow-tint-10)) drop-shadow(0 4px 8px var(--shadow-tint-16)); }
 .hero-stamp:focus-visible .hero-stamp__inner { outline: 2px solid var(--color-lavender-800); outline-offset: -2px; }
 @media (hover: hover) {
-  .hero-stamp:hover { transform: rotate(2deg) translateY(-1.5px); filter: drop-shadow(0 1px 2px rgb(40 30 50 / 12%)) drop-shadow(0 4px 8px rgb(76 58 92 / 16%)); }
+  .hero-stamp:hover { transform: rotate(2deg) translateY(-1.5px); filter: drop-shadow(0 1px 2px var(--shadow-tint-10)) drop-shadow(0 4px 8px var(--shadow-tint-16)); }
   .hero-stamp:hover .hero-stamp__vector { opacity: 0; animation: none; transform: translateY(6px); }
   .hero-stamp:hover .hero-stamp__az { opacity: 0; animation: none; }
 }
@@ -276,7 +276,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   padding: 6px;
   border-radius: 3px;
   background: repeating-linear-gradient(-45deg, var(--postcard-airmail-lilac) 0 9px, var(--material-paper) 9px 14px, var(--postcard-airmail-peach) 14px 23px, var(--material-paper) 23px 28px);
-  box-shadow: 0 1px 1.5px rgb(40 30 50 / 16%);
+  box-shadow: 0 1px 1.5px var(--shadow-tint-16);
   transition: box-shadow 140ms ease-out;
 }
 .airmail__label {
@@ -301,7 +301,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 @media (hover: hover) {
   .airmail:hover { transform: rotate(0) translateY(-1.5px); }
-  .airmail:hover .airmail__paper { box-shadow: 0 1px 2px rgb(23 23 23 / 6%), 0 10px 22px rgb(76 58 92 / 18%); }
+  .airmail:hover .airmail__paper { box-shadow: 0 1px 2px var(--shadow-tint-6), 0 10px 22px var(--shadow-tint-16); }
 }
 .airmail:active { transform: translateY(1px) scale(.985); }
 .airmail:active .airmail__paper { box-shadow: none; }
@@ -334,16 +334,16 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 }
 .hero-pen:hover .hero-pen__ink,
 .hero-pen:focus-visible .hero-pen__ink { stroke-dashoffset: 0; }
-.hero-pen:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 4px; border-radius: 2px; }
+.hero-pen:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 4px; border-radius: var(--radius-sm); }
 
 /* ---------- picture cards ---------- */
 .picture-stack { position: relative; }
 .picture-stack__blank,
 .picture-stack__under,
-.picture-stack__top { position: absolute; inset: 0; border-radius: 4px; }
+.picture-stack__top { position: absolute; inset: 0; border-radius: var(--radius-sm); }
 .picture-stack__blank {
   background: var(--color-butter-50);
-  box-shadow: 0 .5px 0 rgb(40 30 50 / 10%), 0 6px 18px rgb(76 58 92 / 10%);
+  box-shadow: 0 .5px 0 var(--shadow-tint-10), 0 6px 18px var(--shadow-tint-10);
   transform: translate(34px, 44px) rotate(4deg);
 }
 .picture-stack__under {
@@ -351,7 +351,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   padding: 0;
   border: 0;
   background: var(--card-bg);
-  box-shadow: 0 .5px 0 rgb(40 30 50 / 10%), 0 6px 18px rgb(76 58 92 / 12%);
+  box-shadow: 0 .5px 0 var(--shadow-tint-10), 0 6px 18px var(--shadow-tint-10);
   cursor: pointer;
 }
 .picture-stack--pile .picture-stack__under--back { transform: translate(-18px, 16px) rotate(-3deg); }
@@ -362,20 +362,20 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .picture-stack__under:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 4px; }
 
 .picture-stack__top {
-  box-shadow: 0 .5px 0 rgb(40 30 50 / 10%), 0 10px 26px rgb(76 58 92 / 16%);
+  box-shadow: 0 .5px 0 var(--shadow-tint-10), 0 10px 26px var(--shadow-tint-16);
   transform: rotate(-1deg);
   transition: transform 140ms ease-out, box-shadow 140ms ease-out;
 }
 @media (hover: hover) {
   .picture-stack__top:hover {
-    box-shadow: 0 1px 2px rgb(23 23 23 / 6%), 0 16px 34px rgb(76 58 92 / 22%);
+    box-shadow: 0 1px 2px var(--shadow-tint-6), 0 16px 34px var(--shadow-tint-22);
     transform: translateY(-1.5px) rotate(-1deg);
   }
 }
-.picture-stack__link { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 4px; background: var(--card-bg); }
+.picture-stack__link { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--radius-sm); background: var(--card-bg); }
 .picture-stack__link:focus-visible { outline: 2px solid var(--color-lavender-800); outline-offset: 4px; }
 /* a faint inner edge that frames the image (Craft: image outlines) */
-.picture-stack__outline { position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%); pointer-events: none; }
+.picture-stack__outline { position: absolute; inset: 0; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--shadow-tint-10); pointer-events: none; }
 
 .picture-stack__clip {
   position: absolute;
@@ -399,9 +399,9 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   bottom: -24px;
   left: 26px;
   padding: 6px 14px 7px 38px; /* room on the left for the clip that threads through it */
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   background: var(--postcard-note-paper);
-  box-shadow: 0 .5px 0 rgb(40 30 50 / 12%), 0 4px 10px rgb(76 58 92 / 12%);
+  box-shadow: 0 .5px 0 var(--shadow-tint-10), 0 4px 10px var(--shadow-tint-10);
   font: var(--font-medium) 13px var(--font-family-body);
   letter-spacing: .01em;
   white-space: nowrap;
@@ -440,7 +440,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   border-radius: 50%;
   background: transparent;
   color: var(--postcard-arrow-ink);
-  box-shadow: 0 .5px 0 rgb(40 30 50 / 8%);
+  box-shadow: 0 .5px 0 var(--shadow-tint-10);
   cursor: pointer;
   transition: border-color 140ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
 }
@@ -554,12 +554,12 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   position: relative;
   margin-top: 48px;
   padding: 24px 20px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--postcard-paper);
-  box-shadow: 0 1px 2px rgb(40 30 50 / 7%), 0 12px 28px -12px rgb(76 58 92 / 20%);
+  box-shadow: 0 1px 2px var(--shadow-tint-6), 0 12px 28px -12px var(--shadow-tint-22);
   transform: rotate(-.6deg);
 }
-.hero-phone__note .card-paper__frame { inset: 8px; border-width: 1px; border-radius: 5px; }
+.hero-phone__note .card-paper__frame { inset: 8px; border-width: 1px; border-radius: var(--radius-sm); }
 .hero-phone__stamp { --perf-hole: 1.6px; --perf-edge: 1.9px; --perf-step: 5px; --perf-pad: 3px; top: 16px; right: 16px; width: 58px; height: 70px; }
 .hero-phone__stamp .hero-stamp__inner { padding: 2px; }
 .hero-phone__postmark { --date-size: 6.5px; top: 27px; right: 64px; width: 60px; height: 60px; }
@@ -615,8 +615,8 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
    drops in with a big soft shadow, overshoots a hair and settles flat */
 @keyframes hero-place {
   0% { opacity: 0; transform: translate(10px, -22px) scale(1.06) rotate(-2deg); box-shadow: 0 24px 44px rgb(20 30 50 / 30%); }
-  62% { opacity: 1; transform: translateY(1px) scale(.995); box-shadow: 0 2px 5px rgb(20 30 50 / 14%); }
-  100% { opacity: 1; transform: none; box-shadow: 0 1px 2px rgb(20 30 50 / 10%); }
+  62% { opacity: 1; transform: translateY(1px) scale(.995); box-shadow: 0 2px 5px var(--shadow-tint-16); }
+  100% { opacity: 1; transform: none; box-shadow: 0 1px 2px var(--shadow-tint-10); }
 }
 .placed-slot,
 .placed-piece { position: absolute; pointer-events: none; }

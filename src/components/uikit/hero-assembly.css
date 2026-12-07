@@ -21,7 +21,7 @@
 .oui-shell-bar { display: flex; align-items: center; gap: 24px; font-size: 14px; }
 .oui-shell-brand { font-size: 18px; font-weight: 500; }
 .oui-shell-tabs { display: flex; gap: 4px; }
-.oui-shell-tabs span { padding: 8px 14px; border-radius: 999px; color: var(--oui-muted); }
+.oui-shell-tabs span { padding: 8px 14px; border-radius: var(--radius-pill); color: var(--oui-muted); }
 .oui-shell-tabs .is-active { background: var(--oui-soft); color: var(--oui-ink); }
 .oui-shell-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .oui-hero .oui-shell-end .oui-badge { align-self: center; text-transform: none; }
@@ -39,7 +39,7 @@
 .oui-stage-photo {
   position: absolute;
   inset: 0;
-  border-radius: 24px;
+  border-radius: var(--radius-2xl);
   overflow: hidden;
   clip-path: inset(0 var(--slot-right) 0 0 round 24px);
 }
@@ -50,7 +50,7 @@
   position: absolute; top: 20px; right: 20px;
   display: flex; align-items: center; gap: 12px;
   padding: 10px 18px 10px 10px;
-  border: 1px solid var(--oui-border); border-radius: 999px;
+  border: 1px solid var(--oui-border); border-radius: var(--radius-pill);
   background: var(--oui-surface);
 }
 .oui-stage-toast small { display: block; font-size: 12px; color: var(--oui-muted); }
@@ -63,13 +63,13 @@
   position: absolute; right: 24px; bottom: -64px; width: 236px; z-index: 1;
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   padding: 18px;
-  border: 1px solid var(--oui-border); border-radius: 24px;
+  border: 1px solid var(--oui-border); border-radius: var(--radius-2xl);
   background: var(--oui-surface);
-  box-shadow: 0 24px 80px #17171724;
+  box-shadow: 0 24px 80px var(--shadow-tint-16);
 }
 .oui-stage-signin strong { font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
-.oui-stage-field { width: 100%; padding: 9px 12px; border-radius: 8px; background: var(--oui-soft); color: var(--oui-muted); }
-.oui-stage-pill { align-self: stretch; margin-top: 4px; padding: 9px 16px; border: 1px solid var(--oui-border); border-radius: 999px; background: var(--oui-accent); color: var(--oui-on-accent); text-align: center; font-weight: 500; }
+.oui-stage-field { width: 100%; padding: 9px 12px; border-radius: var(--radius-md); background: var(--oui-soft); color: var(--oui-muted); }
+.oui-stage-pill { align-self: stretch; margin-top: 4px; padding: 9px 16px; border: 1px solid var(--oui-border); border-radius: var(--radius-pill); background: var(--oui-accent); color: var(--oui-on-accent); text-align: center; font-weight: 500; }
 .oui-stage-ali { position: absolute; right: 18px; top: -58px; width: 56px; height: auto; color: var(--color-ink-900); }
 .oui-page[data-theme="dark"] .oui-stage-ali { color: var(--color-butter-100); }
 
@@ -96,8 +96,8 @@
 .oui-stage-spinner { width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: oui-spin 700ms linear infinite; }
 @keyframes oui-spin { to { transform: rotate(360deg); } }
 
-.oui-stage-cover { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px; border-radius: 12px; background: var(--oui-soft); }
-.oui-stage-cover img { width: 56px; height: 40px; border-radius: 8px; object-fit: cover; outline: 1px solid #0000001a; outline-offset: -1px; }
+.oui-stage-cover { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px; border-radius: var(--radius-lg); background: var(--oui-soft); }
+.oui-stage-cover img { width: 56px; height: 40px; border-radius: var(--radius-md); object-fit: cover; outline: 1px solid #0000001a; outline-offset: -1px; }
 .oui-stage-cover small { display: block; font-size: 12px; color: var(--oui-muted); }
 .oui-stage-field--title { font-weight: 500; }
 
@@ -111,7 +111,7 @@
 .oui-stage-toast[data-out] { opacity: 0; transform: translateY(-10px); }
 
 /* pause and replay: nothing here moves for long without a way to stop it */
-.oui-stage-control { position: absolute; top: 20px; left: 20px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 10px; border: 1px solid var(--oui-border); border-radius: 999px; background: var(--oui-surface); color: var(--oui-ink); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; box-shadow: var(--depth-1); }
+.oui-stage-control { position: absolute; top: 20px; left: 20px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 10px; border: 1px solid var(--oui-border); border-radius: var(--radius-pill); background: var(--oui-surface); color: var(--oui-ink); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; box-shadow: var(--depth-1); }
 .oui-stage-control:hover { background: var(--oui-soft); }
 
 /* the hero copy, settled: left-aligned in the right column */
@@ -129,12 +129,12 @@
 
 /* Depth, once settled: the kit's clay shadows (a top highlight, a key and an
    ambient shadow) land on the window and every card. */
-.oui-shell { --depth-1: inset 0 1px 0 #ffffffa6, 0 4px 10px -2px #1717171f, 0 1px 2px #17171712; --depth-2: inset 0 1px 0 #ffffffa6, 0 12px 28px -6px #1717171f, 0 2px 4px #17171712; }
+.oui-shell { --depth-1: inset 0 1px 0 var(--glass-70), 0 4px 10px -2px #1717171f, 0 1px 2px #17171712; --depth-2: inset 0 1px 0 var(--glass-70), 0 12px 28px -6px #1717171f, 0 2px 4px #17171712; }
 .oui-page[data-theme="dark"] .oui-shell { --depth-1: inset 0 1px 0 #ffffff14, 0 4px 10px -2px #00000066, 0 1px 2px #0000004d; --depth-2: inset 0 1px 0 #ffffff14, 0 12px 28px -6px #00000073, 0 2px 4px #0000004d; }
 .oui-shell { box-shadow: var(--depth-2); }
-.oui-stage-slot { border-radius: 24px; box-shadow: var(--depth-2); }
+.oui-stage-slot { border-radius: var(--radius-2xl); box-shadow: var(--depth-2); }
 .oui-stage-toast, .oui-shell .oui-hero-copy .oui-button { box-shadow: var(--depth-1); }
-.oui-stage-signin { box-shadow: var(--depth-2), 0 24px 80px #17171724; }
+.oui-stage-signin { box-shadow: var(--depth-2), 0 24px 80px var(--shadow-tint-16); }
 
 /* the shade behind the white opening text, so it reads on the pale fog */
 .oui-stage-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to left, #110f16a8 0%, #110f1694 42%, #110f1600 78%); opacity: 0; pointer-events: none; }
@@ -178,7 +178,7 @@ html[data-motion="reduce"] .oui-shell, html[data-motion="reduce"] .oui-shell * {
   .oui-stage-photo img { object-position: 22% 55%; }
 }
 @media (max-width: 600px) {
-  .oui-shell { padding: 12px 16px 20px; border-radius: 24px; }
+  .oui-shell { padding: 12px 16px 20px; border-radius: var(--radius-2xl); }
   .oui-stage { grid-template-rows: 220px auto; gap: 20px; }
   .oui-stage-photo, .oui-shell[data-phase="pre"] .oui-stage-photo { height: 220px; }
   .oui-stage-toast { display: none; }

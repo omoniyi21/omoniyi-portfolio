@@ -1,7 +1,13 @@
+/* ==========================================================================
+   RADIUS
+   Paper and sheets use sm. Glass and UI cards use xl (Soft) or 2xl (Deep).
+   ========================================================================== */
+
 :root {
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  --radius-2xl: 1.5rem;   /* 24px */
   --radius-pill: 9999px;
 }
