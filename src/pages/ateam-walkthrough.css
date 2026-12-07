@@ -58,7 +58,7 @@
 
 .walkthrough__video video {
   aspect-ratio: 1440 / 900;
-  background: #17151d;
+  background: var(--color-ink-900);
   border-radius: 1rem;
   box-shadow: 0 24px 60px rgb(49 35 48 / 12%);
   display: block;

@@ -7,18 +7,18 @@
    ========================================================================== */
 
 .studio-page {
-  --studio-cream: var(--background-page, #fffad6);
+  --studio-cream: var(--background-page, var(--color-butter-100));
   --studio-parchment: #f6ecc9;
   --studio-parchment-deep: #efe0b3;
-  --studio-ink: #18140f;
-  --studio-ink-mid: #33291d;
+  --studio-ink: var(--color-ink-900);
+  --studio-ink-mid: var(--color-peach-900);
   --studio-oxblood: #3b1016;
   --studio-oxblood-light: #7a333c;
   --studio-oxblood-deep: #2a0a0f;
-  --studio-tint: #e4e8f5;
+  --studio-tint: var(--color-lavender-100);
   --studio-tint-deep: #d2d8ee;
-  --studio-chrome: #c9d0d2;
-  --studio-chrome-light: #e3e7e8;
+  --studio-chrome: var(--color-ink-300);
+  --studio-chrome-light: var(--color-ink-200);
   --studio-border: rgba(24, 20, 15, 0.18);
   --studio-border-light: rgba(24, 20, 15, 0.08);
   --studio-muted: rgba(24, 20, 15, 0.62);

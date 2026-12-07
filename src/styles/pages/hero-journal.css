@@ -10,8 +10,8 @@
 .hero-journal .hero__title { font-size:clamp(2.65rem,4.7vw,5.5rem); line-height:.98; letter-spacing:-.07em; }
 .hero-journal .hero__description { font-size:clamp(1rem,1.35vw,1.2rem); max-width:32rem; color:#4b4351; line-height:1.5; }
 .hero-journal .hero__button { margin-top:1.65rem; }
-.hero-message-sticker { position:relative; align-self:flex-start; display:grid; place-items:center; box-sizing:border-box; width:8.5rem; height:8.5rem; flex-shrink:0; padding:1rem; margin:1.5rem 0 0 .25rem; border:3px solid #fffaf0; border-radius:50%; background:#eadcec radial-gradient(#9b79ad 1.5px,transparent 1.7px) center/12px 12px; color:#35283e; box-shadow:1px 3px 3px #47344426; transform:rotate(-5deg); text-align:center; }
-.hero-message-sticker span { display:grid; place-content:center; width:100%; height:100%; border-radius:50%; background:#fff9e9; font:500 1.18rem/1.08 var(--font-family-personal); }
+.hero-message-sticker { position:relative; align-self:flex-start; display:grid; place-items:center; box-sizing:border-box; width:8.5rem; height:8.5rem; flex-shrink:0; padding:1rem; margin:1.5rem 0 0 .25rem; border:3px solid var(--color-butter-50); border-radius:50%; background:#eadcec radial-gradient(#9b79ad 1.5px,transparent 1.7px) center/12px 12px; color:#35283e; box-shadow:1px 3px 3px #47344426; transform:rotate(-5deg); text-align:center; }
+.hero-message-sticker span { display:grid; place-content:center; width:100%; height:100%; border-radius:50%; background:var(--color-butter-50); font:500 1.18rem/1.08 var(--font-family-personal); }
 .scorpio-scene { position:relative; width:110%; margin-left:-5%; aspect-ratio:700/560; isolation:isolate; }
 .scorpio-map,.scorpio-dust { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .scorpio-map line { stroke:#8465a3; stroke-width:1; stroke-dasharray:2.5 2; opacity:.85; }
@@ -32,7 +32,7 @@
 .hero-journal .hero-projects { margin-top:0; padding-top:1.4rem; }
 .hero-journal .hero-projects__intro { padding-right:7rem; min-height:2.8rem; }
 .hero-projects__controls { display:flex; gap:.6rem; position:absolute; right:0; top:1rem; }
-.hero-projects__controls button { width:44px; height:44px; border:1px solid #96839d; border-radius:50%; background:#fffbe7; color:#3a2d44; font-size:1.3rem; cursor:pointer; }
+.hero-projects__controls button { width:44px; height:44px; border:1px solid #96839d; border-radius:50%; background:var(--color-butter-50); color:#3a2d44; font-size:1.3rem; cursor:pointer; }
 .hero-projects__controls button:hover:not(:disabled) { background:#e9ddf3; }
 .hero-projects__controls button:disabled { opacity:.35; cursor:default; }
 .hero-journal .hero-projects__rail { width:100%; margin-left:0; padding:.5rem .25rem 1.5rem; grid-auto-columns:calc((100% - 2.5rem)/3); column-gap:1.25rem; overflow-x:auto; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scroll-snap-type:x proximity; scroll-padding-inline:.25rem; scrollbar-width:thin; scrollbar-color:#b8a3c9 transparent; cursor:auto; }
@@ -87,7 +87,7 @@
 .hero-journal .hero__eyebrow-star { display:none; }
 .hero-journal .hero__title { font-family:var(--font-family-display); font-weight:600; font-size:clamp(2.976rem,4.848vw,5.136rem); letter-spacing:-.011em; line-height:.94; }
 .hero-journal .hero__description { font-size:clamp(1.1rem,1.5vw,1.55rem); line-height:1.4; margin-top:1.4rem; max-width:40rem; color:#726b78; }
-.hero-journal .hero__button { margin-top:1.75rem; padding:.8rem 2.4rem; min-height:3.3rem; border:1.5px solid #9780d0; border-radius:3rem; background:linear-gradient(115deg,#ded5f5,#e7def7); box-shadow:0 4px 9px #65508414; font-size:1.2rem; }
+.hero-journal .hero__button { margin-top:1.75rem; padding:.8rem 2.4rem; min-height:3.3rem; border:1.5px solid #9780d0; border-radius:3rem; background:linear-gradient(115deg,var(--color-lavender-200),#e7def7); box-shadow:0 4px 9px #65508414; font-size:1.2rem; }
 .hero-journal__note { position:relative; width:max-content; max-width:100%; margin:1.35rem 0 0; color:#706179; font:400 clamp(1.4rem,1.85vw,1.95rem)/1.35 var(--font-family-personal); letter-spacing:.03em; transform:rotate(-4deg); }
 .hero-journal__note::after { content:""; position:absolute; width:72%; height:.45rem; left:19%; bottom:-.35rem; border-top:1px solid #8d799c; border-radius:50%; transform:rotate(-2deg); }
 .hero-journal .scorpio-scene { width:112%; margin-left:-5%; margin-top:-2.7rem; aspect-ratio:700/560; }

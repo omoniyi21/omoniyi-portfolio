@@ -303,7 +303,7 @@
   background: var(--studio-oxblood);
   border: 1px solid var(--studio-oxblood);
   border-radius: var(--radius-sm);
-  color: #fdf6ec;
+  color: var(--color-peach-50);
   font-family: var(--studio-mono);
   font-size: 0.78rem;
   font-weight: 700;
