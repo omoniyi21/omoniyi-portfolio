@@ -75,3 +75,9 @@ changing digits, and spending motion only on rare moments.
 - Copy: write in Omoniyi's plain, direct voice. No em dashes in on-page copy.
   Never invent outcomes or metrics; case studies only claim what the work
   shows.
+
+## Icon buttons, tags, glass
+
+- Arrow-only controls use the shared `.icon-button` class (`src/components/shared/button/icon-button.css`) with `icon-button--prev` or `--next`, an `aria-label`, and an 18px icon at 1.25 stroke. At the end of a list they go disabled, never hidden.
+- Glass cards take their fill from `--glass-plain` or a `--glass-*` tint in `tokens/gradients.css`, with `--glass-blur`, a `--glass-edge` border and 16px corners. Text on a tint is ink/900, ink/700 or plum/800; lavender/700 and ink/500 go on plain glass only.
+- Recommendation highlights come from `highlights` in `src/data/recommendations.js`; the quotes stay verbatim.

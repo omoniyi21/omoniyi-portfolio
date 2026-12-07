@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../shared/icons/Icon";
+import PenLink from "../shared/paper/PenLink";
 import { recommendations } from "../../data/recommendations";
 import { isMotionReduced } from "../../lib/motionPreference";
 import ring from "./logo-ring.svg";
+import "../shared/button/icon-button.css";
 import "./vouched-for.css";
 
-// Sets the listed phrases in bold and leaves the rest of the quote as is.
+// Sets the listed phrases in bold on a highlighter band and leaves the rest of the quote as is.
 // Splitting on a pattern with a capture group keeps the matches in the
 // list, at the odd positions.
 function emphasize(text, phrases = []) {
@@ -59,11 +61,10 @@ function Recommendation({ rec }) {
           <p>“{emphasize(rec.systems, rec.highlights)}”</p>
         </blockquote>
       </figure>
-      <a className="vouched-card__link" href={rec.source} target="_blank" rel="noopener noreferrer">
-        read on Linkedin
+      <PenLink className="vouched-card__link" href={rec.source} target="_blank" rel="noopener noreferrer">
+        Read on LinkedIn
         <span className="vouched-card__sr"> (opens in a new tab)</span>
-        <Icon name="arrow-right" size={16} strokeWidth={1.5} />
-      </a>
+      </PenLink>
     </>
   );
 }
@@ -72,13 +73,13 @@ function Arrow({ direction, onClick, disabled = false }) {
   return (
     <button
       type="button"
-      className={`vouched__arrow vouched__arrow--${direction < 0 ? "prev" : "next"}`}
+      className={`icon-button icon-button--${direction < 0 ? "prev" : "next"} vouched__arrow`}
       aria-label={direction < 0 ? "Previous recommendation" : "Next recommendation"}
       onClick={() => !disabled && onClick()}
       // aria-disabled, not disabled, so keyboard focus stays on the button
       aria-disabled={disabled || undefined}
     >
-      <Icon name={direction < 0 ? "arrow-left" : "arrow-right"} size={16} strokeWidth={1.5} />
+      <Icon name={direction < 0 ? "arrow-left" : "arrow-right"} size={18} strokeWidth={1.25} />
     </button>
   );
 }

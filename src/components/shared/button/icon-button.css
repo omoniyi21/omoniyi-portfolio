@@ -1,0 +1,65 @@
+/* Icon button: a control with only an icon (carousel, postcard and panel
+   arrows). 44px circle on paper, Soft: flat, no shadow. The arrow glides
+   2px toward its direction on hover and returns on press. At the end of a
+   list the button stays visible and goes disabled (disabled or
+   aria-disabled) instead of disappearing. Always give it an aria-label. */
+
+.icon-button {
+  align-items: center;
+  background: var(--color-butter-50);
+  border: 1px solid var(--color-ink-500);
+  border-radius: 50%;
+  color: var(--color-ink-900);
+  cursor: pointer;
+  display: inline-grid;
+  flex: none;
+  height: 2.75rem;
+  justify-items: center;
+  padding: 0;
+  transition:
+    background-color var(--motion-productive-long) var(--ease-productive),
+    border-color var(--motion-productive-long) var(--ease-productive),
+    scale var(--motion-productive-short) var(--ease-productive);
+  width: 2.75rem;
+}
+
+/* nudged 1px left so the arrowhead's weight sits centred */
+.icon-button svg {
+  display: block;
+  transition: translate var(--motion-productive-long) var(--ease-productive);
+  translate: -1px 0;
+}
+
+.icon-button:is([disabled], [aria-disabled="true"]) {
+  background: var(--color-ink-100);
+  border-color: var(--color-ink-300);
+  color: var(--color-ink-500);
+  cursor: default;
+}
+
+.icon-button:not([disabled], [aria-disabled="true"]):hover { background: var(--color-lavender-50); }
+.icon-button:not([disabled], [aria-disabled="true"]):hover svg { translate: 1px 0; }
+.icon-button--prev:not([disabled], [aria-disabled="true"]):hover svg { translate: -3px 0; }
+
+.icon-button:not([disabled], [aria-disabled="true"]):active {
+  background: var(--color-lavender-100);
+  border-color: var(--color-ink-700);
+  scale: 0.97;
+}
+.icon-button:not([disabled], [aria-disabled="true"]):active svg { translate: -1px 0; }
+
+.icon-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button, .icon-button svg { transition: none; }
+  .icon-button:hover svg { translate: -1px 0 !important; }
+  .icon-button:active { scale: 1 !important; }
+}
+
+:root[data-motion="reduce"] .icon-button,
+:root[data-motion="reduce"] .icon-button svg { transition: none; }
+:root[data-motion="reduce"] .icon-button:hover svg { translate: -1px 0 !important; }
+:root[data-motion="reduce"] .icon-button:active { scale: 1 !important; }

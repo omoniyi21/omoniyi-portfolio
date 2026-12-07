@@ -1,12 +1,12 @@
 /* Vouched For: recommendations as business cards lying flat on the desk.
    Values follow the Figma frame "recs" (Show Your Work · Editorial files).
    The card keeps the site's cardstock and sharp corners, with the Figma's
-   border colour and burned edges on top. Names and roles use the pen-link
-   ink (#5b4fc9), and a tight contact shadow keeps the card lying flat. */
+   burned edges on top and a hairline ink/200 edge. Names and roles are
+   plum/800, and a tight contact shadow keeps the card lying flat. */
 
 .vouched {
   --vouched-gap: clamp(2.5rem, 7vw, 6.5625rem); /* 105px between cards */
-  --vouched-ink: var(--color-lavender-700);
+  --vouched-ink: var(--color-plum-800);
   margin-inline: auto;
   max-width: 75.25rem; /* two 549px cards and the 105px gap */
   padding-block: clamp(1rem, 3vw, 2rem);
@@ -38,7 +38,7 @@
 .vouched-card {
   aspect-ratio: 549 / 300;
   background: var(--color-butter-50) url("../../assets/textures/cardstock.webp") center / 100% 100% no-repeat;
-  border: 1px solid var(--color-peach-200);
+  border: 0.5px solid var(--color-ink-200);
   border-radius: 3px;
   box-shadow:
     /* the Figma's burned paper edges */
@@ -48,7 +48,7 @@
     /* lying flat: a tight contact shadow, darker along the bottom edge */
     0 1px 1px rgb(17 17 17 / 10%),
     0 2px 3px -1px rgb(17 17 17 / 14%);
-  color: #000;
+  color: var(--color-ink-900);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -105,58 +105,54 @@
 
 .vouched-card__name {
   color: var(--vouched-ink);
-  font: 700 1.5rem / 1.05 var(--font-family-personal);
+  font: 700 1.375rem / 1.05 var(--font-family-personal); /* note/lg, 22 */
 }
 
 .vouched-card__role {
   color: var(--vouched-ink);
-  font: 400 1rem / 1.05 var(--font-family-body);
+  font: 400 var(--text-body-sm) / 1.05 var(--font-family-body);
 }
 
-/* The quote and link sit in a quiet indent, lined up with the name
-   (the ring's 64px plus the 1rem gap). Resets the site's blockquote rule. */
+/* Compact card: the quote sits 20px behind a soft lavender rule, and the
+   link lines up with the quote's text. Resets the site's blockquote rule. */
 .vouched-card {
-  --vouched-indent: calc(64px + 1rem);
+  --vouched-rule: 3px;
+  --vouched-indent: calc(var(--vouched-rule) + var(--space-5));
 }
 
 .vouched-card__quote {
   border: 0;
+  border-left: var(--vouched-rule) solid color-mix(in srgb, var(--color-lavender-500) 28%, transparent);
   font-style: normal;
-  margin: 0 0 0 var(--vouched-indent);
-  padding: 0;
+  margin: 0;
+  padding: 0 0 0 var(--space-5);
 }
 
-/* regular weight, with the key phrases in bold */
 .vouched-card__quote p {
-  color: #000;
-  font: 400 clamp(1rem, 1.3vw, 1.125rem) / 1.45 var(--font-family-body);
+  color: var(--color-ink-900);
+  font: 400 clamp(1rem, 1.3vw, var(--text-body)) / 1.45 var(--font-family-body);
   margin: 0;
   text-wrap: pretty;
 }
 
-.vouched-card__quote strong { font-weight: 700; }
+/* The highlighted lines: bold, on a highlighter band across the lower
+   half of the line, so the eye lands there first. */
+.vouched-card__quote strong {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-butter-300) 45%, transparent) 50%,
+    transparent 50%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-weight: 700;
+}
 
+/* the shared typed link, lined up with the quote */
 .vouched-card__link {
-  align-items: center;
   align-self: flex-start;
-  color: var(--color-ink-900);
-  display: inline-flex;
-  font: 500 1.0625rem / 1.35 var(--font-family-body);
-  gap: var(--space-2);
+  font-size: var(--text-body-sm);
   margin-left: var(--vouched-indent);
-  text-decoration: none;
-}
-
-.vouched-card__link:hover {
-  color: var(--vouched-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.vouched-card__link:focus-visible {
-  border-radius: var(--radius-sm);
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: 3px;
 }
 
 .vouched-card__sr {
@@ -230,38 +226,6 @@
   justify-content: center;
 }
 
-.vouched__arrow {
-  background: rgb(255 255 255 / 60%);
-  border: 1px solid rgb(17 17 17 / 18%);
-  border-radius: 50%;
-  color: var(--text-primary);
-  cursor: pointer;
-  display: grid;
-  height: 2.25rem;
-  padding: 0;
-  place-items: center;
-  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
-  width: 2.25rem;
-}
-
-.vouched__arrow:hover:not([aria-disabled="true"]) {
-  background: var(--color-white);
-  border-color: rgb(117 105 227 / 55%);
-  transition-duration: 0ms;
-}
-
-.vouched__arrow:active:not([aria-disabled="true"]) { translate: 0 1px; }
-
-.vouched__arrow:focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: 2px;
-}
-
-.vouched__arrow[aria-disabled="true"] {
-  cursor: default;
-  opacity: 0.35;
-}
-
 /* Phones lose the card but keep its layout: no paper, border, glow or
    shadow behind the text, and it grows to fit its words. */
 @media (max-width: 600px) {
@@ -274,6 +238,4 @@
     padding: 0;
   }
 
-  /* a smaller indent on phones so the quote keeps its width */
-  .vouched-card--single { --vouched-indent: 1rem; }
 }

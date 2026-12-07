@@ -1,7 +1,7 @@
 .work-page{--work-ink:var(--color-ink-900);background:var(--background-page);color:var(--work-ink);min-height:100vh;padding:clamp(7rem,12vw,10rem) clamp(1.25rem,4vw,4rem) 8rem}
 .work-page__header,.work-bento{margin-inline:auto;max-width:100rem}
 .work-page__header{margin-bottom:clamp(3rem,6vw,6rem);max-width:48rem}
-.work-page__header>p:first-child,.work-card__meta,.work-card__tags li{font:700 .68rem var(--font-family-display);letter-spacing:.16em;text-transform:uppercase}
+.work-page__header>p:first-child,.work-card__meta{font:700 .68rem var(--font-family-display);letter-spacing:.16em;text-transform:uppercase}
 .work-page__header>p:first-child{margin:0}
 .work-page__header>p:first-child span{color:var(--color-lavender-500)}
 .work-page__header h1{font:var(--font-regular) var(--text-display-xl)/var(--leading-display) var(--font-family-display);letter-spacing:-.027em;margin:var(--space-5) 0 var(--space-8)}
@@ -47,11 +47,18 @@
    given a visible background so they read as chips against the page's own
    pale yellow rather than nearly-invisible outlines */
 .work-card__tags{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;margin:0;padding:0}
+/* Tag: 32 tall pill, caption size 500, lavender/50 with lavender/800 ink */
 .work-card__tags li{
-  background:rgb(255 255 255 / 62%);
-  border:1px solid rgb(23 21 29 / 15%);
+  align-items:center;
+  background:var(--color-lavender-50);
   border-radius:var(--radius-pill);
-  padding:var(--space-2) var(--space-3);
+  color:var(--color-lavender-800);
+  display:inline-flex;
+  font:500 var(--text-caption)/1 var(--font-family-body);
+  letter-spacing:0;
+  min-height:2rem;
+  padding:0 var(--space-3);
+  text-transform:none;
   white-space:nowrap;
   margin-top:0;
 }
