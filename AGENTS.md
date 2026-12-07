@@ -67,6 +67,9 @@ changing digits, and spending motion only on rare moments.
   offset, ink/900 on hover, underline fades and arrows glide 4px in
   productive-long timing. Keep router, analytics and persona transitions
   unchanged so presentation updates cannot alter navigation.
+- Airmail: use shared `AirmailButton` only for primary actions on Home,
+  Observations and About. Preserve native submission, links and analytics;
+  decorative postmarks must never delay navigation or imply delivery.
 - Accessibility: visible focus on every control, decorative art
   `aria-hidden`, text contrast at WCAG AA, and nothing that moves for more
   than five seconds without a way to stop it.

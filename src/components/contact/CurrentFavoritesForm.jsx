@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import "./contact.css";
-import StampButton from "../shared/paper/StampButton";
+import AirmailButton from "../shared/paper/AirmailButton";
 
 const FIELDS = [
   { name: "reading", label: "Reading", placeholder: "What are you reading right now?" },
@@ -92,9 +92,9 @@ export default function CurrentFavoritesForm() {
         <p className={status === "error" ? "contact-form__status contact-form__status--error" : "contact-form__status"} aria-live="polite">
           {message || "Share as much or as little as you'd like."}
         </p>
-        <StampButton type="submit" icon="deliver" disabled={status === "sending"}>
+        <AirmailButton type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send it over"}
-        </StampButton>
+        </AirmailButton>
       </div>
     </form>
   );

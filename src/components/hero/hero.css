@@ -262,53 +262,6 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .hero-arrow { flex: none; }
 
 /* ---------- buttons ---------- */
-/* primary: an airmail label */
-.airmail {
-  display: inline-block;
-  color: var(--color-lavender-900);
-  text-transform: lowercase;
-  text-decoration: none;
-  transform: rotate(-1deg);
-  transition: transform 140ms ease-out;
-}
-.airmail__paper {
-  display: inline-block;
-  padding: var(--space-2);
-  border-radius: 3px;
-  background: repeating-linear-gradient(-45deg, var(--postcard-airmail-lilac) 0 9px, var(--material-paper) 9px 14px, var(--postcard-airmail-peach) 14px 23px, var(--material-paper) 23px 28px);
-  box-shadow: 0 1px 1.5px var(--shadow-tint-16);
-  transition: box-shadow 140ms ease-out;
-}
-.airmail__label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  box-sizing: border-box;
-  min-height: 48px;
-  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
-  background: var(--color-butter-50);
-  font: var(--font-medium) 15px var(--font-family-body);
-  white-space: nowrap;
-}
-.airmail__tag {
-  text-transform: uppercase;
-  padding-right: var(--space-3);
-  border-right: 1px solid rgb(91 63 255 / 35%);
-  font: 700 10px / 1.15 var(--font-family-body);
-  letter-spacing: .14em;
-  text-align: center;
-  color: #5B3FFF;
-}
-@media (hover: hover) {
-  .airmail:hover { transform: rotate(0) translateY(-1.5px); }
-  .airmail:hover .airmail__paper { box-shadow: 0 1px 2px var(--shadow-tint-6), 0 10px 22px var(--shadow-tint-16); }
-}
-.airmail:active { transform: translateY(1px) scale(.985); }
-.airmail:active .airmail__paper { box-shadow: none; }
-.airmail:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 5px; }
-.airmail--block,
-.airmail--block .airmail__paper { display: block; }
-.airmail--block .airmail__label { justify-content: center; padding-inline: var(--space-4); }
 
 /* Secondary actions use the shared typed link control in paper-actions.css. */
 
