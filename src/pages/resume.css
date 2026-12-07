@@ -1,6 +1,6 @@
 .resume-page {
   --resume-line: rgb(23 21 29 / 14%);
-  --resume-accent: #80558c;
+  --resume-accent: var(--color-plum-700);
   background: var(--background-page);
   color: var(--text-primary);
   min-height: 100svh;

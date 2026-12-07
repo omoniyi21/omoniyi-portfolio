@@ -70,8 +70,8 @@
 .oui-stage-signin strong { font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
 .oui-stage-field { width: 100%; padding: 9px 12px; border-radius: 8px; background: var(--oui-soft); color: var(--oui-muted); }
 .oui-stage-pill { align-self: stretch; margin-top: 4px; padding: 9px 16px; border: 1px solid var(--oui-border); border-radius: 999px; background: var(--oui-accent); color: var(--oui-on-accent); text-align: center; font-weight: 500; }
-.oui-stage-ali { position: absolute; right: 18px; top: -58px; width: 56px; height: auto; color: #18140f; }
-.oui-page[data-theme="dark"] .oui-stage-ali { color: #fffad6; }
+.oui-stage-ali { position: absolute; right: 18px; top: -58px; width: 56px; height: auto; color: var(--color-ink-900); }
+.oui-page[data-theme="dark"] .oui-stage-ali { color: var(--color-butter-100); }
 
 /* ---- the live demo --------------------------------------------------------
    After it settles, the sign-in card is a real flow: two faces stacked in one

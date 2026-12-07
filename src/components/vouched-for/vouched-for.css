@@ -6,7 +6,7 @@
 
 .vouched {
   --vouched-gap: clamp(2.5rem, 7vw, 6.5625rem); /* 105px between cards */
-  --vouched-ink: #5b4fc9;
+  --vouched-ink: var(--color-lavender-700);
   margin-inline: auto;
   max-width: 75.25rem; /* two 549px cards and the 105px gap */
   padding-block: clamp(1rem, 3vw, 2rem);
@@ -22,7 +22,7 @@
 }
 
 .vouched__title {
-  color: #171717;
+  color: var(--color-ink-900);
   font: 400 clamp(2.5rem, 5vw, 3.5rem) / 1.1 var(--font-family-display);
   margin: 0;
 }
@@ -37,7 +37,7 @@
 
 .vouched-card {
   aspect-ratio: 549 / 300;
-  background: #fffdf8 url("../../assets/textures/cardstock.webp") center / 100% 100% no-repeat;
+  background: var(--color-butter-50) url("../../assets/textures/cardstock.webp") center / 100% 100% no-repeat;
   border: 1px solid #f2decf;
   border-radius: 3px;
   box-shadow:
@@ -139,7 +139,7 @@
 .vouched-card__link {
   align-items: center;
   align-self: flex-start;
-  color: #171717;
+  color: var(--color-ink-900);
   display: inline-flex;
   font: 500 1.0625rem / 1.35 var(--font-family-body);
   gap: 0.5rem;

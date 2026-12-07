@@ -106,7 +106,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #66616B;
+  color: var(--color-ink-500);
   font: inherit;
   font-size: var(--slip-size);
   font-weight: var(--font-medium);
@@ -289,7 +289,7 @@
   padding: 1.25rem;
   border: 1px solid #17151D26;
   border-radius: 1.25rem;
-  background: #FFFDF4;
+  background: var(--color-butter-50);
   box-shadow: 0 16px 36px #271F2B20;
   white-space: normal;
 }

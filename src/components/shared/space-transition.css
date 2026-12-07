@@ -6,7 +6,7 @@
   pointer-events: none;
   visibility: hidden;
   overflow: hidden;
-  color: #18140f;
+  color: var(--color-ink-900);
 }
 .space-curtain[data-phase="cover"],
 .space-curtain[data-phase="reveal"] { visibility: visible; pointer-events: auto; }
@@ -27,11 +27,11 @@
   transition: transform 440ms cubic-bezier(.76, 0, .24, 1);
 }
 .space-curtain[data-tone="portfolio"] .space-curtain__panel {
-  background-color: #faf8f2;
+  background-color: var(--color-peach-50);
   background-image: linear-gradient(rgb(117 105 227 / .1) 1px, transparent 1px), linear-gradient(90deg, rgb(117 105 227 / .1) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-.space-curtain[data-tone="ui"] .space-curtain__panel { background: #ddd1ff; }
+.space-curtain[data-tone="ui"] .space-curtain__panel { background: var(--color-plum-200); }
 .space-curtain[data-tone="studio"] .space-curtain__panel { background: #fff; }
 .space-curtain__stage {
   display: flex;
