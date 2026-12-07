@@ -2,8 +2,6 @@ import clsx from "clsx";
 import "./section-header.css";
 
 export default function SectionHeader({
-    number,
-    eyebrow,
     title,
     description,
     action,
@@ -18,27 +16,8 @@ export default function SectionHeader({
                 `section-header--${align}`,
                 className
             )}
-            data-section-number={number}
         >
 
-            {(number || eyebrow) && (
-                <div className="section-header__meta">
-
-                    {number && (
-                        <span className="section-header__number">
-                            {number}
-                        </span>
-                    )}
-
-                    {eyebrow && (
-                        <span className="section-header__eyebrow">
-                            {eyebrow}
-                            <span className="section-header__eyebrow-glyph" aria-hidden="true">✦</span>
-                        </span>
-                    )}
-
-                </div>
-            )}
 
             <h2 className="section-header__title">
                 {title}

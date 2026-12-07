@@ -1,16 +1,14 @@
 /* Observations: a small editorial archive, kept inside the paper-and-grid system. */
 .observations-page__hero { margin: 0 auto; position: relative; }
-.observation-index { margin: 0 auto 5rem; max-width: 1040px; }
-.observation-index__kicker { color: var(--text-pink); font: 700 .67rem/1 var(--font-family-display); letter-spacing: .19em; margin: 0 0 var(--space-4); text-transform: uppercase; }
-.observation-card { background: var(--glass-brand); border: 1px solid var(--glass-edge); border-radius: var(--radius-xl); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: 0 20px 45px var(--shadow-tint-10), inset 0 1px var(--glass-90); color: var(--text-primary); display: grid; min-height: 31rem; overflow: hidden; padding: clamp(1.25rem, 3.5vw, 3rem); position: relative; text-decoration: none; transition: transform var(--motion-productive-long) ease, box-shadow var(--motion-productive-long) ease; }
+.observation-index { align-items: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin: 0 auto 5rem; max-width: 1040px; }
+.observation-card { background: var(--glass-brand); border: 1px solid var(--glass-edge); border-radius: var(--radius-xl); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: 0 20px 45px var(--shadow-tint-10), inset 0 1px var(--glass-90); color: var(--text-primary); display: grid; grid-template-rows: auto auto auto; overflow: hidden; padding: clamp(1.25rem, 2.5vw, 2rem); position: relative; text-decoration: none; transition: transform var(--motion-productive-long) ease, box-shadow var(--motion-productive-long) ease; }
 .observation-card:hover, .observation-card:focus-visible { box-shadow: 0 25px 55px var(--shadow-tint-16), inset 0 1px var(--glass-90); outline: none; transform: translateY(-5px); }
 .observation-card__topline, .observation-card__footer { align-items: center; display: flex; font: 700 .66rem/1 var(--font-family-display); justify-content: space-between; letter-spacing: .18em; position: relative; text-transform: uppercase; }
-.observation-card__topline { border-bottom: 1px solid rgb(34 30 44 / 15%); color: var(--text-secondary); padding-bottom: var(--space-4); }
-.observation-card__body { align-self: center; max-width: 58rem; position: relative; }
-.observation-card__body { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.observation-card__topline { border-bottom: 1px solid rgb(34 30 44 / 15%); color: var(--text-secondary); gap: var(--space-3); padding-bottom: var(--space-4); }
+.observation-card__body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: var(--space-6); max-width: none; padding-block: var(--space-6); position: relative; }
 .observation-card__issue { color: var(--text-pink); font: 500 1rem/1.35 var(--font-family-personal); margin: 0 0 var(--space-5); max-width: 44ch; }
-.observation-card h2 { font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display); letter-spacing: -.022em; margin: 0; max-width: 15ch; }
-.observation-card__excerpt { color: var(--text-secondary); font: 400 clamp(1rem, 1.5vw, 1.25rem)/1.45 var(--font-family-body); margin: var(--space-6) 0 0; max-width: 48ch; }
+.observation-card h2 { font: var(--font-medium) var(--text-h2)/var(--leading-heading) var(--font-family-display); letter-spacing: -.018em; margin: 0; max-width: 22ch; text-wrap: balance; }
+.observation-card__excerpt { color: var(--text-secondary); font: 400 var(--text-body-sm)/var(--leading-body) var(--font-family-body); margin: var(--space-4) 0 0; max-width: 48ch; }
 .observation-card__footer { border-top: 1px solid rgb(34 30 44 / 15%); padding-top: var(--space-4); }
 .observation-card__footer span:last-child { color: var(--text-pink); font-size: var(--text-body-lg); }
 
@@ -68,7 +66,8 @@
 }
 
 @media (max-width: 600px) {
-  .observation-card { min-height: 27rem; }.observation-card h2 { max-width: 14ch; }
+  .observation-index { grid-template-columns: minmax(0, 1fr); }
+  .observation-card h2 { max-width: 22ch; }
   .observation-post { padding-top: 5.5rem; }.observation-post__masthead { font-size: .55rem; }
   .observation-post__reading { column-count: 1; max-width: 43rem; }.observation-post__paragraph aside { margin-left: 0; margin-right: 0; }
 }
@@ -98,17 +97,11 @@
 .observation-post__media img { display: block; max-width: 100%; width: 100%; height: auto; border-radius: var(--radius-md); outline: 1px solid rgb(0 0 0 / 10%); outline-offset: -1px; }
 .observation-post__media figcaption { color: var(--text-secondary); font: 500 1.2rem/1.3 var(--font-family-personal); margin: var(--space-3) 0 0; }
 
-/* Match /work's card spacing and /visual's framed photographs. */
-.observation-card + .observation-card { margin-top: var(--space-5); }
-.observation-card__body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 3vw, 3rem); }
+/* Natural-height cards keep each framed cover centered in its media area. */
 .observation-card__copy { min-width: 0; }
-.observation-card__image { margin: var(--space-3); transform: rotate(3deg); }
+.observation-card__image { align-self: center; justify-self: center; margin: var(--space-3); transform: rotate(2deg); width: min(calc(100% - 1.5rem), 20rem); }
 .observation-card__image img { display: block; width: 100%; height: auto; box-sizing: border-box; border: 6px solid var(--color-butter-50); border-radius: var(--radius-md); box-shadow: 0 18px 36px var(--shadow-tint-10); }
-.observation-card:nth-of-type(even) .observation-card__image { transform: rotate(-3deg); }
-@media (max-width: 600px) {
- .observation-card__body { grid-template-columns: minmax(0, 1fr); }
- .observation-card__image { width: min(100% - 1.5rem, 20rem); justify-self: center; }
-}
+.observation-card:nth-of-type(even) .observation-card__image { transform: rotate(-2deg); }
 
 .observation-post__title-group { display: grid; grid-template-columns: minmax(0, 1fr); }
 .observation-post__header--cover .observation-post__title-group { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }

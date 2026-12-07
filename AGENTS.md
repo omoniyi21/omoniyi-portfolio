@@ -81,3 +81,7 @@ changing digits, and spending motion only on rare moments.
 - Arrow-only controls use the shared `.icon-button` class (`src/components/shared/button/icon-button.css`) with `icon-button--prev` or `--next`, an `aria-label`, and an 18px icon at 1.25 stroke. At the end of a list they go disabled, never hidden.
 - Glass cards take their fill from `--glass-plain` or a `--glass-*` tint in `tokens/gradients.css`, with `--glass-blur`, a `--glass-edge` border and 16px corners. Text on a tint is ink/900, ink/700 or plum/800; lavender/700 and ink/500 go on plain glass only.
 - Recommendation highlights come from `highlights` in `src/data/recommendations.js`; the quotes stay verbatim.
+
+- Portfolio page and section headings have no decorative eyebrow or kicker rows. Keep useful article metadata, form field labels, navigation and alternate Studio/UI Kit themes intact.
+
+- Observations index uses natural-height cards aligned to the start of two-column rows, one column on phones; center covers in their media area without cropping or fixed card heights to fit each post’s content.

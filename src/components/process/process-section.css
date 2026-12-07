@@ -21,8 +21,6 @@
     text-transform: uppercase;
 }
 
-.process-section__eyebrow span:last-child { color: var(--color-lavender-500); font-size: var(--text-body-sm); }
-
 .process-section__head h2 {
     margin: 0;
     color: var(--text-primary);
