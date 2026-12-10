@@ -95,3 +95,5 @@
 }
 
 .site-footer__motion { margin-right: var(--space-4); margin-top: var(--space-2); min-height: 32px; font-size: var(--text-micro); }
+/* lavender/500 is too light for small text on the page gradient */
+.site-footer .motion-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) { color: var(--color-lavender-700); }
