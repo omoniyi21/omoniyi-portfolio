@@ -104,7 +104,7 @@
 
 .favorites-slider .favorites-slider__eyebrow-tag {
   color: var(--color-peach-700);
-  font: 700 .58rem/1 var(--font-family-display);
+  font: 700 var(--text-micro)/1 var(--font-family-display);
   letter-spacing: .12em;
   margin: 0 0 var(--space-2);
   text-transform: uppercase;

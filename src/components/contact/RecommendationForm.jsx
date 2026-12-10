@@ -36,7 +36,7 @@ export default function RecommendationForm() {
       form.reset();
       setStatus("success");
       trackEvent("generate_lead", { form_name: "contact" });
-      setMessage("Your note is on its way — thank you for reaching out.");
+      setMessage("Your note is on its way. Thank you for reaching out.");
     } catch (error) {
       setStatus("error");
       setMessage(error.message || "Something went wrong. Please email me directly instead.");

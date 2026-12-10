@@ -137,8 +137,9 @@
       color var(--motion-productive-long) var(--ease-productive);
   }
   
+  /* links take the surrounding text colour on hover unless they set their own */
   a:hover {
-    color: var(--text-link);
+    color: inherit;
   }
   
   
@@ -329,7 +330,7 @@ html[data-motion="reduce"] *::after {
   min-height: 44px;
   cursor: pointer;
   color: inherit;
-  font: 600 .66rem/1 var(--font-family-display);
+  font: 600 var(--text-micro)/1 var(--font-family-display);
   letter-spacing: .12em;
   text-transform: uppercase;
   opacity: .62;
