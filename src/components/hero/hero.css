@@ -222,8 +222,8 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .postcard__headline {
   margin: 0;
   font-family: var(--font-family-display);
-  font-weight: var(--font-medium);
-  letter-spacing: -.02em;
+  font-weight: var(--font-regular);
+  letter-spacing: var(--tracking-display);
   color: var(--text-primary);
 }
 .postcard__subtitle { color: var(--color-ink-700); }

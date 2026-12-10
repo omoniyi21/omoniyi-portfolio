@@ -27,8 +27,8 @@
 }
 
 .walkthrough h1 {
-  font: 500 clamp(2.4rem, 6vw, 4.25rem)/1.02 var(--font-family-display);
-  letter-spacing: -.02em;
+  font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display);
+  letter-spacing: var(--tracking-display);
   margin: 0;
   max-width: 14ch;
 }

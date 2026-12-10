@@ -54,6 +54,10 @@
     --leading-body: 1.6;
     --leading-caption: 1.4;
 
+    /* Letter Spacing */
+
+    --tracking-display: -.027em;  /* page h1s */
+
   }
 
 /* Themes: Studio, LaunchKit and the résumé keep their own base type.

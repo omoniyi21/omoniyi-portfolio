@@ -64,8 +64,8 @@
 }
 
 .resume-head h1 {
-  font: 500 clamp(2rem, 5vw, 2.6rem)/1.05 var(--font-family-display);
-  letter-spacing: -.012em;
+  font: var(--font-regular) clamp(2rem, 5vw, 2.6rem)/1.05 var(--font-family-display);
+  letter-spacing: var(--tracking-display);
   margin: 0;
 }
 
