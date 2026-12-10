@@ -1,93 +1,133 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { morphToCaseStudy } from '../lib/caseStudyTransition';
-import { portfolioStudies } from '../data/caseStudies';
-import { cardTints } from '../data/cardTints';
+import { cardTones } from '../data/cardTints';
 import './work.css';
 import { Icon } from "../components/shared/icons/Icon";
 
-const covers = ['house-dashboard', 'loc-users', 'payments-legacy', 'usda-admin', 'athletico-overview', 'wedding-emblem-cream', 'portfolio-hiring', 'sultry-hero'];
-
-// One line per card on what happened, so the result is visible before
-// anyone opens the study. Only outcomes the case study itself states.
-const outcomes = {
-  house: 'In pilot with two committees when I left',
-  'library-of-congress': 'Search component shipped with docs and accessibility',
-  'copyright-accounting': 'Got accounting its own workspace and team',
-  usda: 'Theme deployed in six months',
-  athletico: 'Tested with about 100 participants',
-  'wedding-identity': 'One-week trial, submitted as a proposal',
-  'portfolio-ecosystem': 'Live at omoniyialimi.com',
-  'sultry-tips': 'Still her mark two years later',
-};
-
-// Product work for teams first; studio and self-initiated work after it.
-const PRODUCT_COUNT = 5;
-const groups = [
-  { key: 'product', studies: portfolioStudies.slice(0, PRODUCT_COUNT), offset: 0 },
-  { key: 'studio', studies: portfolioStudies.slice(PRODUCT_COUNT), offset: PRODUCT_COUNT },
+// Product work for teams. Titles are sentence case here; the display face
+// sets them in lowercase through CSS.
+const productCards = [
+  {
+    slug: 'house', tone: 'lavender', feature: true, tag: '0 → 1 project',
+    title: 'U.S. House of Representatives · Digital voting platform', dates: '2024–2025',
+    description: 'Designing a new digital experience for complex legislative workflows, from finding a referral to recording a committee vote, and the 30+ component USWDS design system behind it, with tokens, states, and documentation.',
+    image: 'house-votes-by-meeting', alt: 'The Committee Votes by Meeting table in the House committee portal.',
+  },
+  {
+    slug: 'library-of-congress', tone: 'pink', tag: 'Design systems',
+    title: 'U.S. Copyright Office · Enterprise design system', dates: 'March 2025 – July 2026',
+    description: 'A shared way to search, filter and navigate across a family of federal products, and the process that decides when a shared component is allowed to change.',
+    image: 'loc-users', alt: 'A user details list with search and filters. Names are blurred.',
+  },
+  {
+    slug: 'copyright-accounting', tone: 'sky', tag: 'Discovery',
+    title: 'U.S. Copyright Office · Accounting discovery', dates: 'March 2025 – July 2026',
+    description: 'Learning how money actually moves through the Copyright Office before redesigning the screens, and winning accounting its own workspace.',
+    image: 'accounting-flow', alt: 'A flow map tracing how card and check payments move through accounting.',
+  },
+  {
+    slug: 'usda', tone: 'peach', tag: 'Design systems',
+    title: 'USDA NASS · Enterprise theme', dates: 'December 2022 – August 2023',
+    description: 'One accessible theme for a family of internal agency tools, designed and built alongside the lead front-end developer and deployed in six months.',
+    image: 'usda-admin', alt: 'A role assignment screen using the shared agency theme.',
+  },
+  {
+    slug: 'athletico', tone: 'butter', tag: 'Healthcare',
+    title: 'Athletico · Patient portal', dates: 'October 2021 – January 2023',
+    description: 'Building the redesigned patient onboarding and scheduling experience, testing it with about 100 people, and closing the gap between the mockups and the build.',
+    image: 'athletico-overview', alt: 'The patient portal sign-in page and upcoming appointments list.',
+  },
 ];
 
-export default function Work() {
+// Artwork fills its frame to the edge; screens fade into the card instead.
+const studioCards = [
+  {
+    slug: 'sultry-tips', tone: 'pink', feature: true, art: true, tag: 'Custom lettering',
+    title: 'Sultry Tips · Brand identity', dates: '2024',
+    description: 'Custom lettering for a licensed nail artist in Carrollton, Texas: a mark that reads as nails through material, not through brushes, drills, or paint.',
+    image: 'sultry-logo-large', alt: 'Glossy red three-dimensional lettering that reads Sultry Tips.',
+  },
+  {
+    slug: 'wedding-identity', tone: 'peach', art: true, tag: 'Illustration',
+    title: 'Wedding identity · Independent studio work', dates: 'September 2026',
+    description: 'An original emblem, keepsakes, and décor for a wedding weekend that brings together Black American and Armenian heritage.',
+    image: 'wedding-emblem-cream', alt: 'A red pomegranate emblem drawn inside an arch.',
+  },
+  {
+    slug: 'portfolio-ecosystem', tone: 'lavender', tag: 'Brand architecture',
+    title: 'The Stardust System · Self-initiated', dates: 'July 2026 – ongoing',
+    description: 'A portfolio, a design studio, and a UI kit practice with distinct identities and shared foundations.',
+    image: 'portfolio-hiring', alt: 'The homepage of this portfolio.',
+  },
+];
+
+// Keep the dot at the end of a line when a title wraps, never at the start.
+const holdDot = title => title.replace(' ·', '\u00a0·');
+
+function CardImage({ image, alt, priority = false }) {
+  return (
+    // a tiny preview sits behind the image until the full one arrives
+    <img
+      src={`/case-studies/${image}.webp`}
+      alt={alt}
+      style={{ backgroundImage: `url(/case-studies/previews/${image}.webp)` }}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+  );
+}
+
+function WorkCard({ card, heading: Heading, priority = false }) {
   const navigate = useNavigate();
+  const to = `/${card.slug}`;
+  return (
+    <Link
+      className={`work-card${card.feature ? ' work-card--feature' : ''}${card.art ? ' work-card--art' : ''}`}
+      to={to}
+      onClick={event => morphToCaseStudy(event, navigate, to)}
+      style={cardTones[card.tone]}
+    >
+      <div className="work-card__head">
+        <div>
+          <span className="work-card__tag">{card.tag}</span>
+          <Heading className="work-card__title">{holdDot(card.title)}</Heading>
+          <p className="work-card__dates">{card.dates}</p>
+        </div>
+        <span className="work-card__go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
+      </div>
+      <div className={`work-card__mat work-card__mat--${card.slug}`}>
+        <CardImage image={card.image} alt={card.alt} priority={priority} />
+      </div>
+      <p className="work-card__description">{card.description}</p>
+    </Link>
+  );
+}
+
+export default function Work() {
   return (
     <main className="work-page">
-      <section className="work-page__header">
-        <p>Selected work / {String(PRODUCT_COUNT).padStart(2, '0')} <span>✦</span></p>
-        <h1>Systems made <em>navigable.</em></h1>
+      <header className="work-page__header">
+        <h1>Systems made navigable</h1>
         <p>I design digital products that make complex work feel clear, useful, and human, and the design systems that keep them consistent.</p>
+      </header>
+      <section className="work-group" aria-label="Product case studies">
+        <div className="work-bento">
+          {productCards.map((card, index) => <WorkCard card={card} heading="h2" key={card.slug} priority={index === 0} />)}
+        </div>
       </section>
-      {groups.map(group => (
-        <section key={group.key} className={`work-group work-group--${group.key}`} aria-label={group.key === 'product' ? 'Product case studies' : 'Studio and self-initiated work'}>
-          {group.key === 'studio' && (
-            <p className="work-group__label">Also / Studio &amp; self-initiated / {String(group.studies.length).padStart(2, '0')} <b aria-hidden="true">✦</b></p>
-          )}
-          <div className={`work-bento${group.key === 'studio' ? ' work-bento--studio' : ''}`}>
-            {group.studies.map((s, n) => {
-              const i = group.offset + n;
-              return (
-                <Link
-                  className={`work-card${i === 0 ? ' work-card--house' : ''}`}
-                  key={s.slug}
-                  to={`/${s.slug}`}
-                  onClick={event => morphToCaseStudy(event, navigate, `/${s.slug}`)}
-                  style={{ '--card-tint': cardTints[i % cardTints.length] }}
-                >
-                  <div className="work-card__meta">
-                    <span>{s.number} <b aria-hidden="true">✦</b></span>
-                    <span>{s.facts.find(f => f[0] === 'Timeline')[1]}</span>
-                  </div>
-                  <h2>{s.client}</h2>
-                  <div className="work-visual work-visual--screenshot" style={{ backgroundImage: `url(/case-studies/previews/${covers[i]}.webp)` }}>
-                    <img
-                      src={`/case-studies/${covers[i]}.webp${covers[i].startsWith('payments-') ? '?redacted=1' : ''}`}
-                      alt={`${s.client}: ${s.title}`}
-                      loading={i === 0 ? "eager" : "lazy"}
-                      fetchPriority={i === 0 ? "high" : "auto"}
-                      decoding="async"
-                      onLoad={event => { event.currentTarget.style.opacity = 1; }}
-                    />
-                  </div>
-                  <p className="work-card__title">{s.title}</p>
-                  <dl className="work-card__facts">
-                    <div><dt>Role</dt><dd>{s.facts.find(f => f[0] === 'Role')[1]}</dd></div>
-                    {outcomes[s.slug] && <div><dt>Result</dt><dd>{outcomes[s.slug]}</dd></div>}
-                  </dl>
-                  <footer>
-                    <ul className="work-card__tags">
-                      {s.tags.slice(0, 2).map(t => <li key={t}>{t}</li>)}
-                    </ul>
-                    <Icon name="arrow-right" strokeWidth={1.5} />
-                  </footer>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      <section className="work-group" aria-labelledby="work-studio-heading">
+        <h2 className="work-group__heading" id="work-studio-heading">Studio and self-initiated work</h2>
+        <div className="work-bento work-bento--studio">
+          {studioCards.map(card => <WorkCard card={card} heading="h3" key={card.slug} />)}
+        </div>
+      </section>
       <Link className="work-archive" to="/visual">
-        <span className="work-archive__meta">Also / Visual &amp; illustration <b aria-hidden="true">✦</b></span>
-        <strong>Illustration, custom lettering, and brand identity</strong>
-        <Icon name="arrow-right" strokeWidth={1.5} />
+        <span>
+          <strong>Visual and illustration</strong>
+          <span>Illustration, custom lettering, and brand identity</span>
+        </span>
+        <span className="work-card__go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
       </Link>
     </main>
   );
