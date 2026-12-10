@@ -52,7 +52,7 @@ export default function CurrentFavoritesForm() {
 
       form.reset();
       setStatus("success");
-      setMessage("Thanks for sharing — I read every one of these.");
+      setMessage("Thanks for sharing. I read every one of these.");
     } catch (error) {
       setStatus("error");
       setMessage(error.message || "Something went wrong. Please try again in a moment.");
@@ -65,7 +65,7 @@ export default function CurrentFavoritesForm() {
         <span>What’s on your mind?</span>
         <span aria-hidden="true">✦</span>
       </div>
-      <p className="contact-form__masthead-note">Your turn — tell me what you’re currently into. Answer one field or all of them.</p>
+      <p className="contact-form__masthead-note">Your turn. Tell me what you’re currently into. Answer one field or all of them.</p>
 
       <div className="contact-form__fields">
         <label className="contact-form__honeypot" aria-hidden="true">

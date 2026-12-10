@@ -5,7 +5,7 @@
 .hero-journal .hero__main { display:grid; grid-template-columns:1fr 1fr; min-height:clamp(36rem,46vw,48rem); width:100%; gap:0; align-items:center; padding:var(--space-12) 0 var(--space-8); }
 .hero-journal .hero__content { width:100%; transform:none; align-items:flex-start; text-align:left; }
 .hero-journal .hero__content::before,.hero-journal .hero__content::after { display:none; }
-.hero-journal__name { position:absolute; top:-5rem; left:0; font:700 .75rem/1.4 var(--font-family-display); letter-spacing:.22em; text-transform:uppercase; }
+.hero-journal__name { position:absolute; top:-5rem; left:0; font:700 var(--text-micro)/1.4 var(--font-family-display); letter-spacing:.22em; text-transform:uppercase; }
 .hero-journal .hero__eyebrow { font-size:var(--text-micro); letter-spacing:.18em; margin-bottom:var(--space-6); color:var(--color-ink-700); }
 .hero-journal .hero__title { font-size:clamp(2.65rem,4.7vw,5.5rem); line-height:.98; letter-spacing:-.07em; }
 .hero-journal .hero__description { font-size:clamp(1rem,1.35vw,1.2rem); max-width:32rem; color:var(--color-ink-700); line-height:1.5; }

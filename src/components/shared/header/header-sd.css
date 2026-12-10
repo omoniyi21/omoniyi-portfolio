@@ -6,7 +6,7 @@
 .header-stardust__tip {
   background: rgb(27 27 31 / 90%);
   border-radius: var(--radius-md);
-  color: #fff;
+  color: var(--color-white);
   font-family: var(--font-family-body);
   font-size: var(--text-micro);
   line-height: 1.2;

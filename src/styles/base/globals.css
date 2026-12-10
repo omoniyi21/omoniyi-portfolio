@@ -137,8 +137,9 @@
       color var(--motion-productive-long) var(--ease-productive);
   }
   
+  /* links take the surrounding text colour on hover unless they set their own */
   a:hover {
-    color: var(--text-link);
+    color: inherit;
   }
   
   

@@ -33,11 +33,11 @@
 .notebook-cover__meta, .notebook-cover footer { display:flex; justify-content:space-between; gap:var(--space-4); font:700 .62rem/1.5 var(--font-family-display); text-transform:uppercase; letter-spacing:.09em; }
 .notebook-cover__meta { border-bottom:1px solid #34252f44; padding-bottom:var(--space-4); }
 .notebook-cover h3 { font:500 clamp(2.15rem,3.8vw,4.5rem)/1.02 var(--font-family-display); letter-spacing:-.019em; margin:var(--space-8) 0 var(--space-6); }
-.notebook-cover__excerpt { font:400 1rem/1.5 var(--font-family-body); max-width:42ch; }
+.notebook-cover__excerpt { font:400 var(--text-body-sm)/1.5 var(--font-family-body); max-width:42ch; }
 .notebook-cover footer { border-top:1px solid #34252f44; margin-top:var(--space-8); padding-top:var(--space-4); }
 .notebook-cover__image { width:100%; max-height:22rem; object-fit:cover; margin-bottom:var(--space-4); }
 .notebook-signup { position:relative; padding:var(--space-8) var(--space-8) var(--space-6); background:var(--color-butter-50) url('../../assets/textures/paper-grain.svg'); box-shadow:2px 7px 10px var(--shadow-tint-16); }
-.notebook-clip { position:absolute; top:-1.5rem; right:2rem; width:1.25rem; height:3.6rem; border:2px solid #857b8b; border-radius:var(--radius-xl); transform:rotate(12deg); box-shadow:1px 1px 1px #fff; }
+.notebook-clip { position:absolute; top:-1.5rem; right:2rem; width:1.25rem; height:3.6rem; border:2px solid #857b8b; border-radius:var(--radius-xl); transform:rotate(12deg); box-shadow:1px 1px 1px var(--color-white); }
 .notebook-clip::after { content:""; position:absolute; inset:4px 3px 7px; border:1px solid #857b8b; border-radius:var(--radius-xl); }
 .notebook-signup h3 { font:500 1.55rem/1.15 var(--font-family-personal); margin:var(--space-2) 0 0; }
 .notebook-signup > p:not(.notebook-label) { font:400 .95rem/1.5 var(--font-family-body); }
@@ -80,7 +80,7 @@
 }
 
 /* Real paper artifacts share the material language of Personal Effects. */
-.notebook-page { margin:var(--space-4) var(--space-2); padding:clamp(1.5rem,4vw,4rem); border:1px solid #ffffffc9; border-radius:2.5rem; background:linear-gradient(120deg,#ffffff20,#fff9df0a); box-shadow:inset 0 1px #fff,0 20px 36px var(--shadow-tint-10); }
+.notebook-page { margin:var(--space-4) var(--space-2); padding:clamp(1.5rem,4vw,4rem); border:1px solid #ffffffc9; border-radius:2.5rem; background:linear-gradient(120deg,#ffffff20,#fff9df0a); box-shadow:inset 0 1px var(--color-white),0 20px 36px var(--shadow-tint-10); }
 .notebook-page::before { inset:7px; border:1px solid #ffffff85; border-radius:2.15rem; background:url('../../assets/textures/paper-grain.svg'); opacity:.45; }
 .notebook-page::after { display:none; }
 .notebook-artifact { position:absolute; pointer-events:none; overflow:visible; }
@@ -123,7 +123,7 @@
 
 /* An archive ticket sits on the paper, rather than floating behind its edge. */
 .notebook-latest-label { align-self:flex-start; display:block; padding:var(--space-4) var(--space-6); margin:0 0 var(--space-5) -.35rem; color:var(--color-ink-800); background:url('../../assets/images/personal-effects-refined/movie-ticket-v2-trim.webp') center/100% 100% no-repeat; font:700 .7rem/1.5 var(--font-family-display); letter-spacing:.09em; text-transform:uppercase; transform:rotate(1.5deg); filter:drop-shadow(1px 3px 2px var(--shadow-tint-10)); }
-.notebook-cover .notebook-cover__excerpt { position:relative; isolation:isolate; max-width:none; margin:var(--space-1) 0 0; padding:var(--space-5) var(--space-5); color:var(--color-ink-800); font:400 1rem/1.6 var(--font-family-body); background:var(--color-butter-50); box-shadow:1px 4px 5px var(--shadow-tint-10); transform:rotate(.65deg); }
+.notebook-cover .notebook-cover__excerpt { position:relative; isolation:isolate; max-width:none; margin:var(--space-1) 0 0; padding:var(--space-5) var(--space-5); color:var(--color-ink-800); font:400 var(--text-body-sm)/1.6 var(--font-family-body); background:var(--color-butter-50); box-shadow:1px 4px 5px var(--shadow-tint-10); transform:rotate(.65deg); }
 .notebook-cover__excerpt::before { content:""; position:absolute; inset:0; z-index:var(--z-below); pointer-events:none; background:url('../../assets/images/personal-effects-refined/reading-paper-texture.webp') center/145% 180%; opacity:.16; }
 .notebook-cover .notebook-cover__meta, .notebook-cover footer { color:var(--color-ink-800); }
 .notebook-cover { --paper-rest:-2deg; --paper-lift:-.6deg; }
@@ -154,7 +154,7 @@
 }
 
 .notebook-masthead { align-items:center; flex-wrap:wrap; }
-.notebook-masthead__meta { display:flex; align-items:center; gap:var(--space-3); color:var(--text-secondary); font:700 .75rem/1.5 var(--font-family-body); letter-spacing:.19em; text-transform:uppercase; }
+.notebook-masthead__meta { display:flex; align-items:center; gap:var(--space-3); color:var(--text-secondary); font:700 var(--text-micro)/1.5 var(--font-family-body); letter-spacing:.19em; text-transform:uppercase; }
 .notebook-masthead__meta > span:last-child { color:var(--color-lavender-500); font-size:var(--text-body-sm); letter-spacing:0; }
 @media(max-width:600px) { .notebook-masthead__meta { font-size:var(--text-micro); gap:var(--space-3); letter-spacing:.12em; } }
 
@@ -164,7 +164,7 @@
 .observations-notebook .notebook-signup{background:var(--color-butter-50);border:1px solid #17151d22;border-radius:var(--radius-xl);box-shadow:none;transform:none;padding:.85rem clamp(1.25rem,2vw,1.75rem) 1.1rem;isolation:auto}
 .observations-notebook .notebook-signup:hover{transform:none}
 .observations-notebook .notebook-signup::before,.observations-notebook .notebook-signup::after{display:none}
-.observations-notebook .notebook-signup { background:var(--glass-brand); border:1px solid var(--glass-edge); box-shadow:inset 0 1px #fff, 0 8px 20px var(--shadow-tint-10); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.observations-notebook .notebook-signup { background:var(--glass-brand); border:1px solid var(--glass-edge); box-shadow:inset 0 1px var(--color-white), 0 8px 20px var(--shadow-tint-10); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 
 /* Breathing room on the latest-observation card (desktop and tablet). */
 @media(min-width:981px) {

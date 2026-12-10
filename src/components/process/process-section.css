@@ -155,7 +155,7 @@
 .process-section__head { max-width:min(40rem, calc(100% - 18rem)); }
 .process-section__sd { position:absolute; right:clamp(0rem, 6vw, 7rem); top:50%; transform:translateY(-50%); width:16rem; display:flex; flex-direction:column; align-items:flex-start; padding-bottom:var(--space-6); color:var(--text-primary); text-align:center; }
 .process-section__sd img { display:block; width:10rem; height:auto; animation:process-sd-float 5.5s ease-in-out infinite; filter:drop-shadow(0 9px 4px #5c43691a); }
-.process-section__figma { text-decoration:none; position:absolute; top:5%; left:5.6rem; z-index:var(--z-raised); display:inline-flex; align-items:center; gap:var(--space-1); padding:var(--space-2) var(--space-3); border:1px solid #8b759c; border-radius:2rem; background:#fffbdfe8; color:var(--color-plum-900); font:500 .875rem/1.2 var(--font-family-body); white-space:nowrap; }
+.process-section__figma { text-decoration:none; position:absolute; top:5%; left:5.6rem; z-index:var(--z-raised); display:inline-flex; align-items:center; gap:var(--space-1); padding:var(--space-2) var(--space-3); border:1px solid #8b759c; border-radius:2rem; background:#fffbdfe8; color:var(--color-plum-900); font:500 var(--text-caption)/1.2 var(--font-family-body); white-space:nowrap; }
 .process-section__figma:hover { background:var(--color-ink-200); }
 .process-section__figma:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset:4px; }
 .process-section__sd::after { content:""; position:absolute; left:.4rem; width:9.2rem; bottom:.2rem; height:.8rem; background:radial-gradient(ellipse,#6e537c44,transparent 70%); filter:blur(2px); pointer-events:none; }
@@ -283,7 +283,7 @@
 
 .process-card__cta {
     margin-top: var(--space-2);
-    color: #5b4fc9; /* darker than lavender-500 so small text passes 4.5:1 */
+    color: var(--color-lavender-700); /* darker than lavender-500 so small text passes 4.5:1 */
     font-family: var(--font-family-body);
     font-size: var(--text-micro);
     font-weight: var(--font-semibold);

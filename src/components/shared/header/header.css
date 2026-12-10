@@ -220,7 +220,7 @@
 .paper-tape svg { display: block; overflow: visible; }
 .paper-tape__base { position: absolute; top: 0; left: 0; }
 .paper-tape__ridge { fill: none; stroke: var(--color-peach-800); stroke-opacity: .22; stroke-width: 1.5; stroke-linecap: round; }
-.paper-tape__press { fill: none; stroke: #FFFFFF; stroke-opacity: .45; stroke-width: .9; stroke-linecap: round; }
+.paper-tape__press { fill: none; stroke: var(--color-white); stroke-opacity: .45; stroke-width: .9; stroke-linecap: round; }
 .paper-tape__flap {
   position: absolute;
   top: 0;
@@ -302,7 +302,7 @@
   color: inherit;
   text-decoration: none;
 }
-.site-menu__pages a { padding: var(--space-3) var(--space-2); font: 400 1rem var(--font-family-display); }
+.site-menu__pages a { padding: var(--space-3) var(--space-2); font: 400 var(--text-body-sm) var(--font-family-display); }
 .site-menu a:hover { background: color-mix(in srgb, var(--color-lavender-500) 6%, transparent); }
 .site-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .site-menu a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
@@ -313,7 +313,7 @@
   padding-top: var(--space-3);
   border-top: 1px solid color-mix(in srgb, var(--color-ink-900) 15%, transparent);
 }
-.site-menu__spaces a { padding: var(--space-2); font: var(--font-medium) .875rem var(--font-family-body); }
+.site-menu__spaces a { padding: var(--space-2); font: var(--font-medium) var(--text-caption) var(--font-family-body); }
 .site-menu__icon { flex: none; }
 
 /* ---------- corner (wide screens, scrolled): glass + one-row menu ---------- */
@@ -362,7 +362,7 @@
 }
 .paper-pill.is-corner .site-menu__pages,
 .paper-pill.is-corner .site-menu__spaces { flex-direction: row; flex: none; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
-.paper-pill.is-corner .site-menu a { padding: var(--space-2) var(--space-2); font: var(--font-medium) .875rem var(--font-family-body); }
+.paper-pill.is-corner .site-menu a { padding: var(--space-2) var(--space-2); font: var(--font-medium) var(--text-caption) var(--font-family-body); }
 .paper-pill.is-corner .site-menu a:focus-visible { outline-offset: -2px; }
 
 /* ---------- tablet ---------- */
