@@ -33,11 +33,12 @@ function Caption({ image, children }) {
 }
 
 // A cropped screenshot that opens the whole image in a new tab.
+// `full` names a larger image to open when the one shown is only part of it.
 // `strip` shows a very wide, short screenshot whole instead of cropping it.
-function Figure({ image, alt, caption, focus, strip }) {
+function Figure({ image, full = image, alt, caption, focus, strip }) {
   return (
     <figure className={`casefile-figure${strip ? " casefile-figure--strip" : ""}`}>
-      <a href={imagePath(image)} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge: ${alt}`}>
+      <a href={imagePath(full)} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge: ${alt}`}>
         <img src={imagePath(image)} alt={alt} loading="lazy" decoding="async" style={cropAt(focus)} />
       </a>
       <Caption image={image}>{caption}</Caption>
@@ -45,10 +46,10 @@ function Figure({ image, alt, caption, focus, strip }) {
   );
 }
 
-function Evidence({ image, alt, caption, focus }) {
+function Evidence({ image, full = image, alt, caption, focus }) {
   return (
     <figure className="casefile-evidence">
-      <a className="casefile-evidence__card" href={imagePath(image)} target="_blank" rel="noopener noreferrer" aria-label={`View detail: ${alt}`}>
+      <a className="casefile-evidence__card" href={imagePath(full)} target="_blank" rel="noopener noreferrer" aria-label={`View detail: ${alt}`}>
         <img className={`casefile-evidence__image casefile-evidence__image--${image}`} src={imagePath(image)} alt={alt} decoding="async" style={cropAt(focus)} />
         <span className="casefile-evidence__detail">View detail <Icon name="arrow-up-right" size={14} /></span>
       </a>
