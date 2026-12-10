@@ -7,12 +7,16 @@ import PrototypeEmbed from "./PrototypeEmbed";
 import "../../pages/project-case-study.css";
 import "./case-study-template.css";
 
-const imagePath = name => `/case-studies/${name}.webp`;
+// The query keeps browsers from showing an older, unblurred copy.
+const isRedacted = name => name.startsWith("payments-");
+const imagePath = name => `/case-studies/${name}.webp${isRedacted(name) ? "?redacted=2" : ""}`;
+const cropAt = focus => (focus ? { objectPosition: focus } : undefined);
+const paragraphs = body => [].concat(body).map(text => <p key={text}>{text}</p>);
 
-const sections = [
+const sectionsFor = ({ prototype, system }) => [
   ["decisions", "Three decisions"],
-  ["prototype", "The prototype"],
-  ["system", "The system behind it"],
+  ...(prototype ? [["prototype", "The prototype"]] : []),
+  ["system", system.label],
   ["outcome", "Outcome"],
   ["full-record", "The full record"],
 ];
@@ -24,31 +28,47 @@ const decisionRows = [
   ["How I checked it", "checked"],
 ];
 
+function Caption({ image, children }) {
+  return <figcaption>{children}{isRedacted(image) ? " Data blurred for confidentiality." : null}</figcaption>;
+}
+
 // A cropped screenshot that opens the whole image in a new tab.
-function Figure({ image, alt, caption, focus }) {
+// `full` names a larger image to open when the one shown is only part of it.
+// `strip` shows a very wide, short screenshot whole instead of cropping it.
+function Figure({ image, full = image, alt, caption, focus, strip }) {
   return (
-    <figure className="casefile-figure">
-      <a href={imagePath(image)} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge: ${alt}`}>
-        <img src={imagePath(image)} alt={alt} loading="lazy" decoding="async" style={focus ? { objectPosition: focus } : undefined} />
+    <figure className={`casefile-figure${strip ? " casefile-figure--strip" : ""}`}>
+      <a href={imagePath(full)} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge: ${alt}`}>
+        <img src={imagePath(image)} alt={alt} loading="lazy" decoding="async" style={cropAt(focus)} />
       </a>
-      <figcaption>{caption}</figcaption>
+      <Caption image={image}>{caption}</Caption>
     </figure>
   );
 }
 
-function Evidence({ image, alt, caption }) {
+function Evidence({ image, full = image, alt, caption, focus }) {
   return (
     <figure className="casefile-evidence">
-      <a className="casefile-evidence__card" href={imagePath(image)} target="_blank" rel="noopener noreferrer" aria-label={`View detail: ${alt}`}>
-        <img className={`casefile-evidence__image casefile-evidence__image--${image}`} src={imagePath(image)} alt={alt} decoding="async" />
+      <a className="casefile-evidence__card" href={imagePath(full)} target="_blank" rel="noopener noreferrer" aria-label={`View detail: ${alt}`}>
+        <img className={`casefile-evidence__image casefile-evidence__image--${image}`} src={imagePath(image)} alt={alt} decoding="async" style={cropAt(focus)} />
         <span className="casefile-evidence__detail">View detail <Icon name="arrow-up-right" size={14} /></span>
       </a>
+      <Caption image={image}>{caption}</Caption>
+    </figure>
+  );
+}
+
+// For work that has no picture that can be shared.
+function TextCard({ text, caption }) {
+  return (
+    <figure className="casefile-evidence">
+      <p className="casefile-evidence__card casefile-evidence__text">{text}</p>
       <figcaption>{caption}</figcaption>
     </figure>
   );
 }
 
-function TallyChart({ title, rows, caption }) {
+function TallyChart({ tally: { title, rows }, caption }) {
   const longest = rows[0][1];
   return (
     <figure className="casefile-evidence">
@@ -71,11 +91,16 @@ function TallyChart({ title, rows, caption }) {
   );
 }
 
+function AnatomyCard(card) {
+  if (card.tally) return <TallyChart {...card} />;
+  return card.image ? <Evidence {...card} /> : <TextCard {...card} />;
+}
+
 function SectionIntro({ id, title, children }) {
   return (
     <div className="casefile__intro">
       <h2 id={id}>{title}</h2>
-      <p>{children}</p>
+      <div className="casefile__prose">{paragraphs(children)}</div>
     </div>
   );
 }
@@ -96,7 +121,7 @@ export default function CaseStudyTemplate({ study }) {
           <p className="casefile__summary">{study.summary}</p>
           <div className="casefile__actions">
             <Button appearance="portfolio" href="#decisions" icon={false}>Explore the story</Button>
-            <Button appearance="portfolio" variant="secondary" href={study.figma}>View Figma</Button>
+            {study.figma ? <Button appearance="portfolio" variant="secondary" href={study.figma}>View Figma</Button> : null}
           </div>
           <dl className="casefile__overview">
             {study.overview.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -107,20 +132,18 @@ export default function CaseStudyTemplate({ study }) {
         </div>
         <section className="casefile__anatomy" aria-labelledby="anatomy-heading">
           <h2 id="anatomy-heading">Anatomy of the project</h2>
-          <TallyChart {...anatomy.tallies} />
-          <Evidence {...anatomy.brief} />
-          <Evidence {...anatomy.components} />
+          {anatomy.map(card => <AnatomyCard key={card.caption} {...card} />)}
         </section>
       </header>
 
       <nav className="casefile__contents" aria-label="Case study sections">
-        {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        {sectionsFor(study).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
 
       <section className="casefile__section" id="decisions" aria-labelledby="decisions-heading">
         <SectionIntro id="decisions-heading" title={decisions.title}>{decisions.body}</SectionIntro>
         {decisions.items.map(decision => (
-          <article className="casefile-decision" id={decision.id} key={decision.title}>
+          <article className={`casefile-decision${decision.strip ? " casefile-decision--strip" : ""}`} id={decision.id} key={decision.title}>
             <div>
               <h3>{decision.title}</h3>
               <dl>
@@ -132,15 +155,15 @@ export default function CaseStudyTemplate({ study }) {
         ))}
       </section>
 
-      <section className="casefile__section" id="prototype" aria-labelledby="prototype-heading">
+      {prototype ? <section className="casefile__section" id="prototype" aria-labelledby="prototype-heading">
         <SectionIntro id="prototype-heading" title={prototype.title}>{prototype.body}</SectionIntro>
         <PrototypeEmbed url={prototype.url} poster={imagePath(prototype.poster)} title={prototype.name} caption={prototype.caption} />
-      </section>
+      </section> : null}
 
       <section className="casefile__section" id="system" aria-labelledby="system-heading">
         <SectionIntro id="system-heading" title={system.title}>{system.body}</SectionIntro>
-        <div className="casefile__system">
-          <Figure image={system.image} alt={system.alt} caption={system.caption} />
+        <div className={`casefile__system${system.image && !system.strip ? "" : " casefile__system--stacked"}`}>
+          {system.image ? <Figure {...system} /> : null}
           <article className="casefile__story">
             <h3>{system.story.title}</h3>
             <ul>{system.story.criteria.map(line => <li key={line}>{line}</li>)}</ul>
@@ -151,8 +174,8 @@ export default function CaseStudyTemplate({ study }) {
       <section className="casefile__section" id="outcome" aria-labelledby="outcome-heading">
         <SectionIntro id="outcome-heading" title={outcome.title}>{outcome.body}</SectionIntro>
         <div className="casefile__intro casefile__differently">
-          <h3>What I’d do differently</h3>
-          <p>{outcome.differently}</p>
+          <h3>{outcome.reflectionTitle ?? "What I’d do differently"}</h3>
+          <div className="casefile__prose">{paragraphs(outcome.reflection)}</div>
         </div>
       </section>
 
