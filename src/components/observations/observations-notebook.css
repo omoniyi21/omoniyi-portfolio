@@ -1,5 +1,5 @@
 .observations-notebook { width:100%; padding:var(--space-12) 0 4rem; color:var(--text-primary); }
-.notebook-masthead { display:flex; justify-content:space-between; gap:var(--space-4); padding:0 var(--space-2) var(--space-6); font:700 .7rem/1.5 var(--font-family-body); letter-spacing:.16em; text-transform:uppercase; }
+.notebook-masthead { display:flex; justify-content:space-between; gap:var(--space-4); padding:0 var(--space-2) var(--space-6); font:700 var(--text-micro)/1.5 var(--font-family-body); letter-spacing:.16em; text-transform:uppercase; }
 .notebook-masthead i { color:var(--color-lavender-500); margin-left:var(--space-4); }
 /* Section index — matches the "02 Personal Effects" / "03 Write me" number
    treatment used further down the home page, so the sequence reads 01, 02,
@@ -9,7 +9,7 @@
 .notebook-page::before { content:""; position:absolute; inset:0; z-index:var(--z-below); background:linear-gradient(90deg,transparent 28px,#ac8cba40 29px,transparent 30px),repeating-linear-gradient(transparent 0 31px,#9b87aa12 31px 32px); pointer-events:none; }
 .notebook-page::after { content:""; position:absolute; inset:5px -7px -9px 7px; transform:rotate(-1deg); background:var(--color-peach-50) url('../../assets/textures/paper-grain.svg'); border:1px solid var(--color-ink-300); z-index:-2; }
 .notebook-heading { position:relative; }
-.notebook-label { font:700 .65rem/1.5 var(--font-family-display); text-transform:uppercase; letter-spacing:.16em; }
+.notebook-label { font:700 var(--text-micro)/1.5 var(--font-family-display); text-transform:uppercase; letter-spacing:.16em; }
 .notebook-heading h2 { font:var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display); letter-spacing:-.022em; margin:var(--space-2) 0; }
 .notebook-heading > p:last-child { font:400 1.5rem/1.3 var(--font-family-personal); margin:var(--space-3) 0 0; }
 
@@ -30,7 +30,7 @@
 .notebook-cover::before { content:""; position:absolute; inset:8px -9px -6px 10px; background:var(--color-plum-300); transform:rotate(3.5deg); z-index:var(--z-below); box-shadow:1px 3px 5px var(--shadow-tint-10); }
 
 .notebook-cover > a { display:flex; flex-direction:column; background:var(--color-peach-300) url('../../assets/textures/paper-grain.svg'); color:var(--color-ink-800); padding:clamp(1.25rem,2.5vw,2.5rem); text-decoration:none; }
-.notebook-cover__meta, .notebook-cover footer { display:flex; justify-content:space-between; gap:var(--space-4); font:700 .62rem/1.5 var(--font-family-display); text-transform:uppercase; letter-spacing:.09em; }
+.notebook-cover__meta, .notebook-cover footer { display:flex; justify-content:space-between; gap:var(--space-4); font:700 var(--text-micro)/1.5 var(--font-family-display); text-transform:uppercase; letter-spacing:.09em; }
 .notebook-cover__meta { border-bottom:1px solid #34252f44; padding-bottom:var(--space-4); }
 .notebook-cover h3 { font:500 clamp(2.15rem,3.8vw,4.5rem)/1.02 var(--font-family-display); letter-spacing:-.019em; margin:var(--space-8) 0 var(--space-6); }
 .notebook-cover__excerpt { font:400 var(--text-body-sm)/1.5 var(--font-family-body); max-width:42ch; }
@@ -64,7 +64,7 @@
  .notebook-cover__meta, .notebook-cover footer { flex-wrap:wrap; }
  .notebook-recent { grid-template-columns:minmax(0,1fr); }
  .notebook-bottom { flex-direction:column; align-items:flex-start; margin-top:var(--space-8); }
- .notebook-masthead { font-size:.55rem; letter-spacing:.08em; }
+ .notebook-masthead { font-size:var(--text-micro); letter-spacing:.08em; }
 }
 /* The supplied Beehiiv design has large internal side gutters. Let those
    decorative gutters extend beyond the note while keeping the controls visible. */
@@ -122,7 +122,7 @@
 }
 
 /* An archive ticket sits on the paper, rather than floating behind its edge. */
-.notebook-latest-label { align-self:flex-start; display:block; padding:var(--space-4) var(--space-6); margin:0 0 var(--space-5) -.35rem; color:var(--color-ink-800); background:url('../../assets/images/personal-effects-refined/movie-ticket-v2-trim.webp') center/100% 100% no-repeat; font:700 .7rem/1.5 var(--font-family-display); letter-spacing:.09em; text-transform:uppercase; transform:rotate(1.5deg); filter:drop-shadow(1px 3px 2px var(--shadow-tint-10)); }
+.notebook-latest-label { align-self:flex-start; display:block; padding:var(--space-4) var(--space-6); margin:0 0 var(--space-5) -.35rem; color:var(--color-ink-800); background:url('../../assets/images/personal-effects-refined/movie-ticket-v2-trim.webp') center/100% 100% no-repeat; font:700 var(--text-micro)/1.5 var(--font-family-display); letter-spacing:.09em; text-transform:uppercase; transform:rotate(1.5deg); filter:drop-shadow(1px 3px 2px var(--shadow-tint-10)); }
 .notebook-cover .notebook-cover__excerpt { position:relative; isolation:isolate; max-width:none; margin:var(--space-1) 0 0; padding:var(--space-5) var(--space-5); color:var(--color-ink-800); font:400 var(--text-body-sm)/1.6 var(--font-family-body); background:var(--color-butter-50); box-shadow:1px 4px 5px var(--shadow-tint-10); transform:rotate(.65deg); }
 .notebook-cover__excerpt::before { content:""; position:absolute; inset:0; z-index:var(--z-below); pointer-events:none; background:url('../../assets/images/personal-effects-refined/reading-paper-texture.webp') center/145% 180%; opacity:.16; }
 .notebook-cover .notebook-cover__meta, .notebook-cover footer { color:var(--color-ink-800); }

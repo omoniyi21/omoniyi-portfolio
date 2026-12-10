@@ -330,7 +330,7 @@ html[data-motion="reduce"] *::after {
   min-height: 44px;
   cursor: pointer;
   color: inherit;
-  font: 600 .66rem/1 var(--font-family-display);
+  font: 600 var(--text-micro)/1 var(--font-family-display);
   letter-spacing: .12em;
   text-transform: uppercase;
   opacity: .62;
