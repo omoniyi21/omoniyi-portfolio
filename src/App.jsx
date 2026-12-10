@@ -20,8 +20,8 @@ const studioHost = isStudioHost();
 // link to it, so the click itself feels instant.
 const loaders = {
   work: () => import("./pages/Work"),
-  house: () => import("./pages/HouseCaseStudy"),
-  study: () => import("./pages/ProjectCaseStudy"),
+  caseStudy: () => import("./pages/CaseStudy"),
+  project: () => import("./pages/ProjectCaseStudy"),
   uikit: () => import("./pages/UIKit"),
   studio: () => import("./pages/Studio"),
   inquire: () => import("./pages/StudioInquire"),
@@ -33,11 +33,12 @@ const loaders = {
   resume: () => import("./pages/Resume"),
   visual: () => import("./pages/Visual"),
 };
-const STUDY_PATHS = new Set(["/usda", "/athletico", "/copyright-accounting", "/portfolio-ecosystem", "/wedding-identity", "/sultry-tips", "/library-of-congress"]);
+const CASE_STUDY_PATHS = new Set(["/house", "/library-of-congress", "/copyright-accounting", "/usda", "/athletico"]);
+const PROJECT_PATHS = new Set(["/portfolio-ecosystem", "/wedding-identity", "/sultry-tips"]);
 const loaderFor = (path) => {
   const clean = path.replace(/\/+$/, "") || "/";
-  if (STUDY_PATHS.has(clean)) return loaders.study;
-  if (clean === "/house") return loaders.house;
+  if (CASE_STUDY_PATHS.has(clean)) return loaders.caseStudy;
+  if (PROJECT_PATHS.has(clean)) return loaders.project;
   if (clean === "/work") return loaders.work;
   if (clean === "/uikit" || clean === "/uikits") return loaders.uikit;
   if (clean === "/studio") return loaders.studio;
@@ -67,8 +68,8 @@ const Observations = lazy(loaders.observations);
 const ObservationPost = lazy(loaders.post);
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Work = lazy(loaders.work);
-const HouseCaseStudy = lazy(loaders.house);
-const ProjectCaseStudy = lazy(loaders.study);
+const CaseStudy = lazy(loaders.caseStudy);
+const ProjectCaseStudy = lazy(loaders.project);
 const Resume = lazy(loaders.resume);
 const Visual = lazy(loaders.visual);
 // Unlisted interview deck: not linked anywhere, so it never preloads.
@@ -95,7 +96,7 @@ export default function App() {
   }, [leavesStudioDomain, pathname]);
 
   useEffect(() => {
-    const warm = () => { loaders.work(); loaders.house(); loaders.study(); };
+    const warm = () => { loaders.work(); loaders.caseStudy(); loaders.project(); };
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(warm, { timeout: 4000 });
       return () => window.cancelIdleCallback(id);
@@ -135,14 +136,14 @@ export default function App() {
         <Route path="/resume" element={<Resume variant="product" />} />
         <Route path="/resume/experience" element={<Resume variant="experience" />} />
         <Route path="/visual" element={<Visual />} />
-        <Route path="/house" element={<HouseCaseStudy />} />
-        <Route path="/usda" element={<ProjectCaseStudy studyKey="usda" />} />
-        <Route path="/athletico" element={<ProjectCaseStudy studyKey="athletico" />} />
-        <Route path="/copyright-accounting" element={<ProjectCaseStudy studyKey="accounting" />} />
+        <Route path="/house" element={<CaseStudy studyKey="house" />} />
+        <Route path="/usda" element={<CaseStudy studyKey="usda" />} />
+        <Route path="/athletico" element={<CaseStudy studyKey="athletico" />} />
+        <Route path="/copyright-accounting" element={<CaseStudy studyKey="accounting" />} />
         <Route path="/portfolio-ecosystem" element={<ProjectCaseStudy studyKey="portfolio" />} />
         <Route path="/wedding-identity" element={<ProjectCaseStudy studyKey="wedding" />} />
         <Route path="/sultry-tips" element={<ProjectCaseStudy studyKey="sultry" />} />
-        <Route path="/library-of-congress" element={<ProjectCaseStudy studyKey="libraryOfCongress" />} />
+        <Route path="/library-of-congress" element={<CaseStudy studyKey="libraryOfCongress" />} />
         <Route path="/skylight" element={<SkylightDeck />} />
         <Route path="/ateam" element={<ATeamWalkthrough />} />
         <Route path="*" element={<NotFound />} />

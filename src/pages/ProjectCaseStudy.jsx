@@ -10,11 +10,11 @@ import { Icon } from "../components/shared/icons/Icon";
 import Button from "../components/shared/button/Button";
 
 const chapters = ["Snapshot", "Problem", "Understanding the System", "What I Learned", "Decisions That Shaped the Product", "The Experience", "The System Behind the Product", "Outcome & Reflection"];
-const imagePath = name => `/case-studies/${name}.webp${name.startsWith("payments-") ? "?redacted=1" : ""}`;
+const imagePath = name => `/case-studies/${name}.webp`;
 function Evidence({ image, caption, compact = false }) {
   return <figure className={`study-evidence${compact ? " study-evidence--compact" : ""}`}>
     <a href={imagePath(image)} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge: ${caption}`}><img src={imagePath(image)} alt={caption} loading="lazy" decoding="async" /><span>View detail <Icon name="arrow-up-right" size={14} strokeWidth={1.5} /></span></a>
-    <figcaption>{caption}{image.startsWith("payments-") && <strong className="study-redacted"> Data blurred for confidentiality.</strong>}</figcaption>
+    <figcaption>{caption}</figcaption>
   </figure>;
 }
 // Routes pass a key rather than the study itself, so the case-study text
@@ -36,7 +36,7 @@ export default function ProjectCaseStudy({ studyKey, study: studyProp }) {
       <p className="study-kicker">{String(i+1).padStart(2,'0')} / {chapterNames[i]} <b aria-hidden="true">✦</b></p>
       <div className="study-section__intro"><h2 id={`heading-${i}`}>{s.title}</h2>{s.body && <p>{s.body}</p>}</div>
       {i===0 && <><dl className="study-facts">{study.facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><div className="study-proof">{study.proof.map(([value,label])=><p key={label}><strong>{value}</strong><span>{label}</span></p>)}</div></>}
-      {s.items && <div className={`study-items${s.items.some(x=>x.observation)?' study-items--insights':''}`}>{s.items.map(item=><article key={item.title}><h3>{item.title}</h3>{item.observation ? <dl>{[['Observation',item.observation],['Design principle',item.principle],['Product response',item.response]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <p>{item.body}</p>}{item.image && <Evidence image={item.image} caption={item.caption} compact/>}</article>)}</div>}
+      {s.items && <div className="study-items">{s.items.map(item=><article key={item.title}><h3>{item.title}</h3><p>{item.body}</p>{item.image && <Evidence image={item.image} caption={item.caption} compact/>}</article>)}</div>}
       {s.images && <div className={`study-gallery${s.images.length===1?' study-gallery--single':''}`}>{s.images.map(([image,caption])=><Evidence key={image} image={image} caption={caption}/>)}</div>}
       {s.prototype?.url && <PrototypeEmbed url={s.prototype.url} poster={imagePath(s.prototype.poster)} title={s.prototype.title} caption={s.prototype.caption}/>}
       {s.clips && <div className="study-gallery">{s.clips.map(c=><MotionClip key={c.caption} {...c}/>)}</div>}
