@@ -11,7 +11,7 @@ for (const route of prerenderRoutes) {
   const metadata = getPageMetadata(route);
   await access(`dist${metadata.image}`);
   const head = `<title>${escape(metadata.title)}</title>\n<link rel="canonical" href="${escape(metadata.canonical)}" />\n` + metadataTags(metadata).map(([attribute, key, content]) => `<meta ${attribute}="${key}" content="${escape(content)}" />`).join('\n');
-  const preload = route === '/work' ? '<link rel="preload" as="image" href="/case-studies/house-dashboard.webp" fetchpriority="high" />' : '';
+  const preload = route === '/work' ? '<link rel="preload" as="image" href="/case-studies/house-votes-by-meeting.webp" fetchpriority="high" />' : '';
   const directory = `dist${route === '/' ? '' : route}`;
   await mkdir(directory, { recursive: true });
   const html = template.replaceAll('/favicons/portfolio.svg', faviconFor(route)).replaceAll('/favicons/portfolio-apple.png', faviconFor(route).replace('.svg', '-apple.png'));

@@ -45,11 +45,7 @@ const studioCards = [
     slug: 'sultry-tips', tone: 'pink', feature: true, art: true, tag: 'Custom lettering',
     title: 'Sultry Tips · Brand identity', dates: '2024',
     description: 'Custom lettering for a licensed nail artist in Carrollton, Texas: a mark that reads as nails through material, not through brushes, drills, or paint.',
-    image: 'sultry-hero', alt: 'Glossy red three-dimensional lettering that reads Sultry Tips.',
-    extras: [
-      { image: 'sultry-drip', alt: 'An earlier version of the lettering, drawn like dripping polish.' },
-      { image: 'sultry-flat', alt: 'The final lettering as flat extruded shapes, before the glossy material.' },
-    ],
+    image: 'sultry-logo-large', alt: 'Glossy red three-dimensional lettering that reads Sultry Tips.',
   },
   {
     slug: 'wedding-identity', tone: 'peach', art: true, tag: 'Illustration',
@@ -103,11 +99,6 @@ function WorkCard({ card, heading: Heading, priority = false }) {
       <div className={`work-card__mat work-card__mat--${card.slug}`}>
         <CardImage image={card.image} alt={card.alt} priority={priority} />
       </div>
-      {card.extras ? (
-        <div className="work-card__extras">
-          {card.extras.map(extra => <div className="work-card__mat" key={extra.image}><CardImage {...extra} /></div>)}
-        </div>
-      ) : null}
       <p className="work-card__description">{card.description}</p>
     </Link>
   );

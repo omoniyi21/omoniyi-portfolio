@@ -192,18 +192,9 @@
   text-wrap: pretty;
 }
 
-/* ---------- studio: one tall feature beside two stacked cards, with two
-   process frames filling the extra height ---------- */
+/* ---------- studio: one tall feature beside two stacked cards ---------- */
 .work-bento--studio .work-card { min-height: 29rem; }
 .work-bento--studio .work-card--feature { grid-row: span 2; }
-.work-card__extras {
-  display: grid;
-  flex: 0 0 15rem;
-  gap: var(--space-4);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-inline: calc(var(--space-3) * -1);
-}
-.work-card__extras .work-card__mat { margin-inline: 0; }
 
 /* ---------- visual archive link, quieter than the cards ---------- */
 .work-archive {
@@ -226,7 +217,6 @@
 @media (max-width: 1200px) {
   .work-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-bento--studio .work-card--feature { grid-row: auto; min-height: 48rem; }
-  .work-card__extras { display: none; }
 }
 
 /* ---------- phone: one column ---------- */
