@@ -11,7 +11,6 @@
     --color-lavender-100: #E9EBFF;
     --color-lavender-200: #D7D9FD;
     --color-lavender-300: #BEC1FD;
-    --color-lavender-400: #A2A3FD;
     --color-lavender-500: #7569E3;
     --color-lavender-600: #685CD6;
     --color-lavender-700: #5B4FC9;
@@ -19,7 +18,6 @@
     --color-lavender-900: #262453;
 
     /* Plum */
-    --color-plum-50: #F9F4FF;
     --color-plum-100: #F2E8FF;
     --color-plum-200: #E7D2FE;
     --color-plum-300: #D5B9F4;
@@ -31,7 +29,6 @@
     --color-plum-900: #361D4C;
 
     /* Pink */
-    --color-pink-50: #FFF3F7;
     --color-pink-100: #FFE5ED;
     --color-pink-200: #FECDDE;
     --color-pink-300: #FFAAC9;
@@ -43,13 +40,9 @@
     --color-pink-900: #451A2C;
 
     /* Sky */
-    --color-sky-50: #ECF9FF;
     --color-sky-100: #E6F5FB;
     --color-sky-200: #AEE7FC;
-    --color-sky-300: #8CD3EE;
-    --color-sky-400: #64BBDA;
     --color-sky-500: #31A2C5;
-    --color-sky-600: #2785A2;
     --color-sky-700: #1D6880;
     --color-sky-800: #124C5F;
     --color-sky-900: #06303E;
@@ -73,10 +66,6 @@
     --color-butter-300: #DAC876;
     --color-butter-400: #C5AD51;
     --color-butter-500: #AE9134;
-    --color-butter-600: #937421;
-    --color-butter-700: #765A16;
-    --color-butter-800: #59400A;
-    --color-butter-900: #3A2705;
 
     /* Ink */
     --color-ink-50: #FAFAFD;

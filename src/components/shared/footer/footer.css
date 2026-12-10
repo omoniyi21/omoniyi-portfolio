@@ -1,7 +1,10 @@
 .site-footer {
   align-items: center;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  gap: var(--space-4);
+  /* every column is in the flow, so the footer is as tall as its tallest
+     one and nothing spills past the end of the page */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   margin-top: clamp(1.5rem, 4vw, 4rem);
   min-height: 5.5rem;
   padding: var(--space-6) var(--space-8);
@@ -25,13 +28,7 @@
 }
 
 /* Location info sits on the left, with the social links stacked above it. */
-.site-footer__issue {
-  left: 2rem;
-  position: absolute;
-  text-align: left;
-  top: 50%;
-  transform: translateY(-50%);
-}
+.site-footer__issue { text-align: left; }
 
 .site-footer__issue p {
   line-height: 1.65;
@@ -62,10 +59,9 @@
 
 /* The sleeping illustration mirrors the location info, but on the right. */
 .site-footer__stardust {
-  bottom: .5rem;
+  align-self: end;
   height: auto;
-  position: absolute;
-  right: 2rem;
+  justify-self: end;
   width: 4.75rem;
 }
 
@@ -85,7 +81,6 @@
 
 @media (max-width: 600px) {
   .site-footer {
-    display: grid;
     grid-template-columns: minmax(0, 1fr) 7rem;
     align-items: end;
     gap: var(--space-4);
@@ -94,10 +89,11 @@
     padding: var(--space-6) var(--space-5);
   }
   .site-footer__left { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-  .site-footer__issue { position: static; transform: none; }
-  .site-footer__stardust { position: static; width: 100%; align-self: end; }
+  .site-footer__stardust { width: 100%; }
   .site-footer__trail { display: none; }
   .site-footer p { font-size: var(--text-micro); letter-spacing: .12em; }
 }
 
-.site-footer__motion { margin-top: var(--space-2); min-height: 32px; font-size: var(--text-micro); }
+.site-footer__motion { margin-right: var(--space-4); margin-top: var(--space-2); min-height: 32px; font-size: var(--text-micro); }
+/* lavender/500 is too light for small text on the page gradient */
+.site-footer .motion-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) { color: var(--color-lavender-700); }

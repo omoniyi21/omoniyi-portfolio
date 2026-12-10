@@ -5,8 +5,10 @@
    cardTones in src/data/cardTints.js.
    ========================================================================== */
 
+/* the burned edge runs around the whole sheet, footer included */
+html:has(.work-page) body { box-shadow: var(--page-burn); }
+
 .work-page {
-  background: var(--background-page);
   color: var(--text-primary);
   min-height: 100vh;
   padding: clamp(7rem, 12vw, 10rem) clamp(var(--space-5), 5.5vw, var(--space-20)) var(--space-32);
@@ -22,10 +24,9 @@
 .work-page__header { margin-bottom: clamp(var(--space-10), 4vw, var(--space-16)); }
 .work-page__header h1 {
   font: var(--font-regular) var(--text-display-xl)/var(--leading-display) var(--font-family-display);
-  letter-spacing: -.027em;
+  letter-spacing: var(--tracking-display);
   margin: 0 0 var(--space-5);
   max-width: 10ch;
-  text-transform: lowercase;
 }
 .work-page__header p {
   color: var(--text-secondary);

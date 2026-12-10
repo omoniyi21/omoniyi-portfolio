@@ -1,10 +1,8 @@
 /* ==========================================================================
    SHADOWS
-   Four levels, all in the plum shadow tint from scales.css.
+   Two levels, both in the plum shadow tint from scales.css.
    sheet:  sheets and cards lying flat.
-   drift:  the offset under a folder body.
    folder: folders standing up, the SD draft sheet, cards lifted on hover.
-   deep:   the open folder on top. Once per view.
    ========================================================================== */
 
 :root {
@@ -12,11 +10,13 @@
     0 1px 3px var(--shadow-tint-10),
     0 1px 2px var(--shadow-tint-6);
 
-  --shadow-drift: 4px 6px 16px var(--shadow-tint-6);
-
   --shadow-folder:
     0 12px 32px -4px var(--shadow-tint-10),
     0 2px 4px var(--shadow-tint-6);
 
-  --shadow-deep: 0 4px 20px rgb(76 58 92 / 58%);
+  /* Figma card/burn: the browned edge around the Work page */
+  --page-burn:
+    inset 0 0 90px rgb(218 200 118 / 16%),
+    inset 0 0 26px rgb(197 173 81 / 28%),
+    inset 0 0 2px rgb(174 145 52 / 30%);
 }

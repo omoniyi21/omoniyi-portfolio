@@ -45,25 +45,19 @@
     /* Notes · Caveat */
 
     --text-note-lg: 1.375rem;    /* 22 · 700 · names on cards */
-    --text-note-md: 1.125rem;    /* 18 · 400 · margin notes */
     --text-note-sm: 1rem;        /* 16 · 400 · captions on sketches */
-
-    /* Special cases. Nothing else steps off the scale. */
-
-    --text-editorial-heading: clamp(3.5rem, 2.538rem + 3.846vw, 6rem);  /* 56 to 96 · Show Your Work only */
-    --text-note-xl: 2rem;                                               /* 32 · Caveat 700 · folder titles */
 
     /* Line Heights */
 
     --leading-display: 1.1;
-    --leading-editorial: 1.05;
     --leading-heading: 1.2;
     --leading-body: 1.6;
     --leading-caption: 1.4;
 
     /* Letter Spacing */
-  
-    --tracking-tight: -0.04em;
+
+    --tracking-display: -.027em;  /* page h1s */
+
   }
 
 /* Themes: Studio, LaunchKit and the résumé keep their own base type.

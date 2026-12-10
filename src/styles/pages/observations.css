@@ -14,16 +14,7 @@
 .observation-card__footer { border-top: 1px solid rgb(34 30 44 / 15%); padding-top: var(--space-4); }
 .observation-card__footer span:last-child { color: var(--text-pink); font-size: var(--text-body-lg); }
 
-/* Post pages: the Work page's plain paper ground, with the 404 page's soft
-   lavender/pink light burst behind the article. */
-.observation-post { background: var(--background-page); color: var(--text-primary); min-height: 100vh; overflow: hidden; padding: 7.25rem clamp(1.25rem, 4vw, 4.5rem) 4rem; position: relative; }
-.observation-post::before {
-  background:
-    radial-gradient(circle at 19% 24%, rgb(221 209 255 / 50%), transparent 17rem),
-    radial-gradient(circle at 81% 78%, rgb(255 196 214 / 48%), transparent 18rem),
-    linear-gradient(105deg, var(--glass-40), transparent 48%);
-  content: ""; inset: 0; pointer-events: none; position: absolute;
-}
+.observation-post { color: var(--text-primary); min-height: 100vh; overflow: hidden; padding: 7.25rem clamp(1.25rem, 4vw, 4.5rem) 4rem; position: relative; }
 .observation-post > * { position: relative; z-index: var(--z-raised); }
 .observation-post__masthead { align-items: center; border-top: 1px solid rgb(37 31 42 / 15%); display: flex; font: 700 var(--text-micro)/1 var(--font-family-display); justify-content: space-between; letter-spacing: .18em; padding: var(--space-4) var(--space-1) var(--space-6); text-transform: uppercase; }
 .observation-post__masthead .pen-link { letter-spacing: 0; text-transform: none; font-size: var(--text-body-lg); }
@@ -32,7 +23,7 @@
 .observation-post article > * { position: relative; z-index: var(--z-raised); }
 .observation-post__header { border-bottom: 1px solid rgb(34 30 44 / 15%); max-width: 67rem; padding-bottom: clamp(2rem, 5vw, 4rem); }
 .observation-post__header > p:first-child { color: var(--text-pink); font: 700 var(--text-micro)/1 var(--font-family-display); letter-spacing: .2em; margin: 0 0 var(--space-5); text-transform: uppercase; }
-.observation-post h1 { font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display); letter-spacing: -.027em; margin: 0; max-width: 11.5ch; }
+.observation-post h1 { font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display); letter-spacing: var(--tracking-display); margin: 0; max-width: 11.5ch; }
 .observation-post__dek { color: var(--text-secondary); font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1.45 var(--font-family-body); margin: var(--space-8) 0 0; max-width: 48ch; }
 .observation-post__byline { color: var(--text-secondary); font: 700 var(--text-micro)/1.35 var(--font-family-display); letter-spacing: .16em; margin: var(--space-8) 0 0; text-transform: uppercase; }
 .observation-post__rule { align-items: center; color: var(--text-pink); display: flex; gap: var(--space-4); margin: var(--space-8) 0; }

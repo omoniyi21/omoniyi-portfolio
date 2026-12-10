@@ -5,6 +5,21 @@
    :root {
 
     /* -----------------------------------------------------------------------
+       Page
+       The ground of every portfolio page, from Figma (work / desktop 1440):
+       a glow 31% down the page, butter at 70% over white. Painted once, on
+       html, in globals.css.
+       ----------------------------------------------------------------------- */
+
+    --page-gradient: radial-gradient(
+        69.08% 69.08% at 50% 30.92%,
+        color-mix(in srgb, var(--color-butter-50) 70%, white) 0%,
+        color-mix(in srgb, var(--color-butter-100) 70%, white) 25%,
+        color-mix(in srgb, var(--color-butter-200) 70%, white) 75%,
+        color-mix(in srgb, rgb(239 220 128) 56%, white) 100%
+    );
+
+    /* -----------------------------------------------------------------------
        Primary Brand
        Used for:
        - Primary CTA
@@ -21,8 +36,8 @@
        Glass
        Frosted cards. Plain is white at 70% for clean pages (case studies,
        résumé, Studio, LaunchKit) and anything holding lavender/700 or
-       ink/500 text. The five tints carry a brand gradient at 62% for
-       Home, Observations and About; text on a tint is ink/900 or
+       ink/500 text. The brand tint is a lavender to pink gradient at
+       62% for Home, Observations and About; text on a tint is ink/900 or
        plum/800 only (lavender/700 and ink/500 fall under 4.5:1 there).
        Every glass card: --glass-blur, a 1px --glass-edge, radius 16.
        ----------------------------------------------------------------------- */
@@ -32,26 +47,6 @@
         105deg,
         color-mix(in srgb, var(--color-lavender-200) 62%, transparent),
         color-mix(in srgb, var(--color-pink-100) 62%, transparent)
-    );
-    --glass-discover: linear-gradient(
-        105deg,
-        color-mix(in srgb, var(--color-plum-200) 62%, transparent),
-        color-mix(in srgb, var(--color-plum-300) 62%, transparent)
-    );
-    --glass-design: linear-gradient(
-        105deg,
-        color-mix(in srgb, var(--color-pink-100) 62%, transparent),
-        color-mix(in srgb, var(--color-pink-200) 62%, transparent)
-    );
-    --glass-develop: linear-gradient(
-        105deg,
-        color-mix(in srgb, var(--color-peach-100) 62%, transparent),
-        color-mix(in srgb, var(--color-peach-200) 62%, transparent)
-    );
-    --glass-deliver: linear-gradient(
-        105deg,
-        color-mix(in srgb, var(--color-sky-200) 62%, transparent),
-        color-mix(in srgb, var(--color-sky-300) 62%, transparent)
     );
     --glass-edge: rgb(255 255 255 / 60%);
     --glass-blur: blur(12px);

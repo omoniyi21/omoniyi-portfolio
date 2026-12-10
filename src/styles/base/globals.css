@@ -23,19 +23,11 @@
    ========================================================================== */
 
    html {
-    /* Paint the canvas itself, so overscrolling past the top or bottom of
-       the page shows the page colour, not a white strip. The whole page
-       surface lives here: the yellow, a fine paper noise, and a wash that
-       deepens the edges of the screen toward butter. The quiet grid sits on
-       its own layer (body::before) so it can fade once the header slims. */
+    /* The whole page surface lives here, on the root, so one gradient runs
+       the full length of the page and under the footer. Pages must not paint
+       their own ground over it. The solid colour shows on overscroll. */
+    background: var(--page-gradient) no-repeat;
     background-color: var(--background-page);
-    background-image:
-      url('../../assets/textures/noise.svg'),
-      radial-gradient(ellipse 80% 85% at 50% 42%, transparent 48%, var(--background-page-edge) 100%);
-    background-size: 230px auto, 100% 100%;
-    background-repeat: repeat, no-repeat;
-    /* the edge wash belongs to the screen, not the page, so it stays put */
-    background-attachment: scroll, fixed;
     font-size: 100%;
     scroll-behavior: smooth;
   
@@ -62,10 +54,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* The graph paper. It rests behind the hero, then fades and lifts away
-     once the header slims (html[data-header="slim"], set in Header.jsx),
-     while a plain sheet of the same paper settles over it. Both layers sit
-     just behind the page content (z-index -1), so nothing is covered. */
+  /* The graph paper, on Home, About, Observations and the 404 page. It rests
+     behind the hero, then fades and lifts away once the header slims
+     (html[data-header="slim"], set in Header.jsx). It sits just behind the
+     page content (z-index -1), so nothing is covered. */
   body::before {
     content: "";
     position: fixed;
@@ -81,16 +73,8 @@
     transition: opacity .52s var(--ease-productive), transform var(--motion-expressive) var(--ease-hand-placed);
   }
   html[data-header="slim"] body::before { opacity: 0; transform: translateY(-8px); }
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-below);
-    pointer-events: none;
-    background: url('../../assets/textures/noise.svg') repeat 0 0 / 230px, var(--background-page);
-    opacity: var(--paper-dissolve, 0);
-    transition: opacity .18s linear;
-  }
+  /* Plain pages: no graph paper. */
+  html:has(:is(.work-page, .casefile, .portfolio-study, .visual-page, .observation-post, .resume-page, .walkthrough)) body::before { content: none; }
   
   
   /* ==========================================================================

@@ -2,50 +2,11 @@
    LAYOUT
    ========================================================================== */
 
-   :root {
-    /* Containers */
-  
-    --container-reading: 720px;
-    --container-default: 1200px;
-    --container-wide: 1440px;
-  
+:root {
     /* Breakpoints (Foundations): xs 400, sm 600, md 980, lg 1200, xl 1440.
        Media queries cannot read variables, so these are the reference:
        write "max-width: 600px" / "min-width: 601px" and use only these five. */
 
-    --breakpoint-xs: 400px;
-    --breakpoint-sm: 600px;
-    --breakpoint-md: 980px;
-    --breakpoint-lg: 1200px;
-    --breakpoint-xl: 1440px;
-
     /* Navigation */
-  
     --nav-height: 88px;
-    --navbar-max-width: var(--container-wide);
-  
-    /* Layout */
-  
-    --section-gap: 8rem;
-    --content-gap: 4rem;
-    --card-gap: 2rem;
-  
-    /* Grid */
-  
-    --grid-columns-desktop: 12;
-    --grid-columns-tablet: 8;
-    --grid-columns-mobile: 4;
-  
-    --grid-gutter-desktop: 24px;
-    --grid-gutter-tablet: 24px;
-    --grid-gutter-mobile: 20px;
-  
-    --page-margin-desktop: 64px;
-    --page-margin-tablet: 32px;
-    --page-margin-mobile: 20px;
-
-    /*Hero*/
-
-    --hero-max-width: 960px;
-
-  }
+}

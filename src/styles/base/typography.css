@@ -97,7 +97,15 @@ hr {
 :where(h1:not(.studio-page *, .oui-page *, .resume-page *)) {
   font-size: var(--text-h1);
   font-weight: var(--font-regular);
+  letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
+}
+
+/* Every page title reads in lowercase, as on Work. Landing pages use
+   --text-display-xl; case studies, posts and About use --text-display-lg.
+   On screen only, so the printed résumé keeps the name in capitals. */
+@media screen {
+  :where(h1:not(.studio-page *, .oui-page *)) { text-transform: lowercase; }
 }
 
 :where(h2:not(.studio-page *, .oui-page *, .resume-page *)) {

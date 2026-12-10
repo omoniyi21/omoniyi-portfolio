@@ -4,7 +4,6 @@
 .walkthrough {
   --wt-line: rgb(23 21 29 / 14%);
   --wt-accent: var(--brand-primary);
-  background: var(--background-page);
   color: var(--text-primary);
   font-family: var(--font-family-body);
   min-height: 100svh;
@@ -28,8 +27,8 @@
 }
 
 .walkthrough h1 {
-  font: 500 clamp(2.4rem, 6vw, 4.25rem)/1.02 var(--font-family-display);
-  letter-spacing: -.02em;
+  font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display);
+  letter-spacing: var(--tracking-display);
   margin: 0;
   max-width: 14ch;
 }
