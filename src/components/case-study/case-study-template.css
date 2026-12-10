@@ -7,7 +7,6 @@
 .casefile {
   --study-line: var(--edge-strong);
   --card-line: var(--color-lavender-500);
-  background: var(--background-page);
   color: var(--text-primary);
   padding: 6.5rem clamp(var(--space-5), 5.5vw, var(--space-20)) var(--space-24);
 }

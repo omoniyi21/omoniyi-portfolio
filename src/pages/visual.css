@@ -1,4 +1,4 @@
-.visual-page{--visual-line:rgb(23 21 29 / 17%);background:var(--background-page);color:var(--text-primary);min-height:100vh;padding:6.5rem clamp(1.25rem,4vw,4rem) 7rem}
+.visual-page{--visual-line:rgb(23 21 29 / 17%);color:var(--text-primary);min-height:100vh;padding:6.5rem clamp(1.25rem,4vw,4rem) 7rem}
 .visual-page>*{margin-inline:auto;max-width:92rem}
 .visual-bar{border-bottom:1px solid var(--visual-line);display:flex;font:600 var(--text-micro) var(--font-family-display);gap:var(--space-4);justify-content:space-between;letter-spacing:.08em;padding-bottom:var(--space-5)}
 .visual-bar a{align-items:center;display:flex;gap:var(--space-2)}

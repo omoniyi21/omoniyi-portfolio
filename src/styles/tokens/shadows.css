@@ -18,5 +18,11 @@
     0 12px 32px -4px var(--shadow-tint-10),
     0 2px 4px var(--shadow-tint-6);
 
+  /* Figma card/burn: the browned edge around the Work page */
+  --page-burn:
+    inset 0 0 90px rgb(218 200 118 / 16%),
+    inset 0 0 26px rgb(197 173 81 / 28%),
+    inset 0 0 2px rgb(174 145 52 / 30%);
+
   --shadow-deep: 0 4px 20px rgb(76 58 92 / 58%);
 }

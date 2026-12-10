@@ -4,7 +4,6 @@
 .walkthrough {
   --wt-line: rgb(23 21 29 / 14%);
   --wt-accent: var(--brand-primary);
-  background: var(--background-page);
   color: var(--text-primary);
   font-family: var(--font-family-body);
   min-height: 100svh;

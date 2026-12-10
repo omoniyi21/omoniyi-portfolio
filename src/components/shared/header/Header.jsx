@@ -78,11 +78,9 @@ export default function Header() {
   }, []);
 
   // Tell the page the header has slimmed, so the graph paper can fade out
-  // and the plain paper sheet can settle over it (globals.css).
+  // (globals.css).
   useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.header = slim ? "slim" : "resting";
-    root.style.setProperty("--paper-dissolve", slim ? "1" : "0");
+    document.documentElement.dataset.header = slim ? "slim" : "resting";
   }, [slim]);
 
   // The tape's paper impression follows the pill's rounded end, so it

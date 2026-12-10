@@ -5,6 +5,21 @@
    :root {
 
     /* -----------------------------------------------------------------------
+       Page
+       The ground of every portfolio page, from Figma (work / desktop 1440):
+       a glow 31% down the page, butter at 70% over white. Painted once, on
+       html, in globals.css.
+       ----------------------------------------------------------------------- */
+
+    --page-gradient: radial-gradient(
+        69.08% 69.08% at 50% 30.92%,
+        color-mix(in srgb, var(--color-butter-50) 70%, white) 0%,
+        color-mix(in srgb, var(--color-butter-100) 70%, white) 25%,
+        color-mix(in srgb, var(--color-butter-200) 70%, white) 75%,
+        color-mix(in srgb, rgb(239 220 128) 56%, white) 100%
+    );
+
+    /* -----------------------------------------------------------------------
        Primary Brand
        Used for:
        - Primary CTA
