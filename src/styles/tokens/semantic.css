@@ -20,23 +20,15 @@
    /* Roles from the color system (light). Use the role, not the hex. */
    --bg-canvas: var(--color-butter-100);
    --bg-paper: var(--color-butter-50);
-   --bg-quiet: var(--color-lavender-50);
-   --bg-sky: var(--color-sky-100);
 
-   --text-label: var(--color-lavender-700);
    --text-note: var(--color-plum-700);
-   --text-name: var(--color-plum-800);
    --text-pink: var(--color-pink-700);
-   --text-placeholder: var(--color-ink-500);
    --text-inverse: var(--color-butter-50);
 
    --edge-default: var(--color-ink-200);
    --edge-strong: var(--color-ink-300);
-   --border-control: var(--color-ink-500);
 
-   --accent-brand: var(--color-lavender-500);
    --accent-pink: var(--color-pink-400);
-   --accent-peach: var(--color-peach-300);
 
    --error: var(--color-pink-700);
 

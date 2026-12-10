@@ -9,9 +9,6 @@
   --z-base: 0;
   --z-raised: 1;      /* lifted inside a component */
   --z-top: 2;         /* top of a component */
-  --z-dropdown: 100;  /* menus */
-  --z-sticky: 200;    /* header */
-  --z-overlay: 300;   /* scrims */
   --z-modal: 400;     /* popups */
   --z-toast: 500;     /* toasts */
 }
