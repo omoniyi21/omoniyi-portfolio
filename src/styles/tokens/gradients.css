@@ -19,6 +19,17 @@
         color-mix(in srgb, rgb(239 220 128) 56%, white) 100%
     );
 
+    /* Home has its own, from Figma (home / desktop 1440): white at the top
+       of the page, cream through the middle, butter at the foot. Same 70%
+       over white. */
+    --page-gradient-home: radial-gradient(
+        146.34% 146.34% at 48.96% 0%,
+        white 10%,
+        color-mix(in srgb, var(--color-butter-50) 70%, white) 30%,
+        color-mix(in srgb, rgb(255 251 227) 70%, white) 60%,
+        color-mix(in srgb, var(--color-butter-200) 70%, white) 64.42%
+    );
+
     /* -----------------------------------------------------------------------
        Primary Brand
        Used for:

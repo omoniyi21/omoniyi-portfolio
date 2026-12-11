@@ -85,8 +85,10 @@ export const observations = [commitToTheBitObservation, designStartingObservatio
  slug: "padme-was-a-baddie-in-a-dystopia", number: "002", status: "published",
  publishedAt: "2026-09-27T00:00:00Z", dateLabel: "September 2026", category: "Design / culture",
  title: padmeParts[0].replace(/^# /, ""), excerpt: padmeParts[1],
- cardImageFocus: "6%", cardImageWidth: 736, cardImageHeight: 1123,
- cardImage: "/observations/covers/padme.webp", cardImageAlt: "Padmé wearing a pale blue outfit outside a rounded stone building",
+ // Looping covers are Omoniyi's GIFs as WebP; reduced-motion visitors get the still.
+ cardImageFocus: "6%", cardImageWidth: 540, cardImageHeight: 500,
+ cardImage: "/observations/covers/padme-loop.webp", cardImageStill: "/observations/covers/padme-loop-still.webp",
+ cardImageAlt: "Padmé in a white wrapped top and silver headpiece, looking off across the desert",
  blocks: padmeBlocks,
 }, {
  slug: "remote-life-contract-work", number: "001", status: "published",

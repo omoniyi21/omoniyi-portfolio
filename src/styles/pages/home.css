@@ -1,3 +1,6 @@
+/* The page itself: Figma’s home glow, with the browned edge around it */
+html:has(.home-journal) { background-image:var(--page-gradient-home); }
+html:has(.home-journal) body { box-shadow:var(--page-burn); }
 /* Homepage frame */
 .home-journal { padding-top:3.5rem; }
 .home-journal > .container { width:calc(100% - 11.4%); max-width:1500px; margin-inline:auto; }

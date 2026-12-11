@@ -65,7 +65,7 @@ export function SeeAllLink({ className = "" }) {
 
 // ---------- printed and hand-drawn marks ----------
 
-// Her squiggle under the name: violet loop, pink underline, yellow dot.
+// Her squiggle, under the title on phones: violet loop, pink underline, yellow dot.
 export function Squiggle({ className = "" }) {
   return (
     <svg className={`hero-squiggle ${className}`.trim()} viewBox="0 0 170 34" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

@@ -8,7 +8,6 @@ import {
   PictureStack,
   PostScript,
   SeeAllLink,
-  Squiggle,
   StackArrows,
 } from "./HeroParts";
 
@@ -27,10 +26,6 @@ export function LandscapePostcard({ persona, onTop, top, onPick }) {
       <CardPaper />
 
       <p className="postcard__title">{copy.title}</p>
-      <div className="postcard__name">
-        <p>Omoniyi Alimi</p>
-        <Squiggle />
-      </div>
 
       <span className="postcard__divider" aria-hidden="true" />
       <p className="postcard__caption" aria-hidden="true">{caseCaption(order[top])}</p>
@@ -70,10 +65,6 @@ export function PortraitPostcard({ persona, onTop, top, onPick }) {
       <HeroPostmark id={`pm-port-${persona}`} className="postcard__postmark" />
 
       <p className="postcard__title">{copy.title}</p>
-      <div className="postcard__name">
-        <p>Omoniyi Alimi</p>
-        <Squiggle />
-      </div>
 
       <Headline className="postcard__headline">{copy.headline}</Headline>
       <p className="postcard__subtitle">{copy.subtitle}</p>

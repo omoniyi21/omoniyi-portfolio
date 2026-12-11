@@ -371,9 +371,9 @@ export const commitToTheBitObservation = {
   excerpt: "Two horror films, one ugly website, and Craigslist. On the art of making chaos work.",
   excerptItalic: true,
   seoDescription: "Two absurd films, two very different experiences. What Hope and The End of Oak Street reveal about horror, comedy, anti-design, and the art of committing to an idea.",
-  cardImage: "/observations/commit-to-the-bit/hope-oak-street-hero.png",
-  cardImageAlt: "A blended composition of the families in cars from The End of Oak Street and Hope",
-  cardImageFocus: "20%", // keeps the faces in a wide crop
-  cardImageWidth: 2000, cardImageHeight: 2127,
+  cardImage: "/observations/covers/hope-loop.webp", cardImageStill: "/observations/covers/hope-loop-still.webp",
+  cardImageAlt: "A woman laughing out of a car window in Hope, captioned “Oh my God, I love you!”",
+  cardImageFocus: "42%", // keeps the faces in a wide crop
+  cardImageWidth: 540, cardImageHeight: 350,
   blocks,
 };
