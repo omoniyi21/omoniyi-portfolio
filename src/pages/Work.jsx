@@ -1,15 +1,18 @@
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { morphToCaseStudy } from '../lib/caseStudyTransition';
 import { cardTones } from '../data/cardTints';
-import '../components/shared/tag/tag.css';
+import { useGlide, useLoosePapers } from '../lib/useGlide';
+import TagFilter from '../components/shared/tag/TagFilter';
 import './work.css';
 import { Icon } from "../components/shared/icons/Icon";
 
 // Product work for teams. Titles are sentence case here; the display face
-// sets them in lowercase through CSS.
+// sets them in lowercase through CSS. `also` adds a card to another tag's
+// filter without printing a second tag on it.
 const productCards = [
   {
-    slug: 'house', tone: 'lavender', feature: true, tag: '0 → 1 project',
+    slug: 'house', tone: 'lavender', feature: true, tag: '0 → 1 project', also: ['Design systems'],
     title: 'U.S. House of Representatives · Digital voting platform', dates: '2024–2025',
     description: 'Designing a new digital experience for complex legislative workflows, from finding a referral to recording a committee vote, and the 30+ component USWDS design system behind it, with tokens, states, and documentation.',
     image: 'house-votes-by-meeting', alt: 'The Committee Votes by Meeting table in the House committee portal.',
@@ -21,7 +24,7 @@ const productCards = [
     image: 'loc-users', alt: 'A user details list with search and filters. Names are blurred.',
   },
   {
-    slug: 'copyright-accounting', tone: 'sky', tag: 'Discovery',
+    slug: 'copyright-accounting', tone: 'sky', tag: 'UX research',
     title: 'U.S. Copyright Office · Accounting discovery', dates: 'March 2025 – July 2026',
     description: 'Learning how money actually moves through the Copyright Office before redesigning the screens, and winning accounting its own workspace.',
     image: 'accounting-flow', alt: 'A flow map tracing how card and check payments move through accounting.',
@@ -39,6 +42,9 @@ const productCards = [
     image: 'athletico-overview', alt: 'The patient portal sign-in page and upcoming appointments list.',
   },
 ];
+
+const productTags = [...new Set(productCards.map(card => card.tag))];
+const matches = (card, tag) => card.tag === tag || Boolean(card.also?.includes(tag));
 
 // Artwork fills its frame to the edge; screens fade into the card instead.
 const studioCards = [
@@ -79,12 +85,12 @@ function CardImage({ image, alt, priority = false }) {
   );
 }
 
-function WorkCard({ card, heading: Heading, priority = false }) {
+function WorkCard({ card, heading: Heading, priority = false, quiet = false }) {
   const navigate = useNavigate();
   const to = `/${card.slug}`;
   return (
     <Link
-      className={`work-card${card.feature ? ' work-card--feature' : ''}${card.art ? ' work-card--art' : ''}`}
+      className={`work-card${card.feature ? ' work-card--feature' : ''}${card.art ? ' work-card--art' : ''}${quiet ? ' is-quiet' : ''}`}
       to={to}
       onClick={event => morphToCaseStudy(event, navigate, to)}
       style={cardTones[card.tone]}
@@ -106,15 +112,36 @@ function WorkCard({ card, heading: Heading, priority = false }) {
 }
 
 export default function Work() {
+  const [tag, setTag] = useState(null);
+  const bento = useRef(null);
+  const remember = useGlide(bento);
+  useLoosePapers(bento, 'work');
+
+  // Matching cards move to the front; the rest stay, further back.
+  const inFront = tag ? productCards.filter(card => matches(card, tag)) : productCards;
+  const behind = tag ? productCards.filter(card => !matches(card, tag)) : [];
+  const choose = next => { remember(); setTag(next); };
+
   return (
     <main className="work-page">
       <header className="work-page__header">
-        <h1>Systems made navigable</h1>
-        <p>I design digital products that make complex work feel clear, useful, and human, and the design systems that keep them consistent.</p>
+        <div>
+          <h1>Systems made navigable</h1>
+          <p>I design digital products that make complex work feel clear, useful, and human, and the design systems that keep them consistent.</p>
+        </div>
+        <TagFilter
+          label="Filter projects"
+          tags={productTags}
+          active={tag}
+          onChange={choose}
+          summary={tag ? `${inFront.length} ${inFront.length === 1 ? 'project' : 'projects'} in ${tag}, shown first.` : ''}
+        />
       </header>
       <section className="work-group" aria-label="Product case studies">
-        <div className="work-bento">
-          {productCards.map((card, index) => <WorkCard card={card} heading="h2" key={card.slug} priority={index === 0} />)}
+        <div className="work-bento" ref={bento}>
+          {[...inFront, ...behind].map(card => (
+            <WorkCard card={card} heading="h2" key={card.slug} priority={card.feature} quiet={behind.includes(card)} />
+          ))}
         </div>
       </section>
       <section className="work-group" aria-labelledby="work-studio-heading">
