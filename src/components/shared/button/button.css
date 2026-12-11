@@ -68,7 +68,7 @@
     flex-shrink: 0;
   
     transition:
-      transform var(--motion-productive-short) var(--ease-productive);
+      transform var(--motion-productive-long) var(--ease-productive);
   }
 
     /* primary button */
@@ -183,7 +183,7 @@
 .button.button--portfolio.button--secondary:active:not(:disabled) { background: var(--color-lavender-100); border-color: var(--color-ink-700); transform: scale(.97); }
 .button.button--portfolio:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
 .button.button--portfolio:disabled { background: var(--color-ink-100); color: var(--color-ink-500); border-color: var(--color-ink-300); opacity: 1; pointer-events: auto; cursor: not-allowed; }
-.button--portfolio:hover .button__icon { transform: none; }
+/* the arrow glides and holds while hovered; default .button rules set the direction */
 html[data-motion="reduce"] .button--portfolio,
 html[data-motion="reduce"] .button--portfolio * { transition: none !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
