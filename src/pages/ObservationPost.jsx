@@ -1,13 +1,12 @@
-import { useRef } from "react";
-import { useParams } from "react-router-dom";
+import { Fragment, useRef } from "react";
+import { Link, useParams } from "react-router-dom";
 import Button from "../components/shared/button/Button";
 import { isMotionReduced } from "../lib/motionPreference";
 import { Icon } from "../components/shared/icons/Icon";
 import { topicIcon } from "../components/shared/icons/topics";
 
 import { getPublishedObservations } from "../data/observations";
-import BeehiivEmbed from "../components/observations/BeehiivEmbed";
-import Frog from "../assets/images/observations/frog.png";
+import { SubscribeSlip } from "../components/observations/PostSheets";
 import NotFound from "./NotFound";
 import ObservationCover from "../components/observations/ObservationCover";
 import useMotionReduced from "../lib/useMotionReduced";
@@ -39,55 +38,40 @@ export default function ObservationPost() {
  const { paragraphs = [], notes = {} } = post;
   return (
     <main className="observation-post">
-      <header className="observation-post__masthead">
-        <Button appearance="portfolio" variant="secondary" back className="observation-post__back" to="/observations">Observations</Button>
-        <span>Field notes · vol. 03</span>
-      </header>
+      <p className="observation-post__back"><Link to="/observations"><Icon name="arrow-left" size={18} /><span>All observations</span></Link></p>
 
       <article>
-        <header className={`observation-post__header${post.cardImage ? " observation-post__header--cover" : ""}${post.title.length > 70 ? " observation-post__header--long-title" : ""}`}>
-          <p className="topic-mark">OBS. {post.number} · {topicIcon(post.category) && <Icon name={topicIcon(post.category)} size={18} />}{post.category}</p>
-          <div className="observation-post__title-group">
-            <h1 ref={titleRef} tabIndex={-1}>{post.title}</h1>
-            {post.cardImage && <figure className="observation-card__image observation-post__cover"><ObservationCover post={post} priority /></figure>}
-          </div>
+        <header className="observation-post__header">
+          <p className="observation-post__meta">
+            <span>OBS. {post.number} · {post.dateLabel}</span>
+            <span className="tag">{topicIcon(post.category) && <Icon name={topicIcon(post.category)} size={18} />}{post.category}</span>
+          </p>
+          <h1 ref={titleRef} tabIndex={-1}>{post.title}</h1>
           <p className="observation-post__dek">{post.subtitle && <><em>{post.subtitle}</em><br /></>}{post.excerptItalic ? <em>{post.excerpt}</em> : post.excerpt}</p>
-          <p className="observation-post__byline">Words by Omoniyi Alimi · {post.dateLabel}</p>
+          <p className="observation-post__byline">Words by Omoniyi Alimi</p>
+          {post.cardImage && <figure className="observation-post__cover" style={{ "--cover-y": post.cardImageFocus }}><ObservationCover post={post} priority /></figure>}
         </header>
 
-        <div className="observation-post__rule" aria-hidden="true"><span>✦</span></div>
-        <div className={`observation-post__reading${post.blocks ? ' observation-post__reading--sections' : ''}`}>
+        <div className="observation-post__reading">
           {post.blocks?.map((block, index) => block.type === "heading"
             ? <h2 key={index}>{block.text}</h2>
             : block.type === "image"
-            ? <figure className="observation-post__media" key={index}><img src={reduced && block.stillSrc ? block.stillSrc : block.src} alt={block.alt} width={block.width} height={block.height} style={{ maxWidth: block.width }} loading="lazy" />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>
-            : <div className="observation-post__paragraph" key={index}><p><InlineLinks text={block.text} /></p></div>)}
+            ? <figure className="observation-post__media" key={index}><img src={reduced && block.stillSrc ? block.stillSrc : block.src} alt={block.alt} width={block.width} height={block.height} style={{ maxWidth: `min(100%, ${block.width}px)` }} loading="lazy" />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>
+            : <p key={index}><InlineLinks text={block.text} /></p>)}
           {paragraphs.map((paragraph, index) => (
-            <div className="observation-post__paragraph" key={paragraph}>
+            <Fragment key={paragraph}>
               <p>{paragraph}</p>
               {notes[index] && <aside>{notes[index]}</aside>}
-            </div>
+            </Fragment>
           ))}
         </div>
         <footer className="observation-post__footer">
-          <span>End of observation {post.number}</span>
-          <div className="observation-post__footer-links">
-            <Button appearance="portfolio" variant="secondary" to="/observations">More field notes</Button>
-            <Button appearance="portfolio" variant="secondary" icon="arrow-up" onClick={backToTop}>Back to top</Button>
-          </div>
+          <Button appearance="portfolio" variant="secondary" to="/observations">More observations</Button>
+          <Button appearance="portfolio" variant="secondary" icon="arrow-up" onClick={backToTop}>Back to top</Button>
         </footer>
       </article>
 
-      <aside className="observation-post__signup" aria-label="Get the next Observation">
-        <div className="observation-post__signup-fields">
-          <div className="observation-post__signup-text">
-            <p className="observation-post__signup-label">A note for you</p>
-            <h3 className="observation-post__signup-heading">Let me send you<br />the next one?</h3>
-          </div>
-          <BeehiivEmbed className="observation-post__signup-embed" />
-        </div>
-        <img className="observation-post__signup-frog" src={Frog} alt="" aria-hidden="true" />
-      </aside>
+      <SubscribeSlip as="h2" />
     </main>
   );
 }

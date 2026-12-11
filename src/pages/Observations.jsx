@@ -1,30 +1,63 @@
-import { Link } from "react-router-dom";
-import { Icon } from "../components/shared/icons/Icon";
+import { useRef, useState } from "react";
+import Button from "../components/shared/button/Button";
+import TagFilter from "../components/shared/tag/TagFilter";
 import { topicIcon } from "../components/shared/icons/topics";
-import Thinking from "../assets/branding/sd-variants/sd-thinking.webp";
-
+import { FeaturePost, PostSheet, SubscribeSlip } from "../components/observations/PostSheets";
 import { getPublishedObservations } from "../data/observations";
-import ObservationCover from "../components/observations/ObservationCover";
+import { useGlide } from "../lib/useGlide";
 
+const PAGE = 9;
+const tones = ["pink", "butter", "sky", "peach"];
+
+// The latest post large, then every other post three across.
 export default function Observations() {
-  return <main className="observations-page">
-    <header><p><b>04</b> Observations (Blog) <i>✦</i></p><span>Field notes · vol. 03</span></header>
-    <section className="observations-page__hero">
-      <p className="observations-page__eyebrow">A living record</p>
-      <h1>Things I’m <em>noticing.</em></h1>
-      <p>Notes on systems, stories, design, and everything that makes a life feel more considered.</p>
-      <img src={Thinking} alt="SD thinking things over" />
-    </section>
-    <section className="observation-index" aria-label="Published observations">
-      <p className="observation-index__kicker">Latest field note</p>
-      {getPublishedObservations().map(post => <Link key={post.slug} className="observation-card" to={`/observations/${post.slug}`}>
-        <div className="observation-card__topline"><span>OBS. {post.number}</span><span className="topic-mark">{topicIcon(post.category) && <Icon name={topicIcon(post.category)} size={18} />}{post.category}</span></div>
-        <div className="observation-card__body">
-          <div className="observation-card__copy"><h2>{post.title}</h2><p className="observation-card__excerpt">{post.excerpt}</p></div>
-          {post.cardImage && <figure className="observation-card__image"><ObservationCover post={post} /></figure>}
+  const posts = getPublishedObservations();
+  const [tag, setTag] = useState(null);
+  const [shown, setShown] = useState(PAGE);
+  const grid = useRef(null);
+  const remember = useGlide(grid);
+
+  const [latest, ...rest] = posts;
+  const matches = post => !tag || post.category === tag;
+  // Matching posts move to the front; the rest stay, further back. The paper
+  // color and clip belong to the post, so they travel with it.
+  const sheets = rest.map((post, index) => ({ post, tone: tones[index % tones.length], clip: index % 2 ? "left" : "right" }));
+  const ordered = [...sheets.filter(({ post }) => matches(post)), ...sheets.filter(({ post }) => !matches(post))];
+  const count = posts.filter(matches).length;
+
+  return (
+    <main className="obs-page">
+      <header className="obs-page__header">
+        <div>
+          <h1>Things I’m noticing.</h1>
+          <p>Notes on systems, stories, design, and everything that makes a life feel more considered.</p>
         </div>
-        <div className="observation-card__footer"><span>Read observation</span><Icon name="arrow-right" size={16} strokeWidth={1.5} /></div>
-      </Link>)}
-    </section>
-  </main>;
+        <TagFilter
+          label="Filter observations"
+          tags={[...new Set(posts.map(post => post.category))]}
+          active={tag}
+          onChange={next => { remember(); setTag(next); }}
+          iconFor={topicIcon}
+          summary={tag ? `${count} ${count === 1 ? "post" : "posts"} in ${tag}, shown first.` : ""}
+        />
+      </header>
+
+      {latest && <div className={`obs-page__feature${matches(latest) ? "" : " is-quiet"}`}><FeaturePost post={latest} as="h2" priority /></div>}
+
+      <div className="obs-page__grid" ref={grid}>
+        {ordered.slice(0, shown).map(({ post, tone, clip }) => (
+          <div className={`obs-page__cell${matches(post) ? "" : " is-quiet"}`} key={post.slug}>
+            <PostSheet post={post} tone={tone} clip={clip} cover as="h2" />
+          </div>
+        ))}
+      </div>
+      {rest.length > shown && (
+        <p className="obs-page__more">
+          <Button appearance="portfolio" variant="secondary" icon="arrow-down" onClick={() => setShown(now => now + PAGE)}>Load more</Button>
+        </p>
+      )}
+
+      <SubscribeSlip as="h2" />
+    </main>
+  );
 }

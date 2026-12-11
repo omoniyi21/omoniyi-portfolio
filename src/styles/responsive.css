@@ -23,44 +23,14 @@
   padding-block: clamp(1.25rem, 2.5vw, 3rem);
 }
 
-/* Keep the homepage composition centered once the viewport grows beyond the
-   content frame, while allowing its project rail to remain exploratory. */
-
-.personal-effects {
-  width: 100%;
-  margin-left: 0;
-}
-
-.write-me {
-  width: min(100%, 82rem);
-  margin-inline: auto;
-}
-
 /* Fixed pixel caps looked undersized on large displays. Rem-based caps grow
    with the TV breakpoint while retaining the exact same desktop proportions. */
 .about-dossier {
   max-width: 90rem;
 }
 
-.observation-index {
-  max-width: 65rem;
-}
-
-.observation-post article {
-  max-width: 75rem;
-}
-
-.about-page,
-.observations-page {
+.about-page {
   overflow-x: clip;
-}
-
-/* Tablet: show two comfortable project cards instead of three narrow ones. */
-@media (min-width: 601px) and (max-width: 1200px) {
-
-  .observations-page__hero img {
-    right: 0;
-  }
 }
 
 @media (max-width: 1200px) {

@@ -74,7 +74,7 @@
   }
   html[data-header="slim"] body::before { opacity: 0; transform: translateY(-8px); }
   /* Plain pages: no graph paper. */
-  html:has(:is(.work-page, .casefile, .portfolio-study, .visual-page, .observation-post, .resume-page, .walkthrough)) body::before { content: none; }
+  html:has(:is(.work-page, .casefile, .portfolio-study, .visual-page, .obs-page, .observation-post, .resume-page, .walkthrough)) body::before { content: none; }
   
   
   /* ==========================================================================
