@@ -31,7 +31,8 @@ function Mark({ org }) {
 
 // Company marks on a slow loop. Aretum and the Library of Congress open the
 // recommendation written there: point at one, tap it, or press Enter on it.
-// The row rests while it is pointed at, focused or paused.
+// The row rests while it is pointed at or focused, and a tap on it stops or
+// starts it. Reduce motion, in the footer, turns the movement off for good.
 export default function LogoRow({ interactive = true }) {
   const reduced = useMotionReduced();
   const [paused, setPaused] = useState(false);
@@ -100,6 +101,13 @@ export default function LogoRow({ interactive = true }) {
     if (drift) requestAnimationFrame(() => { drift.currentTime = (slide / set) * drift.effect.getTiming().duration; });
   };
 
+  // Fingers can't hover, so a tap on the row itself is their pause.
+  const onRowClick = (event) => {
+    if (event.nativeEvent.pointerType === "mouse" || event.target.closest(".vouched-row__tile--opens")) return;
+    if (open) return; // that tap was putting the card away
+    setPaused((value) => !value);
+  };
+
   const onTileClick = (org) => (event) => {
     if (open?.id === org.id && event.detail !== 0) return;
     openFor(org, event.currentTarget);
@@ -154,7 +162,7 @@ export default function LogoRow({ interactive = true }) {
         if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
-      <div className="vouched-row__window">
+      <div className="vouched-row__window" onClick={reduced ? undefined : onRowClick}>
         <div className="vouched-row__track" ref={trackRef} style={{ "--copies": COPIES }}>
           {Array.from({ length: reduced ? 1 : COPIES }, (_, copy) => renderSet(copy))}
         </div>
@@ -176,12 +184,6 @@ export default function LogoRow({ interactive = true }) {
         </div>
       )}
 
-      {!reduced && (
-        <button type="button" className="vouched-row__pause" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>
-          <span>{paused ? "Play" : "Pause"}</span>
-          <span className="visually-hidden"> the moving logos</span>
-        </button>
-      )}
     </div>
   );
 }
