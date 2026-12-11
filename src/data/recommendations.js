@@ -26,8 +26,8 @@ export const stephenRecommendation = {
   title: "Design Lead, U.S. Copyright Office",
   relationship: "Senior colleague",
   org: "Library of Congress",
-  logo: "/studio-logos/library-of-congress.png",
-  logoSize: [50, 37],
+  logo: "/studio-logos/library-of-congress-clear.webp",
+  logoSize: [54, 14],
   systems:
     "When we audited the search component, she ran the facilitation: she organized the sessions, kept a complex set of stakeholder opinions focused, and turned the findings into a clear redesign.",
   highlights: ["she ran the facilitation", "turned the findings into a clear redesign"],
