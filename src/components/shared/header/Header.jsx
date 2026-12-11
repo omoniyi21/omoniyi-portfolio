@@ -19,12 +19,18 @@ import monogram from "../../../assets/branding/marks/alimi.svg";
 // screens it also moves to the top-right corner on glass, and the menu
 // unrolls left out of the seal in one row. Tablets in portrait and phones
 // keep the pill centered with the vertical menu.
+//
+// Only the homepage and case studies get that travelling pill (`sticky`).
+// Every other page has a masthead: the same strip of paper, set at the top
+// of the page, that scrolls away with it and never slims. On wide screens
+// the masthead is long, with the menu always laid out in one row and no
+// seal to open it; tablets and phones keep the seal and the vertical menu.
 const SLIM_AFTER = 0.6; // fraction of the window height
 const CORNER_QUERY = "(min-width: 981px)"; // matches the tablet breakpoint in header.css
 
-export default function Header() {
+export default function Header({ sticky = true }) {
   const [open, setOpen] = useState(false);
-  const [slim, setSlim] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [radius, setRadius] = useState(29);
   const menuId = useId();
   const headerRef = useRef(null);
@@ -33,13 +39,16 @@ export default function Header() {
   const { pathname } = useLocation();
   const onHome = pathname === "/";
   const wide = useMediaQuery(CORNER_QUERY);
+  const slim = scrolled && sticky;
   const corner = slim && wide;
+  const row = !sticky && wide;
 
   // The menu changes shape when the pill moves (vertical panel vs one row),
   // so close it instead of morphing an open menu mid-scroll.
-  const [menuShape, setMenuShape] = useState(corner);
-  if (menuShape !== corner) {
-    setMenuShape(corner);
+  const shape = row ? "row" : corner ? "corner" : "panel";
+  const [menuShape, setMenuShape] = useState(shape);
+  if (menuShape !== shape) {
+    setMenuShape(shape);
     setOpen(false);
   }
 
@@ -64,10 +73,10 @@ export default function Header() {
     };
   }, [open]);
 
-  // Slim down after the first part of the page. setSlim only re-renders
+  // Slim down after the first part of the page. setScrolled only re-renders
   // when the answer actually changes, so scrolling stays cheap.
   useEffect(() => {
-    const check = () => setSlim(window.scrollY > window.innerHeight * SLIM_AFTER);
+    const check = () => setScrolled(window.scrollY > window.innerHeight * SLIM_AFTER);
     check();
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
@@ -98,7 +107,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`paper-pill${slim ? " is-slim" : ""}${corner ? " is-corner" : ""}${open ? " is-open" : ""}${onHome ? " has-toggle" : ""}`}
+      className={`paper-pill${slim ? " is-slim" : ""}${corner ? " is-corner" : ""}${open ? " is-open" : ""}${onHome ? " has-toggle" : ""}${sticky ? "" : " is-masthead"}${row ? " is-row" : ""}`}
     >
       <span className="paper-pill__grain" aria-hidden="true" />
       {!slim && <PaperTape radius={radius} />}
@@ -110,7 +119,7 @@ export default function Header() {
 
       {onHome && <ReadingToggle />}
 
-      <button
+      {!row && <button
         ref={triggerRef}
         className="paper-pill__menu"
         type="button"
@@ -135,9 +144,9 @@ export default function Header() {
         <span className={`paper-pill__tip${tip.visible && (!open || corner) ? " is-visible" : ""}`} aria-hidden="true">
           {open ? "Close" : "Menu"}
         </span>
-      </button>
+      </button>}
 
-      <Navigation id={menuId} open={open} onNavigate={() => setOpen(false)} />
+      <Navigation id={menuId} open={open || row} onNavigate={() => setOpen(false)} />
     </header>
   );
 }
