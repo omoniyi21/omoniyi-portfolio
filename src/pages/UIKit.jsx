@@ -79,7 +79,7 @@ function Playground() {
           <article className="oui-demo-card oui-button-demo">
             <p className="oui-small oui-muted">01 / A little button therapy</p>
             <h2>Every state.<br />Considered.</h2>
-            <Button className="oui-button" icon={false} onClick={() => setSaved(!saved)}>{saved ? "✓ Changes saved" : "Save changes"}{!saved && <> <Icon name="arrow-right" size={16} strokeWidth={1.5} /></>}</Button>
+            <Button className="oui-button" icon={false} onClick={() => setSaved(!saved)}>{saved ? "✓ Changes saved" : "Save changes"}{!saved && <> <Icon name="arrow-right" size={16} /></>}</Button>
             <p className="oui-small oui-muted oui-save-message" role="status">{saved ? "Your updates are ready to go." : "Go on. Give it a click."}</p>
           </article>
           <article className="oui-demo-card oui-form-demo">
@@ -91,10 +91,10 @@ function Playground() {
           </article>
           <article className="oui-demo-card oui-project-demo">
             <p className="oui-small oui-muted">03 / Everything connects</p>
-            <span className="oui-badge oui-badge--green">✦ In progress</span>
+            <span className="oui-badge oui-badge--green">In progress</span>
             <h3>Version one</h3>
             <p className="oui-small oui-muted">From a blank canvas to<br />something you can share.</p>
-            <div className="oui-project-bottom"><span>8 of 12 tasks</span><span aria-hidden="true"><Icon name="arrow-up-right" size={16} strokeWidth={1.5} /></span></div>
+            <div className="oui-project-bottom"><span>8 of 12 tasks</span><span aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span></div>
           </article>
         </div>
         <p className="oui-demo-hint">Try it: switch the theme and the feel · hover a button · save your changes</p>
@@ -110,7 +110,7 @@ function PhonePreview() {
       <div className="oui-phone">
         <img className="oui-phone-frame" src={phoneFrame} alt="" width="720" height="1306" loading="lazy" decoding="async" />
         <div className="oui-phone-screen">
-        <div className="oui-phone-top"><strong>✦ Orbit</strong><span className="oui-phone-avatar">A</span></div>
+        <div className="oui-phone-top"><strong>Orbit</strong><span className="oui-phone-avatar">A</span></div>
         <div className="oui-phone-hello"><h3>Good morning, Alex</h3><span>Here’s what’s moving forward.</span></div>
         <span className="oui-phone-field oui-phone-search">Search projects</span>
         <div className="oui-phone-segments"><span className="is-on">All</span><span>Active</span><span>Shipped</span></div>
@@ -166,14 +166,14 @@ function ReleaseDialog({ onClose }) {
   }
 
   return <dialog ref={dialog} className="oui-dialog" aria-labelledby="oui-release-title" onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose(); } }}>
-    <div className="oui-dialog-top"><span>✦ LaunchKit Pro</span><button type="button" className="oui-close" aria-label="Close release form" onClick={onClose}>×</button></div>
+    <div className="oui-dialog-top"><span>LaunchKit Pro</span><button type="button" className="oui-close" aria-label="Close release form" onClick={onClose}>×</button></div>
     {status === "success" ? <div className="oui-dialog-body" role="status"><h2 id="oui-release-title">You’re on the list.</h2><p>I’ll let you know when LaunchKit Pro is ready. In the meantime, start building with Free.</p><FreeLink /></div> : <form data-analytics-form="launchkit_pro" onSubmit={submit} className="oui-dialog-body">
       <h2 id="oui-release-title">Meet your next<br />starting point.</h2><p>Get an update when LaunchKit Pro is ready. Planned founding price: $49.</p>
       <label className="oui-field"><span>Email address</span><input type="email" name="email" placeholder="you@example.com" required maxLength={254} autoComplete="email" autoFocus disabled={status === "sending"} /></label>
       <label className="oui-honeypot" aria-hidden="true">Website<input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
       <label className="oui-consent"><input type="checkbox" required disabled={status === "sending"} /> <span>Email me when LaunchKit Pro is ready.</span></label>
       {error && <p className="oui-form-error" role="alert">{error}</p>}
-      <Button className="oui-button" type="submit" disabled={status === "sending"} icon={false}>{status === "sending" ? "Saving your request…" : "Notify me about Pro"}{status !== "sending" && <> <Icon name="arrow-right" size={16} strokeWidth={1.5} /></>}</Button>
+      <Button className="oui-button" type="submit" disabled={status === "sending"} icon={false}>{status === "sending" ? "Saving your request…" : "Notify me about Pro"}{status !== "sending" && <> <Icon name="arrow-right" size={16} /></>}</Button>
       <p className="oui-small">One launch update from Omoniyi. To opt out, email <a href="mailto:contact@omoniyialimi.com">contact@omoniyialimi.com</a>.</p>
     </form>}
   </dialog>;
@@ -195,13 +195,13 @@ export default function UIKit() {
     <main id="oui-main">
       <section className="oui-hero oui-container"><HeroAssembly theme={theme}><span className="oui-badge oui-badge--pink">Designed by Omoniyi / Built for your next idea</span><h1>Good ideas deserve<br /> a head start.</h1><p>Thoughtful Figma UI kits for getting version one out the door.<br className="oui-desktop-break" /> Reusable components. Clear systems. Room to make it yours.</p><div className="oui-actions"><FreeLink /><Button to="#editions" variant="secondary" className="oui-button" icon="arrow-down">Explore Pro</Button></div><p className="oui-small">Start with Free. Grow into Pro. Make something worth shipping.</p></HeroAssembly></section>
       <Playground />
-      <section className="oui-product oui-section" id="kits"><div className="oui-container" data-reveal><div className="oui-section-top"><p className="oui-eyebrow">01 / The first kit in the collection</p><span className="oui-eyebrow">Figma UI kit <Icon name="arrow-up-right" size={13} strokeWidth={1.5} /></span></div><div className="oui-product-grid"><div className="oui-product-copy"><span className="oui-badge">✦ LaunchKit UI</span><h2>Ship the first<br />believable version.</h2><p>Warm by default, yours in three changes. Duplicate the file, swap what makes it yours, and ship.</p><ol className="oui-feature-lines"><li>Swap the accent</li><li>Swap the type</li><li>Pick the feel: Soft or Depth</li></ol><Button to="#editions" className="oui-button" icon="arrow-down">Choose your LaunchKit</Button></div><PhonePreview /></div></div></section>
+      <section className="oui-product oui-section" id="kits"><div className="oui-container" data-reveal><div className="oui-section-top"><p className="oui-eyebrow">01 / The first kit in the collection</p><span className="oui-eyebrow">Figma UI kit <Icon name="arrow-up-right" size={13} /></span></div><div className="oui-product-grid"><div className="oui-product-copy"><span className="oui-badge">LaunchKit UI</span><h2>Ship the first<br />believable version.</h2><p>Warm by default, yours in three changes. Duplicate the file, swap what makes it yours, and ship.</p><ol className="oui-feature-lines"><li>Swap the accent</li><li>Swap the type</li><li>Pick the feel: Soft or Depth</li></ol><Button to="#editions" className="oui-button" icon="arrow-down">Choose your LaunchKit</Button></div><PhonePreview /></div></div></section>
       <section className="oui-editions oui-section oui-container" id="editions" data-reveal><p className="oui-eyebrow">02 / Find your starting point</p><div className="oui-editions-intro"><h2>Start free.<br />Go further with Pro.</h2><p>One system, two ways in. Start with Free today. Pro builds on it, shaped by what you make.</p></div><div className="oui-edition-grid">{EDITIONS.map(edition => <article key={edition.id} className={`oui-edition oui-edition--${edition.id}`}><span className={`oui-badge ${edition.id === "free" ? "oui-badge--green" : "oui-badge--white"}`}>{edition.badge}</span><h3>{edition.name}</h3><p>{edition.description}</p><div className="oui-price"><strong>{edition.price}</strong><span>{edition.priceNote}</span></div><ul>{edition.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>{edition.id === "free" ? <FreeLink /> : <Button className="oui-button" variant="secondary" onClick={() => setShowRelease(true)}>Notify me about Pro</Button>}<p className="oui-small oui-edition-note">{edition.note}</p></article>)}</div><p className="oui-small oui-collection-note">A growing collection, one useful kit at a time. More kits will live here as they’re ready.</p></section>
-      <section className="oui-maker oui-section"><div className="oui-container oui-maker-grid" data-reveal><span className="oui-maker-star" aria-hidden="true">✦</span><div><p className="oui-eyebrow">A note from Omoniyi</p><h2>Deeply opinionated about the details.<br />So you can focus on the idea.</h2><p>I make complex systems feel clear, useful, and human. Omoniyi UI brings that same care to the components you use and reuse every day.</p><p className="oui-small">Omoniyi Alimi / Product designer & system thinker</p></div></div></section>
+      <section className="oui-maker oui-section"><div className="oui-container oui-maker-grid" data-reveal><div><p className="oui-eyebrow">A note from Omoniyi</p><h2>Deeply opinionated about the details.<br />So you can focus on the idea.</h2><p>I make complex systems feel clear, useful, and human. Omoniyi UI brings that same care to the components you use and reuse every day.</p><p className="oui-small">Omoniyi Alimi / Product designer & system thinker</p></div></div></section>
       <section className="oui-faq oui-section"><div className="oui-container oui-faq-grid" data-reveal><h2>A few things<br />you might<br className="oui-desktop-break" /> be wondering.</h2><div>{[["Where do I start?", "Start with LaunchKit Free on Figma Community. Explore the foundations, then adapt them to your next idea."], ["Is LaunchKit Pro available?", "Pro is in the making. Join the release list for an update when it’s ready. The planned founding price is $49."], ["Can I make it feel like my brand?", "That’s the idea. Warm by default, yours in three changes: swap the accent, swap the type, pick the feel."]].map(([question, answer]) => <article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></div></section>
       <section className="oui-closing oui-section"><div className="oui-container" data-reveal><h2>Make room for your next good idea.</h2><FreeLink /><p className="oui-small">Start small. Make it yours.</p></div></section>
     </main>
-    <footer className="oui-footer oui-container"><Link className="oui-wordmark" to="/uikit" aria-label="Omoniyi UI home"><span className="oui-footer-word" aria-hidden="true" style={{ "--footer-wordmark": `url("${uiWordmark}")` }} /><AliHello className="oui-footer-ali" /></Link><Link to="/">Portfolio <Icon name="arrow-right" size={14} strokeWidth={1.5} /></Link><a href={FREE_KIT} target="_blank" rel="noopener noreferrer">Figma Community <Icon name="arrow-up-right" size={14} strokeWidth={1.5} /></a><span>Made with care in Phoenix, AZ</span></footer>
+    <footer className="oui-footer oui-container"><Link className="oui-wordmark" to="/uikit" aria-label="Omoniyi UI home"><span className="oui-footer-word" aria-hidden="true" style={{ "--footer-wordmark": `url("${uiWordmark}")` }} /><AliHello className="oui-footer-ali" /></Link><Link to="/">Portfolio <Icon name="arrow-right" size={14} /></Link><a href={FREE_KIT} target="_blank" rel="noopener noreferrer">Figma Community <Icon name="arrow-up-right" size={14} /></a><span>Made with care in Phoenix, AZ</span></footer>
     {showRelease && <ReleaseDialog onClose={() => setShowRelease(false)} />}
   </div>;
 }

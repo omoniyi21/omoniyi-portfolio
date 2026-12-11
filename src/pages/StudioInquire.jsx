@@ -86,7 +86,7 @@ export default function StudioInquire() {
       <nav className="studio-nav" aria-label="Inquiry navigation">
         <div className="ecosystem-lockup"><BrandSignature space="studio" /><SpaceSwitcher space="studio" /></div>
         <Link to="/studio" className="studio-inquire__back">
-          <Icon name="arrow-left" size={14} strokeWidth={1.5} /> Back to Studio
+          <Icon name="arrow-left" size={14} /> Back to Studio
         </Link>
       </nav>
 
@@ -213,7 +213,7 @@ export default function StudioInquire() {
               </p>
               <button type="submit" className="studio-inquire__submit" disabled={status === "sending"}>
                 {status === "sending" ? "Sending…" : "Send inquiry"}{" "}
-                <Icon name="deliver" size={17} strokeWidth={1.5} />
+                <Icon name="deliver" size={17} />
               </button>
             </div>
           </form>

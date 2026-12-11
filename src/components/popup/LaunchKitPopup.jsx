@@ -127,7 +127,6 @@ export default function LaunchKitPopup({ enabled = true }) {
         </button>
 
         <div className="lk-popup__stub" aria-hidden="true">
-          <span className="lk-popup__stub-spark">✦</span>
           <span className="lk-popup__stub-text">Admit One</span>
           <span className="lk-popup__stub-serial">No. 000142</span>
         </div>
@@ -139,7 +138,7 @@ export default function LaunchKitPopup({ enabled = true }) {
               <h2 id="lk-popup-title">You’re on the list.</h2>
               <p>I’ll email you when there’s something new to try. In the meantime, explore what’s already live.</p>
               <a className="lk-popup__link" href="/uikit">
-                Browse LaunchKit UI <Icon name="arrow-right" size={16} strokeWidth={1.5} />
+                Browse LaunchKit UI <Icon name="arrow-right" size={16} />
               </a>
             </div>
           ) : (
@@ -165,7 +164,7 @@ export default function LaunchKitPopup({ enabled = true }) {
                 </p>
               )}
               <button type="submit" className="lk-popup__submit" disabled={status === "sending"}>
-                {status === "sending" ? "Reserving your seat…" : "Reserve my seat"} {status !== "sending" && <Icon name="arrow-right" size={16} strokeWidth={1.5} />}
+                {status === "sending" ? "Reserving your seat…" : "Reserve my seat"} {status !== "sending" && <Icon name="arrow-right" size={16} />}
               </button>
               <p className="lk-popup__fine">One note when it matters. Unsubscribe anytime.</p>
             </form>

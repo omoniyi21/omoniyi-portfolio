@@ -1,212 +1,64 @@
- .about-page,.observations-page{min-height:100vh;padding:7.25rem clamp(1rem,3vw,2.8rem) 3rem;position:relative}.about-page>*,.observations-page>*{position:relative;z-index:var(--z-raised)}.about-page__masthead,.observations-page>header{align-items:center;border-top:1px solid rgb(37 31 42 / 15%);color:var(--text-secondary);display:flex;font:700 var(--text-micro)/1 var(--font-family-display);justify-content:space-between;letter-spacing:.2em;padding:var(--space-4) var(--space-2) var(--space-6);text-transform:uppercase}.about-page__masthead b,.observations-page>header b{color:var(--color-lavender-700);margin-right:var(--space-4)}.about-page__masthead i,.observations-page i{color:var(--text-pink);font-style:normal;margin-left:var(--space-2)}.about-dossier{background:linear-gradient(135deg,var(--color-pink-300),var(--color-pink-400));border:1px solid rgb(255 255 255 / 62%);border-radius:var(--radius-2xl);box-shadow:0 20px 55px var(--shadow-tint-16),inset 0 1px rgb(255 255 255 / 46%);color:var(--color-ink-800);margin:0 auto;max-width:1440px;padding:var(--space-5);position:relative}.about-dossier::before{border:1px solid var(--glass-40);border-radius:var(--radius-xl);content:"";inset:1.25rem;pointer-events:none;position:absolute}.about-dossier>*{position:relative;z-index:var(--z-raised)}.about-dossier__header,.about-dossier__footer{border-bottom:1px solid rgb(64 45 58 / 24%);display:flex;font:700 var(--text-micro)/1 var(--font-family-display);justify-content:space-between;letter-spacing:.17em;padding:var(--space-4) var(--space-4);text-transform:uppercase}.about-dossier__lead{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(18rem,1.2fr) minmax(15rem,.85fr);min-height:650px;padding:var(--space-5) var(--space-4) var(--space-8);position:relative}.about-dossier h1{font:var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display);letter-spacing:var(--tracking-display);margin:0}.about-dossier__kicker{border-top:2px solid var(--accent-pink);font:italic 1.35rem/1.15 Georgia,serif;margin:var(--space-8) 0 var(--space-10);padding-top:var(--space-4)}.about-dossier h2{font:italic 1.8rem/1.05 Georgia,serif;margin:0 0 var(--space-4)}.about-dossier p{font:400 clamp(.82rem,1vw,1rem)/1.45 var(--font-family-body);margin:0 0 var(--space-5);max-width:31ch}.about-dossier__closing{font:italic 1.35rem/1.15 Georgia,serif!important;margin-top:1.7rem!important;max-width:none!important}.about-dossier__portrait{align-self:center;margin:0 var(--space-5);position:relative}.about-dossier__portrait::after{background:rgb(71 39 52 / 18%);border-radius:50%;content:"";filter:blur(18px);inset:73% 10% 1% 10%;position:absolute;z-index:var(--z-below)}.about-dossier__portrait img{display:block;filter:drop-shadow(0 18px 13px var(--shadow-tint-22));height:auto;width:100%}.about-dossier__portrait img.about-dossier__portrait-strip{margin-top:var(--space-4);border-radius:var(--radius-sm);filter:drop-shadow(0 10px 14px var(--shadow-tint-22));transform:rotate(-1.5deg);}.about-dossier__scale{padding-top:var(--space-10)}.about-dossier__scale > h2{border-bottom:2px solid var(--accent-pink);font:700 var(--text-micro)/1 var(--font-family-display);letter-spacing:.2em;padding-bottom:var(--space-3);text-transform:uppercase}.about-dossier__quote{background:var(--color-butter-100);bottom:2rem;box-shadow:0 13px 22px var(--shadow-tint-16);padding:var(--space-6) var(--space-6);position:absolute;right:3%;transform:rotate(-2deg);width:25%}.about-dossier__quote::before{background:rgb(217 191 140 / 50%);content:"";height:1.15rem;left:36%;position:absolute;top:-.7rem;transform:rotate(3deg);width:28%}.about-dossier__quote span{color:var(--text-pink);font:700 var(--text-micro)/1 var(--font-family-display);letter-spacing:.18em;text-transform:uppercase}.about-dossier__quote blockquote{font:italic clamp(1.3rem,2.15vw,2.2rem)/1.02 Georgia,serif;margin:var(--space-5) 0}.about-dossier__quote small{font:700 var(--text-micro)/1 var(--font-family-display);letter-spacing:.15em;text-transform:uppercase}.about-dossier__annotation{bottom:4rem;font:italic .9rem/1.25 Georgia,serif!important;left:38%;position:absolute;transform:rotate(-5deg)}.about-dossier__beyond{border-top:1px solid rgb(64 45 58 / 24%);display:grid;gap:clamp(2rem,8vw,9rem);grid-template-columns:minmax(18rem,.8fr) minmax(28rem,1.2fr);padding:var(--space-6) var(--space-4) var(--space-8)}.about-dossier__eyebrow{font:700 var(--text-micro)/1 var(--font-family-display)!important;letter-spacing:.18em;margin-bottom:1rem!important;text-transform:uppercase}.about-dossier__eyebrow i{color:var(--text-pink);font-style:normal;margin-left:var(--space-2)}.about-dossier__beyond h2{font:700 2rem/1 var(--font-family-display);letter-spacing:-.015em}.about-dossier__footer{border-top:1px solid rgb(64 45 58 / 24%);border-bottom:0}.observations-page__hero{max-width:900px;padding:clamp(5rem,10vw,10rem) 0 5rem;text-align:center}.observations-page__eyebrow{color:var(--text-pink);font:700 var(--text-micro)/1 var(--font-family-display);letter-spacing:.2em;text-transform:uppercase}.observations-page__hero h1{font:var(--font-regular) var(--text-display-xl)/var(--leading-display) var(--font-family-display);letter-spacing:var(--tracking-display);margin:var(--space-4) 0}.observations-page__hero h1 em{font-family:Georgia,serif;font-weight:400}.observations-page__hero>p:not(.observations-page__eyebrow){color:var(--text-secondary);font:1.2rem/1.45 var(--font-family-body);margin:auto;max-width:36ch}.observations-page__hero img{bottom:2rem;position:absolute;right:-5rem;width:9rem}@media(max-width:980px){.about-page{padding-top:5.75rem}.about-dossier__lead{grid-template-columns:1fr 1fr}.about-dossier__scale{grid-column:2;grid-row:2}.about-dossier__portrait{align-self:start;margin-top:4rem}.about-dossier__quote{bottom:auto;right:4%;top:49%;width:38%}.about-dossier__annotation{display:none}.about-dossier__beyond{grid-template-columns:1fr}}@media(max-width:600px){.about-page__masthead,.observations-page>header{font-size:var(--text-micro);gap:var(--space-2);letter-spacing:.06em;line-height:1.3}.observations-page>header{letter-spacing:.02em}.observations-page>header b{margin-right:var(--space-2)}.observations-page>header>span{white-space:nowrap}.about-page__masthead span:last-child{display:none}.about-dossier{border-radius:var(--radius-xl);padding:var(--space-2)}.about-dossier::before{inset:.6rem}.about-dossier__header{font-size:var(--text-micro);gap:var(--space-2);letter-spacing:.06em;line-height:1.3;padding:var(--space-3)}.about-dossier__lead{display:block;min-height:0;padding:var(--space-4)}.about-dossier__portrait{margin:var(--space-8) auto;width:76%}.about-dossier__scale{padding-top:var(--space-6)}.about-dossier__quote{margin:var(--space-8) 0 0;position:relative;right:auto;top:auto;width:auto}.about-dossier__beyond{padding:var(--space-4)}.about-dossier__footer{font-size:var(--text-micro);gap:var(--space-2);letter-spacing:.04em;line-height:1.3;padding:var(--space-4)}.observations-page__hero img{bottom:-1.5rem;right:0;width:6rem}}
-/* Desktop editorial proportions: preserve the mockup's four-line lead without affecting responsive overrides. */
-@media (min-width: 981px) {
-  .about-dossier__lead { grid-template-columns: minmax(21rem, 1.18fr) minmax(18rem, 1.08fr) minmax(15rem, .8fr); }}
+/* ==========================================================================
+   ABOUT (the design dossier)
+   One large glass card, the same glass as the homepage contact card, with
+   soft color behind it for the glass to pick up.
+   ========================================================================== */
 
-/* Keep the dossier wholly inside the portfolio type system. */
-.about-dossier__kicker,
-.about-dossier h2,
-.about-dossier__closing,
-.about-dossier__quote blockquote,
-.about-dossier__annotation,
-.observations-page__hero h1 em {
-  font-family: var(--font-family-personal);
-  font-style: normal;
+.about-page { isolation: isolate; min-height: 100vh; overflow-x: clip; padding: clamp(6.25rem, 9vw, 8rem) clamp(var(--space-5), 4vw, var(--space-16)) var(--space-24); position: relative; }
+.about-page::before {
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--color-pink-200) 60%, transparent), transparent) 0 4% / 62% 34rem no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--color-lavender-300) 50%, transparent), transparent) 100% 22rem / 60% 44rem no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--color-sky-200) 46%, transparent), transparent) 10% 100% / 60% 40rem no-repeat;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
 }
 
-.about-dossier__kicker { font-size: var(--text-body-lg); line-height: 1.2; margin: var(--space-5) 0 var(--space-8); }
-.about-dossier h2 { font-family: var(--font-family-display); font-size: 1.55rem; letter-spacing: -.018em; }
-.about-dossier p { line-height: 1.4; margin-bottom: var(--space-4); }
-.about-dossier__closing { font-size: var(--text-body-lg) !important; line-height: 1.2 !important; margin-top: var(--space-5) !important; }
-.about-dossier__annotation { font-family: var(--font-family-personal) !important; font-size: var(--text-caption) !important; }
-.about-dossier__quote blockquote { font-size: clamp(1.45rem, 2vw, 2rem); line-height: 1.06; }
-.about-dossier__lead { min-height: 610px; padding-bottom: var(--space-6); }
-.about-dossier__beyond { gap: clamp(2rem, 6vw, 6rem); padding-top: var(--space-5); }
-.observations-page__hero { padding: clamp(4rem, 8vw, 7rem) 0 3.5rem; }
-.observations-page__hero h1 em { font-family: var(--font-family-personal); }
-
-/* Final dossier polish: richer contrast and the three approved portfolio families only. */
-.about-dossier {
-  background: linear-gradient(135deg, var(--color-pink-200), var(--color-pink-300));
-  color: var(--color-ink-900);
-}
-
-.about-dossier::before {
-  background-image: radial-gradient(rgb(78 39 58 / 18%) .7px, transparent .8px);
-  opacity: .38;
-}
-
-.about-dossier__header,
-.about-dossier__footer,
-.about-dossier__beyond {
-  border-color: rgb(46 26 37 / 28%);
-}
-
-.about-dossier p {
-  color: var(--color-ink-700);
-  font-family: var(--font-family-body);
-  font-weight: 500;
-}
-
-.about-dossier h1,
-.about-dossier__scale > h2,
-.about-dossier__beyond h2,
-.about-dossier__quote small,
-.about-dossier__header,
-.about-dossier__footer,
-.about-dossier__eyebrow {
-  font-family: var(--font-family-display);
-}
-
-.about-dossier__kicker,
-.about-dossier__closing,
-.about-dossier__quote blockquote,
-.about-dossier__annotation {
-  color: var(--color-ink-800);
-  font-family: var(--font-family-personal) !important;
-  font-style: normal;
-}
-
-/* Desktop reads left-to-right; narrower screens keep the portrait after both stories. */
-.about-dossier__lead {
-  display: grid;
-  gap: clamp(1.75rem, 4vw, 4.5rem);
-  grid-template-areas:
-    "intro portrait scale"
-    "intro annotation scale";
-  grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 1.05fr) minmax(17rem, .9fr);
-  min-height: 650px;
-  padding: var(--space-6) var(--space-4) var(--space-10);
-}
-
-.about-dossier__intro {
-  grid-area: intro;
-  min-width: 0;
-}
-
-.about-dossier__portrait {
-  align-self: center;
-  grid-area: portrait;
-  justify-self: center;
-  margin: 0;
-  max-width: 34rem;
-  width: 100%;
-}
-
-.about-dossier__scale {
-  grid-area: scale;
-  min-width: 0;
-  padding-top: var(--space-10);
-}
-
-.about-dossier__quote {
-  bottom: auto;
+.about-card {
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 2px solid var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 8px var(--shadow-tint-10), 0 6px 14px rgb(255 143 191 / 8%), inset 0 2px 5px rgb(255 255 255 / 60%);
   box-sizing: border-box;
-  margin: var(--space-10) 0 var(--space-2);
-  max-width: 25rem;
-  position: relative;
-  right: auto;
-  top: auto;
-  width: min(100%, 25rem);
+  color: var(--text-primary);
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: clamp(2rem, 4vw, 4rem);
 }
 
-.about-dossier__annotation {
-  align-self: end;
-  bottom: auto;
-  grid-area: annotation;
-  justify-self: center;
-  left: auto;
-  margin: 0 0 var(--space-4);
-  position: relative;
-  width: max-content;
-}
+.about-card__story { align-items: start; display: grid; gap: var(--space-12); grid-template-columns: minmax(0, 1.1fr) minmax(0, .95fr) minmax(0, 1fr); }
+.about-card h1 { font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display); letter-spacing: var(--tracking-display); margin: 0; text-transform: lowercase; text-wrap: balance; }
+.about-card__story h2 { font: var(--font-regular) var(--text-h3)/var(--leading-heading) var(--font-family-display); letter-spacing: normal; margin: var(--space-8) 0 var(--space-3); text-transform: lowercase; }
+.about-card__more > h2:first-child { margin-top: 0; }
+.about-card__story p { color: var(--color-ink-700); font: var(--font-regular) var(--text-body-sm)/1.65 var(--font-family-body); margin: 0 0 var(--space-4); max-width: 44ch; text-wrap: pretty; }
+.about-card__story p.about-card__note { color: var(--color-plum-800); font: var(--font-regular) 1.5rem/1.25 var(--font-family-personal); margin: var(--space-5) 0 0; max-width: 24ch; }
+
+.about-card__pictures { display: grid; gap: var(--space-5); justify-items: center; }
+.about-card__pictures img { filter: drop-shadow(0 14px 12px var(--shadow-tint-22)); height: auto; max-width: 26rem; width: 100%; }
+.about-card__pictures .about-card__strip { filter: drop-shadow(0 8px 10px var(--shadow-tint-22)); rotate: -1.5deg; }
+.about-card__pictures p.about-card__note { margin: 0; rotate: -3deg; text-align: center; }
+.about-card__quote { background: var(--color-butter-100); border-radius: var(--radius-sm); box-shadow: var(--shadow-sheet); box-sizing: border-box; margin: var(--space-5) 0 0; max-width: 24rem; padding: var(--space-8); rotate: -1deg; width: 100%; }
+.about-card__quote p { color: var(--color-ink-900); font: var(--font-regular) var(--text-h3)/1.25 var(--font-family-display); margin: 0; }
+
+.about-card__favorites { border-top: 1px solid color-mix(in srgb, var(--color-ink-900) 18%, transparent); display: grid; gap: var(--space-12); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); margin-top: var(--space-12); padding-top: var(--space-12); }
+/* already on glass, so the form is written straight onto the card */
+.about-card .contact-form { -webkit-backdrop-filter: none; backdrop-filter: none; background: none; border: 0; box-shadow: none; padding: 0; }
+.about-card .contact-form__title { font: var(--font-regular) var(--text-h2)/var(--leading-heading) var(--font-family-display); }
+.about-card__next { margin-top: var(--space-10); }
 
 @media (max-width: 1200px) {
-  .about-dossier__lead {
-    grid-template-areas:
-      "intro scale"
-      "annotation annotation"
-      "portrait portrait";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: 0;
-  }
-
-  .about-dossier__portrait {
-    margin: var(--space-6) auto 0;
-    max-width: 30rem;
-    width: min(72%, 30rem);
-  }
-
-  .about-dossier__scale {
-    padding-top: 0;
-  }
-
-  .about-dossier__annotation {
-    margin: 0;
-  }
+  .about-card__story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-card__intro { grid-column: 1 / -1; }
+  .about-card__story .about-card__intro p:not(.about-card__note) { max-width: 60ch; }
+  .about-card__favorites { grid-template-columns: minmax(0, 1fr); }
 }
-
 @media (max-width: 600px) {
-  .about-dossier__lead {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-10);
-    padding: var(--space-4);
-  }
-
-  .about-dossier__portrait {
-    margin: var(--space-2) auto 0;
-    width: 86%;
-  }
-
-  .about-dossier__quote {
-    margin-top: var(--space-8);
-    width: 100%;
-  }
-
-  .about-dossier__annotation {
-    display: block;
-    margin: -.75rem 0 0 auto;
-    max-width: 75%;
-    width: auto;
-  }
+  .about-page { padding-bottom: var(--space-16); }
+  .about-card { padding: var(--space-8) var(--space-5); }
+  .about-card__story { gap: var(--space-10); grid-template-columns: minmax(0, 1fr); }
 }
-
-.about-dossier__beyond-story {
-  border-top: 1px solid rgb(64 45 58 / 24%);
-  margin-top: var(--space-8);
-  padding-top: var(--space-5);
-}
-
-.about-dossier__beyond-story h2 {
-  font: var(--font-medium) var(--text-h2)/var(--leading-heading) var(--font-family-display);
-  letter-spacing: -.015em;
-}
-
-.about-dossier__beyond {
-  align-items: start;
-  grid-template-columns: minmax(20rem, .95fr) minmax(20rem, 1.05fr);
-}
-
-.about-dossier__favorites-form,
-.about-dossier__favorites-slider {
-  min-width: 0;
-}
-
-.about-dossier__favorites-form .contact-form {
-  height: 100%;
-}
-
-.about-dossier__favorites-slider {
-  align-self: stretch;
-}
-
-@media (max-width: 1200px) {
-  .about-dossier__beyond {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* keep the footer arrow on the same line as its words */
-.about-dossier__footer span { display: inline-flex; align-items: center; gap: var(--space-1); }

@@ -36,7 +36,7 @@ export default function StudioAdmission() {
       <nav className="studio-nav" aria-label="Admission navigation">
         <div className="ecosystem-lockup"><BrandSignature space="studio" /><SpaceSwitcher space="studio" /></div>
         <Link to="/studio" className="studio-inquire__back">
-          <Icon name="arrow-left" size={14} strokeWidth={1.5} /> Back to Studio
+          <Icon name="arrow-left" size={14} /> Back to Studio
         </Link>
       </nav>
 

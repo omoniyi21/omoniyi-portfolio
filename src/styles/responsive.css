@@ -23,16 +23,6 @@
   padding-block: clamp(1.25rem, 2.5vw, 3rem);
 }
 
-/* Fixed pixel caps looked undersized on large displays. Rem-based caps grow
-   with the TV breakpoint while retaining the exact same desktop proportions. */
-.about-dossier {
-  max-width: 90rem;
-}
-
-.about-page {
-  overflow-x: clip;
-}
-
 @media (max-width: 1200px) {
   .case-study {
     padding-inline: var(--space-6);

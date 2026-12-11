@@ -1,93 +1,106 @@
-
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import BackToPreviousPage from "../components/shared/BackToPreviousPage";
-import { visualWork } from "../data/visualWork";
-import "./visual.css";
 import { Icon } from "../components/shared/icons/Icon";
+import PenLink from "../components/shared/paper/PenLink";
+import TagFilter from "../components/shared/tag/TagFilter";
+import { cardTones, toneFor } from "../data/cardTints";
+import { visualWork } from "../data/visualWork";
+import { useGlide } from "../lib/useGlide";
+import "./visual.css";
 
 const src = name => `/case-studies/${name}.webp`;
+const preview = name => ({ backgroundImage: `url(/case-studies/previews/${name}.webp)` });
 
-function Frame({ image, title, kind }) {
+// The archive as one list, each piece knowing its group. `wide` pieces take
+// two columns; `also` files a piece under a second group's filter.
+const wide = new Set(["visual-omdesigns-hallway", "visual-all-surgeons-day-2025"]);
+const also = { "visual-omdesigns-hallway": "Lettering & identity" };
+const order = ["visual-omdesigns-hallway", "visual-breakfast-lettering", "visual-facades", "visual-paneled-room", "visual-zeta-omicron", "visual-all-surgeons-day-2025", "visual-porch-swing"];
+const tones = ["sky", "pink", "peach", "butter", "lavender", "sky", "peach"];
+const archive = visualWork.groups
+  .flatMap(group => group.pieces.map(piece => ({ ...piece, group: group.label })))
+  .sort((a, b) => order.indexOf(a.image) - order.indexOf(b.image))
+  .map((piece, index) => ({ ...piece, tone: tones[index % tones.length] }));
+
+function Caption({ heading: Heading, kind, title, body }) {
   return (
-    <a
-      className="visual-piece__frame"
-      href={src(image)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Enlarge: ${title}`}
-      style={{ backgroundImage: `url(/case-studies/previews/${image}.webp)` }}
-    >
-      <img src={src(image)} alt={`${title}: ${kind.toLowerCase()}`} loading="lazy" decoding="async" />
-      <span>View full size <Icon name="arrow-up-right" size={14} strokeWidth={1.5} /></span>
-    </a>
+    <div className="visual-tile__caption">
+      <p className="visual-tile__kind">{kind}</p>
+      <Heading>{title}</Heading>
+      <p>{body}</p>
+    </div>
   );
 }
 
-function Piece({ piece }) {
+function ProjectTile({ project }) {
   return (
-    <figure className={`visual-piece${piece.wide ? " visual-piece--wide" : ""}`}>
-      {piece.set ? (
-        <div className="visual-piece__set">
-          {piece.set.map(item => <Frame key={item.image} {...item} />)}
-        </div>
-      ) : (
-        <Frame image={piece.image} title={piece.title} kind={piece.kind} />
-      )}
-      <figcaption>
-        <p className="visual-piece__kind">{piece.kind}</p>
-        <h3>{piece.title}</h3>
-        <p>{piece.body}</p>
-        <dl>
-          <div><dt>My role</dt><dd>{piece.role}</dd></div>
-        </dl>
-        {piece.credit && <p className="visual-piece__credit">{piece.credit}</p>}
-      </figcaption>
+    <Link className={`visual-tile${project.feature ? " visual-tile--feature" : ""} visual-tile--${project.slug}`} to={`/${project.slug}`} style={toneFor(project.slug)}>
+      <span className="visual-tile__art" style={preview(project.image)}>
+        <img src={src(project.image)} alt={project.alt} decoding="async" fetchPriority={project.feature ? "high" : "auto"} />
+      </span>
+      <Caption heading="h2" {...project} />
+      <span className="visual-tile__more"><span>See the case study</span><Icon name="arrow-right" size={18} /></span>
+    </Link>
+  );
+}
+
+function ArchiveTile({ piece, quiet }) {
+  const pictures = piece.set || [piece];
+  return (
+    <figure className={`visual-tile${wide.has(piece.image) ? " visual-tile--wide" : ""}${piece.set ? " visual-tile--set" : ""}${quiet ? " is-quiet" : ""}`} style={cardTones[piece.tone]}>
+      <div className="visual-tile__pictures">
+        {pictures.map(({ image, title, kind }) => (
+          <a key={image} className="visual-tile__art" href={src(image)} target="_blank" rel="noopener noreferrer" aria-label={`View full size: ${title}`} style={preview(image)}>
+            <img src={src(image)} alt={`${title}: ${kind.toLowerCase()}`} loading="lazy" decoding="async" />
+            <span className="visual-tile__zoom" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+          </a>
+        ))}
+      </div>
+      <figcaption><Caption heading="h3" {...piece} /></figcaption>
     </figure>
   );
 }
 
 export default function Visual() {
-  const count = visualWork.groups.reduce((n, g) => n + g.pieces.length, 0);
+  const [group, setGroup] = useState(null);
+  const bento = useRef(null);
+  const remember = useGlide(bento);
+  const matches = piece => !group || piece.group === group || also[piece.image] === group;
+  const found = archive.filter(matches);
+
   return (
     <main className="visual-page">
-      <div className="study-bar visual-bar"><BackToPreviousPage /><span>OMDesigns archive / {String(count).padStart(2, "0")} pieces</span></div>
-
+      <p className="visual-back"><Link to="/work"><Icon name="arrow-left" size={18} /><span>All work</span></Link></p>
       <header className="visual-hero">
-        <div className="visual-hero__stack" aria-hidden="true">
-          {["visual-breakfast-lettering", "visual-facades", "sultry-hero"].map(name => <img key={name} src={src(name)} alt="" decoding="async" />)}
-        </div>
-        <p className="visual-kicker">Visual &amp; illustration <b aria-hidden="true">✦</b></p>
         <h1>{visualWork.title}</h1>
-        <p className="visual-hero__summary">{visualWork.summary}</p>
-        <nav className="visual-hero__jump" aria-label="Sections">
-          {visualWork.groups.map((g, i) => (
-            <a key={g.label} href={`#visual-${i + 1}`}><span>{String(i + 1).padStart(2, "0")}</span>{g.label}</a>
-          ))}
-        </nav>
+        <p>{visualWork.summary}</p>
       </header>
 
-      {visualWork.groups.map((group, i) => (
-        <section className="visual-group" id={`visual-${i + 1}`} key={group.label} aria-labelledby={`visual-heading-${i}`}>
-          <div className="visual-group__intro">
-            <p className="visual-kicker">{String(i + 1).padStart(2, "0")} / {group.label} <b aria-hidden="true">✦</b></p>
-            <h2 id={`visual-heading-${i}`}>{group.note}</h2>
-          </div>
-          <div className={`visual-grid${group.pieces.length === 1 ? " visual-grid--single" : ""}`}>
-            {group.pieces.map(p => <Piece key={p.image} piece={p} />)}
-          </div>
-        </section>
-      ))}
+      <section className="visual-bento visual-bento--projects" aria-label="Brand projects">
+        {visualWork.projects.map(project => <ProjectTile key={project.slug} project={project} />)}
+      </section>
+
+      <section className="visual-archive" aria-labelledby="visual-archive-title">
+        <div className="visual-archive__head">
+          <h2 id="visual-archive-title">The OMDesigns archive</h2>
+          <TagFilter
+            label="Filter the archive"
+            tags={visualWork.groups.map(({ label }) => label)}
+            active={group}
+            onChange={next => { remember(); setGroup(next); }}
+            summary={group ? `${found.length} pieces in ${group}, shown first.` : ""}
+          />
+        </div>
+        <div className="visual-bento" ref={bento}>
+          {[...found, ...archive.filter(piece => !matches(piece))].map(piece => (
+            <ArchiveTile key={piece.image} piece={piece} quiet={!matches(piece)} />
+          ))}
+        </div>
+      </section>
 
       <section className="visual-outro" aria-labelledby="visual-outro-heading">
-        <p className="visual-kicker">What carries over <b aria-hidden="true">✦</b></p>
-        <h2 id="visual-outro-heading">
-          The same instincts run through the product work: hierarchy, restraint, and one idea you can read at a glance.
-        </h2>
-        <div className="visual-outro__links">
-          <Link to="/wedding-identity"><span>Case study 06</span><strong>Wedding Identity &amp; Guest Experience <Icon name="arrow-right" size={20} strokeWidth={1.5} /></strong></Link>
-          <Link to="/sultry-tips"><span>Case study 08</span><strong>Sultry Tips Brand Identity &amp; Custom Lettering <Icon name="arrow-right" size={20} strokeWidth={1.5} /></strong></Link>
-          <Link to="/studio"><span>Work with me</span><strong>Omoniyi Studio <Icon name="arrow-right" size={20} strokeWidth={1.5} /></strong></Link>
-        </div>
+        <h2 id="visual-outro-heading">The same instincts run through the product work: hierarchy, restraint, and one idea you can read at a glance.</h2>
+        <PenLink to="/studio">work with me at Omoniyi Studio</PenLink>
       </section>
     </main>
   );

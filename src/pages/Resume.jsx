@@ -1,10 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { contact, resumes } from "../data/resume";
 import { trackEvent } from "../lib/analytics";
+import "../components/shared/tag/tag.css";
 import "./resume.css";
 import PenMark from "../components/shared/pen-mark/PenMark";
 import Button from "../components/shared/button/Button";
+
+// The browser never says whether a copy was saved, so neither does this.
+const printNotes = {
+  idle: "",
+  open: "Choose “Save as PDF” in the print window.",
+  closed: "That’s the print window closed. Open it again any time.",
+};
 
 function Linked({ text, link }) {
   if (!link) return text;
@@ -21,26 +29,35 @@ function Linked({ text, link }) {
 
 export default function Resume({ variant = "product" }) {
   const r = resumes[variant];
+  const [printing, setPrinting] = useState("idle");
 
   useEffect(() => {
     trackEvent("resume_view", { resume_variant: variant });
   }, [variant]);
 
+  useEffect(() => {
+    const done = () => setPrinting(now => (now === "open" ? "closed" : now));
+    window.addEventListener("afterprint", done);
+    return () => window.removeEventListener("afterprint", done);
+  }, []);
+
   const print = () => {
     trackEvent("resume_print", { resume_variant: variant });
-    window.print();
+    setPrinting("open");
+    // let the button and note update before the print window takes over
+    setTimeout(() => window.print(), 80);
   };
 
   return (
     <main className="resume-page" aria-labelledby="resume-name">
       <div className="resume-toolbar" role="group" aria-label="Choose a résumé">
-        <span className="resume-toolbar__label">hiring for:<PenMark variant="circle" color="#80558c" /></span>
+        <span className="resume-toolbar__label">hiring for:<PenMark variant="circle" color="var(--color-plum-700)" /></span>
         <div className="resume-toolbar__options">
           {Object.entries(resumes).map(([key, value]) => (
             <Link
               key={key}
               to={value.path}
-              className={`resume-toolbar__pill${key === variant ? " is-active" : ""}`}
+              className={`tag resume-toolbar__pill${key === variant ? " is-active" : ""}`}
               aria-current={key === variant ? "page" : undefined}
             >
               {value.tab}
@@ -48,8 +65,9 @@ export default function Resume({ variant = "product" }) {
           ))}
         </div>
         <Button appearance="portfolio" className="resume-toolbar__print" icon="professional" onClick={print}>
-          Save as PDF
+          {printing === "open" ? "Opening…" : "Save as PDF"}
         </Button>
+        <p className="resume-toolbar__note" role="status">{printNotes[printing]}</p>
       </div>
 
       <article className="resume-sheet">

@@ -7,10 +7,21 @@ export const visualWork = {
   title: 'Drawn by hand, built for a brief.',
   summary:
     'Before product design had a name on my résumé, it was OMDesigns: illustration, hand lettering, and graphics for events and brands. That practice grew into Omoniyi Studio. These pieces show the visual side of the same designer: building a scene, setting type, and making a layout carry a mood.',
+  // Brand projects with a full case study. These lead the page.
+  projects: [
+    { slug: 'sultry-tips', image: 'sultry-hero', feature: true, kind: 'Logo & custom lettering', title: 'Sultry Tips',
+      body: 'A mark for a Carrollton nail artist who ruled out brushes, drills, and paint. Hand-drawn letters inflated in Illustrator read as fresh polish instead. Still her logo two years on.',
+      alt: 'Glossy red three-dimensional lettering that reads Sultry Tips.' },
+    { slug: 'wedding-identity', image: 'wedding-emblem-cream', kind: 'Illustration & identity', title: 'Wedding identity',
+      body: 'An original emblem, keepsakes, and décor for a wedding weekend that brings together Black American and Armenian heritage.',
+      alt: 'A red pomegranate emblem drawn inside an arch.' },
+    { slug: 'portfolio-ecosystem', image: 'portfolio-hiring', kind: 'Brand architecture', title: 'The Stardust System',
+      body: 'A portfolio, a design studio, and a UI kit practice with distinct identities and shared foundations.',
+      alt: 'The homepage of this portfolio.' },
+  ],
   groups: [
     {
       label: 'Scenes',
-      note: 'Original illustration. Perspective, texture, and mood built from nothing.',
       pieces: [
         piece('visual-facades', 'Façades', 'Original illustration', 'Illustration',
           'Three buildings pressed into one frame, each window a glimpse of a different interior: a pendant lamp, a still-life on the wall, a gallery wall through a round window. Watercolor wash keeps the linework soft.'),
@@ -24,17 +35,13 @@ export const visualWork = {
     },
     {
       label: 'Lettering & identity',
-      note: 'Letterforms carrying the idea, from a client mark to a hidden message.',
       pieces: [
-        piece('sultry-hero', 'Sultry Tips', 'Logo & custom lettering', 'Logo design & lettering',
-          'A mark for a Carrollton nail artist who ruled out brushes, drills, and paint. Hand-drawn letters inflated in Illustrator read as fresh polish instead. Still her logo two years on.'),
         piece('visual-breakfast-lettering', 'The most important part of the day', 'Illustration & hand lettering', 'Illustration & lettering',
           'A social piece for OMDesigns. Four lettering styles share one headline, and the message is hidden in the cereal bowl and the coffee.'),
       ],
     },
     {
       label: 'Event graphics',
-      note: 'Graphics for a chapter milestone and a conference series.',
       pieces: [
         piece('visual-zeta-omicron', 'Zeta Omicron, 45 years', 'Anniversary graphic', 'Graphic design',
           'My own chapter, and the kind of work where I learned design: in college, making graphics for my sisters’ events. Pink and green, archival photography, and ribbon lettering carrying the three words the anniversary stood for.'),

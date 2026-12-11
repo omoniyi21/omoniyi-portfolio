@@ -12,11 +12,8 @@ import Podcast from "../../assets/images/personal-effects-refined/podcast-paper-
 import Playlist from "../../assets/images/personal-effects-refined/playlist-paper-v3-trim.webp";
 import { Icon } from "../shared/icons/Icon";
 
-// The same photographed desk artifacts used in Personal Effects on the
-// homepage, one at a time — each item's rotation/contentRotation/inset
-// values are carried over from personal-effects.css so the overlay text
-// still lands on the same blank area of each photo, just scaled up for a
-// single, larger, standalone slide instead of a small collage slot.
+// Photographed desk artifacts, one at a time — each with the rotation and inset that land
+// its words on the blank part of the photo.
 const artifacts = [
   { key: "reading", src: ReadingPaper, rotation: -3, contentRotation: 3, inset: "29% 14% 14% 18%", eyebrow: "Currently reading", title: "The Artist’s Way", detail: "Julia Cameron" },
   { key: "watching", src: WatchingPaper, rotation: 0, contentRotation: 0, inset: "18% 9% 10% 9%", eyebrow: "Currently watching", title: "FROM + Furious", detail: "On MGM+ and Hulu" },
@@ -43,9 +40,7 @@ export default function CurrentFavoritesSlider() {
   return (
     <section className="favorites-slider" aria-labelledby="favorites-slider-title">
       <div className="favorites-slider__intro">
-        <p id="favorites-slider-title" className="favorites-slider__eyebrow">
-          <span>What’s On My Mind</span>
-        </p>
+        <h2 id="favorites-slider-title" className="favorites-slider__title">what’s on my mind?</h2>
         <span className="favorites-slider__count">
           {String(index + 1).padStart(2, "0")} / {String(artifacts.length).padStart(2, "0")}
         </span>
