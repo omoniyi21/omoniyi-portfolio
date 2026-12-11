@@ -13,8 +13,7 @@ import { isMotionReduced, onMotionPreferenceChange } from "./motionPreference";
 const SECTIONS = {
   ".vouched": ":scope > *",
   ".syw": ":scope > *",
-  ".personal-effects": ":scope > *",
-  ".observations-notebook": ":scope > *",
+  ".effects": ":scope > *",
   ".write-me": ":scope > *",
 };
 

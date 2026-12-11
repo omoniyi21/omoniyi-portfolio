@@ -2,11 +2,11 @@ import { useRef } from "react";
 import useSectionReveal from "../lib/useSectionReveal";
 import "../lib/reveal.css";
 
-import ObservationsNotebook from "../components/observations/ObservationsNotebook";
-import PersonalEffects from "../components/personal-effects/PersonalEffects";
 import Hero from "../components/hero/Hero";
 import ShowYourWork from "../components/show-your-work/ShowYourWork";
 import VouchedFor from "../components/vouched-for/VouchedFor";
+import LatestObservations from "../components/personal-effects/LatestObservations";
+import OnMyMind from "../components/personal-effects/OnMyMind";
 import WriteMe from "../components/contact/WriteMe";
 import LaunchKitPopup from "../components/popup/LaunchKitPopup";
 import { usePersona } from "../lib/personaContext";
@@ -31,10 +31,9 @@ function Home() {
         </div>
         <ShowYourWork />
         <VouchedFor />
-      <PersonalEffects>
-      </PersonalEffects>
-      <ObservationsNotebook />
-      <WriteMe />
+        <LatestObservations />
+        <OnMyMind />
+        <WriteMe />
       </div>
       {/* Someone hiring never sees the LaunchKit popup. */}
       <LaunchKitPopup enabled={persona === "building"} />

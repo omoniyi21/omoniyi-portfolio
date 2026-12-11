@@ -80,9 +80,7 @@
     font-size: clamp(16px, .57vw, 22px);
   }
 
-  body::before,
-  .personal-effects__spread::before,
-  .contact-form::before {
+  body::before {
     background-size: 1.125rem 1.125rem;
   }
 }

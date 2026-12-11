@@ -373,6 +373,7 @@ export const commitToTheBitObservation = {
   seoDescription: "Two absurd films, two very different experiences. What Hope and The End of Oak Street reveal about horror, comedy, anti-design, and the art of committing to an idea.",
   cardImage: "/observations/commit-to-the-bit/hope-oak-street-hero.png",
   cardImageAlt: "A blended composition of the families in cars from The End of Oak Street and Hope",
+  cardImageFocus: "20%", // keeps the faces in a wide crop
   cardImageWidth: 2000, cardImageHeight: 2127,
   blocks,
 };

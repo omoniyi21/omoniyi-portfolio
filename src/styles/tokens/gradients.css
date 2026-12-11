@@ -48,6 +48,16 @@
         color-mix(in srgb, var(--color-lavender-200) 62%, transparent),
         color-mix(in srgb, var(--color-pink-100) 62%, transparent)
     );
+    /* The Figma glass card: a pink glow from the top. Contact and About. */
+    --glass-card:
+        radial-gradient(
+            95% 115% at 51% 14%,
+            rgb(255 255 255 / 16%) 0%,
+            rgb(255 243 247 / 16%) 21%,
+            rgb(255 229 237 / 40%) 66%,
+            rgb(254 205 222 / 28%) 100%
+        ),
+        linear-gradient(rgb(255 255 255 / 10%) 0 0);
     --glass-edge: rgb(255 255 255 / 60%);
     --glass-blur: blur(12px);
 
