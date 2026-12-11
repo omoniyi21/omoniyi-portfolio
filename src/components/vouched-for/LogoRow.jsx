@@ -81,6 +81,8 @@ export default function LogoRow({ interactive = true }) {
     const right = mark.right - bounds.left + CARD_GAP;
     const fitsRight = right + width <= bounds.width - CARD_GAP;
     const left = fitsRight ? right : mark.left - bounds.left - CARD_GAP - width;
+    // no room on either side: it drops below, so the logo stays in view
+    card.style.top = fitsRight || left >= CARD_GAP ? "" : `${mark.bottom - bounds.top + 8}px`;
     card.style.left = `${Math.max(CARD_GAP, Math.min(left, bounds.width - width - CARD_GAP))}px`;
     openerRef.current = tile;
     setSide(fitsRight ? "right" : "left");
