@@ -13,4 +13,5 @@ export const organizations = [
   { id: "athletico", name: "Athletico", logo: "/studio-logos/athletico.webp", size: [50, 26] },
   { id: "usda", name: "USDA", logo: "/studio-logos/usda-clear.svg", size: [46, 32] },
   { id: "sultry", name: "Sultry Tips", logo: "/studio-logos/sultry-tips-clear.webp", size: [60, 36] },
+  { id: "aevum", name: "Aevum", logo: "/studio-logos/aevum.webp", size: [50, 29] },
 ];
