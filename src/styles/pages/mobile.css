@@ -1,5 +1,5 @@
 /* Phone-first finishing pass: preserve the editorial system without shrinking it into a collage. */
-.mobile-menu-icon, .mobile-close-icon, .personal-effects__mobile-card { display: none; }
+.personal-effects__mobile-card { display: none; }
 
 @media (max-width: 600px) {
   html { overflow-x: hidden; }
@@ -7,41 +7,13 @@
   .section, .container { min-width: 0; }
 
   /* Navigation is deliberately simple on a phone: one clear trigger, one readable menu. */
-  .site-header { right: 1rem; top: 1rem; }
-  .header-stardust, .site-brand__mark, .site-brand__wordmark, .menu-icon { display: none; }
-  .site-brand, .site-brand:hover, .site-header:focus-within .site-brand {
-    align-items: center; background: var(--glass-90); border-radius: var(--radius-xl); height: 48px;
-    justify-content: center; padding: 0; width: 48px;
-  }
-  .mobile-menu-icon { display: block; color: var(--text-primary); }
-  .site-header.is-open {
-    background: var(--glass-90); border-radius: var(--radius-xl); box-sizing: border-box;
-    padding: var(--space-2); width: min(18.5rem, calc(100vw - 2rem));
-  }
-  .site-header.is-open .site-brand { height: 44px; justify-content:flex-end; width:100%; }
-  .site-header.is-open .mobile-menu-icon { display:none; }
-  .site-header.is-open .mobile-close-icon { display:block; color:var(--text-primary); }
-  .site-header.is-open .header-menu { gap: 0; margin: var(--space-1) 0 0; padding: var(--space-1) 0 0; }
-  .site-header.is-open .header-menu a { border-top: 1px solid rgb(34 30 44 / 9%); font-size: var(--text-body-sm); padding: var(--space-3) var(--space-2); }
 
-  .hero, .hero-projects, .write-me, .personal-effects { min-width: 0; }
-  .hero-projects__scroll-guide { display:none; }
-  .hero-projects__rail { grid-auto-columns: minmax(17rem, 82vw); margin-left: -1.25rem; padding-left: var(--space-5); width:100vw; }
-  .hero-project { min-height: 13rem; padding: var(--space-5); }
-  .hero-project__client { font-size:var(--text-h4); }
-  .hero-project__description { font-size:var(--text-caption); }
+  .hero, .write-me, .personal-effects { min-width: 0; }
 
   .write-me { gap: var(--space-10); margin: 0; padding: 4.5rem var(--space-5) var(--space-10); width: 100%; }
   .write-me__intro > p { font-size: var(--text-body-sm); }
   .write-me__links { margin-top: var(--space-8); }
   .contact-form__masthead-note { font-size: var(--text-caption); }
-
-  .project-case { overflow:hidden; }
-  .project-case__hero, .project-case__story, .project-case__system, .project-case__chapter { padding-left:var(--space-5); padding-right:var(--space-5); }
-  .project-case h1 { font-size: clamp(3rem, 14vw, 4.5rem); }
-  .project-case h2 { font-size: clamp(2.35rem, 11vw, 3.6rem); }
-  .project-case__hero-grid, .project-case__story > div, .project-case__system, .project-case__outcome > div { gap: var(--space-8); }
-  .project-case__facts, .project-case__evidence, .project-case__learn-grid, .project-case__decision-grid { grid-template-columns: 1fr; }
 
   .about-page, .observations-page { padding-left:var(--space-5); padding-right:var(--space-5); }
 }

@@ -1,0 +1,18 @@
+/* Tag: an outlined lavender pill. Never filled. Filter tags are the same
+   shape as a <button>; only the pressed one takes the lavender wash. */
+.tag {
+  align-items: center;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  color: var(--color-lavender-700);
+  display: inline-flex;
+  font: var(--font-bold) var(--text-micro)/1 var(--font-family-body);
+  letter-spacing: .06em;
+  margin: 0;
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  text-transform: uppercase;
+}
+.tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.tag-list li { margin: 0; }

@@ -5,6 +5,7 @@ import { Icon } from "../shared/icons/Icon";
 import FullRecord from "./FullRecord";
 import PrototypeEmbed from "./PrototypeEmbed";
 import "../../pages/project-case-study.css";
+import "../shared/tag/tag.css";
 import "./case-study-template.css";
 
 // The query keeps browsers from showing an older, unblurred copy.
@@ -115,7 +116,7 @@ export default function CaseStudyTemplate({ study }) {
 
       <header className="casefile__hero">
         <div>
-          <ul className="casefile__tags">{study.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <ul className="tag-list casefile__tags">{study.tags.map(tag => <li className="tag" key={tag}>{tag}</li>)}</ul>
           <p className="casefile__context">{study.context}</p>
           <h1>{study.title}</h1>
           <p className="casefile__summary">{study.summary}</p>

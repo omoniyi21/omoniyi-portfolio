@@ -1,6 +1,6 @@
 /* Icon button: a control with only an icon (carousel, postcard and panel
    arrows). 44px circle on paper, Soft: flat, no shadow. The arrow glides
-   2px toward its direction on hover and returns on press. At the end of a
+   toward its direction on hover and returns on press. At the end of a
    list the button stays visible and goes disabled (disabled or
    aria-disabled) instead of disappearing. Always give it an aria-label. */
 

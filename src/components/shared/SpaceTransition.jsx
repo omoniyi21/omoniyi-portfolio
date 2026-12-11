@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { isMotionReduced, onMotionPreferenceChange } from "../../lib/motionPreference";
 import { SpaceTransitionContext, useSpaceTransition } from "./spaceTransitionContext";
 import { StudioMark, UIMark } from "./BrandMarks";
+import { Icon } from "./icons/Icon";
 import StudioEye from "./StudioEye";
 import AliHello from "../uikit/AliHello";
 import stardust from "../../assets/branding/celestial/stardust-asteroid.webp";
@@ -21,7 +22,7 @@ function DestinationCard({ tone }) {
     <div className="space-curtain__stage">
       <div className={`space-curtain__character space-curtain__character--${tone}`}>
         {tone === "portfolio" ? <img src={stardust} width="160" height="160" alt="" /> :
-          tone === "ui" ? <><AliHello /><span className="space-curtain__spark space-curtain__spark--one">✦</span><span className="space-curtain__spark space-curtain__spark--two">✦</span></> :
+          tone === "ui" ? <><AliHello /><span className="space-curtain__spark space-curtain__spark--one"><Icon name="star" size={22} /></span><span className="space-curtain__spark space-curtain__spark--two"><Icon name="star" size={14} /></span></> :
             <StudioEye size={104} className="space-curtain__dio" />}
       </div>
       {tone === "studio" ? <StudioMark variant="bare" /> : (
@@ -30,7 +31,7 @@ function DestinationCard({ tone }) {
             {tone === "ui" ? <UIMark variant="bare" /> : <div className="space-curtain__portfolio-mark">
               <img src={wordPro} width="139" height="36" alt="" />
               <span className="space-curtain__alimi"><img src={alimi} width="49" height="36" alt="" />
-                <svg viewBox="0 0 49 36" fill="none"><path pathLength="1" d="M0.500152 28.1459C7.94244 24.6746 27.5185 21.103 46.0749 21.7279" stroke="#7569e3" strokeLinecap="round" /></svg>
+                <svg viewBox="0 0 49 36" fill="none"><path pathLength="1" d="M0.500152 28.1459C7.94244 24.6746 27.5185 21.103 46.0749 21.7279" stroke="var(--color-lavender-500)" strokeLinecap="round" /></svg>
               </span>
             </div>}
           </div>

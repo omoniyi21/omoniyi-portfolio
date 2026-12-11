@@ -4,7 +4,6 @@ import VouchedFor from "../vouched-for/VouchedFor";
 import useMediaQuery from "../../lib/useMediaQuery";
 import HeroPhone from "./HeroPhone";
 import { LandscapePostcard, PortraitPostcard } from "./Postcards";
-import "../../styles/pages/hero-journal.css";
 import "../shared/button/icon-button.css";
 import "./hero.css";
 

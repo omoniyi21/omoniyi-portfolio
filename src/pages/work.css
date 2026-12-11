@@ -93,19 +93,6 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
   gap: var(--space-4);
   justify-content: space-between;
 }
-/* Tag: outlined pill */
-.work-card__tag {
-  align-items: center;
-  background: var(--color-butter-50);
-  border: 1px solid var(--color-ink-900);
-  border-radius: var(--radius-pill);
-  display: inline-flex;
-  font: var(--font-bold) var(--text-micro)/1 var(--font-family-body);
-  letter-spacing: .06em;
-  min-height: 2rem;
-  padding: 0 var(--space-3);
-  text-transform: uppercase;
-}
 .work-card__title {
   font: var(--font-medium) var(--text-h4)/1.1 var(--font-family-display);
   letter-spacing: -.01em;
@@ -141,7 +128,7 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
 .work-card__mat {
   background: var(--color-white);
   border: 1px solid var(--card-line);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sheet);
   flex: 1 1 0;
   margin-inline: calc(var(--space-3) * -1);
@@ -153,7 +140,7 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
 .work-card__mat img {
   background-position: left top;
   background-size: cover;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-radius: 2px 2px 0 0;
   height: calc(100% - var(--space-3));
   inset: var(--space-3) var(--space-3) 0;
   object-fit: cover;

@@ -1,0 +1,11 @@
+/* Homepage frame */
+.home-journal { padding-top:3.5rem; }
+.home-journal > .container { width:calc(100% - 11.4%); max-width:1500px; margin-inline:auto; }
+.home-journal__opening { position:relative; width:100%; min-width:0; }
+@media(max-width:980px) {
+ .home-journal > .container { width:calc(100% - 4rem); }
+}
+@media(max-width:600px) {
+ .home-journal { padding-top:var(--space-10); }
+ .home-journal > .container { width:calc(100% - 3rem); }
+}

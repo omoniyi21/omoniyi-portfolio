@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { morphToCaseStudy } from '../lib/caseStudyTransition';
 import { cardTones } from '../data/cardTints';
+import '../components/shared/tag/tag.css';
 import './work.css';
 import { Icon } from "../components/shared/icons/Icon";
 
@@ -90,7 +91,7 @@ function WorkCard({ card, heading: Heading, priority = false }) {
     >
       <div className="work-card__head">
         <div>
-          <span className="work-card__tag">{card.tag}</span>
+          <span className="tag">{card.tag}</span>
           <Heading className="work-card__title">{holdDot(card.title)}</Heading>
           <p className="work-card__dates">{card.dates}</p>
         </div>

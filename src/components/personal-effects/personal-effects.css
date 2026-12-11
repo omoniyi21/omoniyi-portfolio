@@ -205,12 +205,11 @@
   .personal-effects__mobile-card { margin-top: var(--space-6); }
   .personal-effects__spread { min-height: 56rem; }
   .personal-effects__masthead { inset: 1rem; font-size: .54rem; }
-  .effect-paper__eyebrow { font-size: .4rem; }
-  .effect-paper--reading { height: 16.5rem; left: 5%; top: 12%; width: 44%; }.effect-paper--reading .effect-paper__content { padding: 3.55rem 16% 12%; }.effect-paper--reading h3 { font-size: var(--text-body-sm); margin: var(--space-4) 0 var(--space-2); }.effect-paper__author { font-size: var(--text-micro); }.effect-paper__leaf { bottom: 1.1rem; font-size: 3.4rem; right: .95rem; }
-  .effect-paper--watching { height: 14.5rem; left: 38%; top: 32%; width: 57%; }.effect-paper--watching .effect-paper__content { padding: var(--space-6) 8.5% var(--space-4); }.watching-sheet { margin-top: var(--space-2); }.watching-sheet section { min-height: 8.8rem; padding: .1rem var(--space-2); }.watching-sheet h3 { font-size: var(--text-caption); margin: 0 0 var(--space-1); }.watching-sheet section > span { font-size: .51rem; }.watching-sheet section > p { font-size: .41rem; line-height: 1.43; margin: var(--space-2) 0 var(--space-2); }.watching-sheet b { font-size: .54rem; }.watching-sheet__note { bottom: .7rem; font-size: var(--text-micro); right: .85rem; }
-  .effect-paper--movie { height: 12rem; left: 8%; top: 57%; width: 48%; }.effect-paper--movie .effect-paper__content { padding: var(--space-6) 13% 12%; }.effect-paper--movie h3 { font-size: var(--text-body-sm); margin: var(--space-2) 0 var(--space-2); }.effect-paper--movie .effect-paper__content > p:not(.effect-paper__eyebrow):not(.movie-ticket__date) { font-size: .38rem; line-height: 1.35; }.movie-ticket__date { font-size: .34rem; left: .65rem; top: 3.3rem; }.movie-ticket__stub { bottom: 1rem; font-size: .25rem; }
-  .effect-paper--thought { height: 8rem; left: 49%; top: 68%; width: 42%; }.effect-paper--thought .effect-paper__content { padding: var(--space-8) 15% 12%; }.thought-note { font-size: var(--text-body-sm); margin-top: var(--space-3); }
-  .effect-paper--ritual { height: 12rem; left: 7%; top: 76%; width: 47%; }.effect-paper--ritual .effect-paper__content { padding: var(--space-8) 17% 12%; }.ritual-note { font-size: var(--text-micro); margin-top: var(--space-2); }.ritual-note--then { bottom: 1.25rem; font-size: var(--text-micro); }
+  .effect-paper--reading { height: 16.5rem; left: 5%; top: 12%; width: 44%; }.effect-paper--reading .effect-paper__content { padding: 3.55rem 16% 12%; }.effect-paper--reading h3 { font-size: var(--text-body-sm); margin: var(--space-4) 0 var(--space-2); }
+  .effect-paper--watching { height: 14.5rem; left: 38%; top: 32%; width: 57%; }.effect-paper--watching .effect-paper__content { padding: var(--space-6) 8.5% var(--space-4); }
+  .effect-paper--movie { height: 12rem; left: 8%; top: 57%; width: 48%; }.effect-paper--movie .effect-paper__content { padding: var(--space-6) 13% 12%; }.effect-paper--movie h3 { font-size: var(--text-body-sm); margin: var(--space-2) 0 var(--space-2); }.effect-paper--movie .effect-paper__content > p:not(.effect-paper__eyebrow):not(.movie-ticket__date) { font-size: .38rem; line-height: 1.35; }
+  .effect-paper--thought { height: 8rem; left: 49%; top: 68%; width: 42%; }.effect-paper--thought .effect-paper__content { padding: var(--space-8) 15% 12%; }
+  .effect-paper--ritual { height: 12rem; left: 7%; top: 76%; width: 47%; }.effect-paper--ritual .effect-paper__content { padding: var(--space-8) 17% 12%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
