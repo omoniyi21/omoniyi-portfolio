@@ -72,12 +72,6 @@
         border-left: 2px dashed var(--glass-40);
     }
 
-    .lk-popup__stub-spark {
-        font-size: .95rem;
-        color: var(--color-white);
-        opacity: .9;
-    }
-
     .lk-popup__stub-text {
         font-family: var(--font-family-display);
         font-size: .7rem;
@@ -120,7 +114,7 @@
     font-weight: var(--font-medium);
     letter-spacing: .16em;
     text-transform: uppercase;
-    color: var(--color-lavender-500);
+    color: var(--color-lavender-700);
 }
 
 .lk-popup__body h2 {
@@ -197,7 +191,7 @@
 
 .lk-popup__link {
     display: inline-flex;
-    color: var(--color-lavender-500);
+    color: var(--color-lavender-700);
     font-weight: var(--font-medium);
     text-decoration: none;
     border-bottom: 1px solid rgb(117 105 227 / 45%);

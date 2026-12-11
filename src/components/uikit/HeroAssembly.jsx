@@ -122,7 +122,7 @@ export default function HeroAssembly({ theme = "light", children }) {
   return (
     <div ref={shell} className="oui-shell" data-phase={phase}>
       <div className="oui-shell-bar" aria-hidden="true" {...piece(200, "0, -10px")}>
-        <span className="oui-shell-brand">✦ LaunchKit</span>
+        <span className="oui-shell-brand">LaunchKit</span>
         <span className="oui-shell-tabs"><span className="is-active">Overview</span><span>Components</span><span>Pro</span></span>
         <span className="oui-shell-end"><span className="oui-badge">＋ Create</span><span className="oui-shell-avatar">O</span></span>
       </div>

@@ -253,7 +253,7 @@ function Practice() {
             what to do next.
           </p>
           <Link to="/studio/about" className="studio-text-link">
-            Read the manifesto <Icon name="arrow-right" size={14} strokeWidth={1.5} />
+            Read the manifesto <Icon name="arrow-right" size={14} />
           </Link>
         </div>
         <ul className="studio-practice__list">
@@ -286,7 +286,7 @@ function WhatICheck() {
             a lot.
           </p>
           <Link to={ADMISSION_PAGE} className="studio-text-link">
-            What Admission includes <Icon name="arrow-right" size={14} strokeWidth={1.5} />
+            What Admission includes <Icon name="arrow-right" size={14} />
           </Link>
         </div>
         <ol className="studio-check__grid">
@@ -325,7 +325,7 @@ function ProductTeams() {
             <li className="studio-team__terms">{FRACTIONAL.terms}</li>
           </ul>
           <Link to={FRACTIONAL_HREF} className="studio-tier__cta">
-            Let’s talk about it <Icon name="arrow-right" size={15} strokeWidth={1.5} />
+            Let’s talk about it <Icon name="arrow-right" size={15} />
           </Link>
         </article>
       </div>
@@ -368,7 +368,7 @@ function Production() {
           <footer className="studio-tier__footer">
             <span>Delivered: <strong>{ADMISSION.timeline.toLowerCase()}</strong></span>
             <Link to={ADMISSION_PAGE} className="studio-tier__cta">
-              What I check <Icon name="arrow-right" size={15} strokeWidth={1.5} />
+              What I check <Icon name="arrow-right" size={15} />
             </Link>
           </footer>
         </div>
@@ -553,17 +553,17 @@ function SelectedWork() {
           <h2>Real businesses.<br />Real results.</h2>
           <p>A few examples of how thoughtful design creates measurable impact.</p>
           <Link to="/work" className="studio-text-link">
-            View Case Studies <Icon name="arrow-right" size={14} strokeWidth={1.5} />
+            View Case Studies <Icon name="arrow-right" size={14} />
           </Link>
           <Link to="/visual" className="studio-text-link">
-            Visual &amp; Illustration <Icon name="arrow-right" size={14} strokeWidth={1.5} />
+            Visual &amp; Illustration <Icon name="arrow-right" size={14} />
           </Link>
           <div className="studio-work__controls">
             <button type="button" onClick={() => setIndex(current - 1)} disabled={current === 0} aria-label="Previous project">
-              <Icon name="arrow-left" size={16} strokeWidth={1.5} />
+              <Icon name="arrow-left" size={16} />
             </button>
             <button type="button" onClick={() => setIndex(current + 1)} disabled={current >= maxIndex} aria-label="Next project">
-              <Icon name="arrow-right" size={16} strokeWidth={1.5} />
+              <Icon name="arrow-right" size={16} />
             </button>
           </div>
         </div>
@@ -596,10 +596,10 @@ function Testimonial() {
           {total > 1 && (
             <div className="studio-quote__controls">
               <button type="button" onClick={() => go(-1)} aria-label="Previous recommendation">
-                <Icon name="arrow-left" size={16} strokeWidth={1.5} />
+                <Icon name="arrow-left" size={16} />
               </button>
               <button type="button" onClick={() => go(1)} aria-label="Next recommendation">
-                <Icon name="arrow-right" size={16} strokeWidth={1.5} />
+                <Icon name="arrow-right" size={16} />
               </button>
             </div>
           )}
@@ -635,7 +635,7 @@ function Elsewhere() {
             high-quality products, faster. It’s free.
           </p>
           <Link className="studio-text-link" to="/uikit">
-            Explore LaunchKit <Icon name="arrow-right" size={14} strokeWidth={1.5} />
+            Explore LaunchKit <Icon name="arrow-right" size={14} />
           </Link>
         </div>
 
@@ -658,11 +658,11 @@ function Elsewhere() {
             <div className="studio-launchkit__components">
               <div className="studio-launchkit__component studio-launchkit__component--button">
                 <p>Button</p>
-                <span className="studio-launchkit__mock-button">Save changes <Icon name="arrow-right" size={14} strokeWidth={1.5} /></span>
+                <span className="studio-launchkit__mock-button">Save changes <Icon name="arrow-right" size={14} /></span>
               </div>
               <div className="studio-launchkit__component studio-launchkit__component--badge">
                 <p>Badge</p>
-                <span className="studio-launchkit__mock-badge">✦ In progress</span>
+                <span className="studio-launchkit__mock-badge">In progress</span>
               </div>
               <div className="studio-launchkit__component studio-launchkit__component--switch">
                 <p>Switch</p>
@@ -725,7 +725,7 @@ function StudioFooter() {
             Start your inquiry
           </Button>
           <Link className="studio-footer__link" to={ADMISSION_PAGE}>
-            See what a diagnosis covers <Icon name="arrow-right" size={15} strokeWidth={1.5} />
+            See what a diagnosis covers <Icon name="arrow-right" size={15} />
           </Link>
         </div>
       </div>

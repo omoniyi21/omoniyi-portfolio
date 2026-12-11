@@ -47,7 +47,7 @@
   padding: clamp(1.5rem, 3.4vw, 3rem);
   position: relative;
 }
-.contact-form__title, .contact-form__masthead { color: var(--text-primary); font: var(--font-medium) var(--text-h3)/1.2 var(--font-family-display); letter-spacing: normal; margin: 0; text-transform: lowercase; }
+.contact-form__title { color: var(--text-primary); font: var(--font-medium) var(--text-h3)/1.2 var(--font-family-display); letter-spacing: normal; margin: 0; text-transform: lowercase; }
 .contact-form__masthead-note { color: var(--color-ink-700); font: var(--font-regular) var(--text-body)/1.5 var(--font-family-body); margin: var(--space-2) 0 0; max-width: 46ch; text-wrap: pretty; }
 
 /* fields are written on a line, not typed in a box */
