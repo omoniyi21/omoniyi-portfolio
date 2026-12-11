@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { toneFor } from "../../data/cardTints";
 import { portfolioStudies } from "../../data/caseStudies";
 import Button from "../shared/button/Button";
 import { Icon } from "../shared/icons/Icon";
@@ -111,7 +112,7 @@ export default function CaseStudyTemplate({ study }) {
   const next = portfolioStudies[(portfolioStudies.indexOf(study) + 1) % portfolioStudies.length];
 
   return (
-    <main className="casefile">
+    <main className="casefile" style={toneFor(study.slug)}>
       <p className="casefile__back"><Link to="/work"><Icon name="arrow-left" size={18} />All work</Link></p>
 
       <header className="casefile__hero">

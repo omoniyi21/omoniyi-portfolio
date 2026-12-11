@@ -146,6 +146,7 @@ a.casefile-evidence__detail:focus-visible { outline-offset: -4px; }
 .casefile .casefile__system--stacked ul { column-gap: var(--space-16); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .casefile__story ul { margin-top: var(--space-4) !important; }
 .casefile :is(.casefile__story, .casefile-record__sheet) li { font-size: var(--text-body-sm); line-height: 1.55; margin: 0; }
+.casefile__differently h3 { text-transform: lowercase; }
 .casefile__differently { border-top: 1px solid var(--study-line); margin-top: var(--space-10); padding-top: var(--space-8); }
 
 /* ---------- the full record: folder tabs over a burned-paper sheet ---------- */
@@ -225,6 +226,13 @@ button.casefile-record__tab[aria-selected="false"]:hover { background: var(--tab
   .casefile__story { padding: var(--space-6); }
   .casefile .study-prototype__frame { aspect-ratio: 4 / 3; }
   .casefile .study-prototype__facade img { object-position: left top; }
+  /* the tab runs the full width and opens its own sheet */
+  .casefile-record__file + .casefile-record__file { margin-top: var(--space-3); }
+  h3.casefile-record__heading { margin: 0; }
+  .casefile .casefile-record__heading .casefile-record__tab { justify-content: space-between; min-height: 3rem; width: 100%; }
+  .casefile .casefile-record__tab[aria-expanded="false"] { border-radius: var(--radius-sm); }
+  .casefile .casefile-record__tab .icon { transition: rotate var(--motion-productive-long) var(--ease-productive); }
+  .casefile .casefile-record__tab[aria-expanded="true"] .icon { rotate: 180deg; }
   .casefile-record__sheet { padding: var(--space-6) var(--space-5); }
   .casefile .casefile-record__sheet ul { columns: 1; }
   .casefile__next { align-items: flex-start; flex-direction: column; margin-top: var(--space-12); }

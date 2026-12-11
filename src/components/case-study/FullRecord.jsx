@@ -1,3 +1,4 @@
+import { Icon } from "../shared/icons/Icon";
 import { useRef, useState, useSyncExternalStore } from "react";
 
 const PHONE = "(max-width: 600px)";
@@ -21,14 +22,20 @@ function Sheet({ note, points }) {
 }
 
 // Everything done on the project, filed by phase. Wider screens show one
-// sheet at a time behind folder tabs; phones and "Open all" lay every sheet
-// out in order, as plain headings and lists.
+// sheet at a time behind folder tabs, and "Open all" lays every sheet out in
+// order. Phones stack the phases with only the first one open.
 export default function FullRecord({ record }) {
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState([0]);
   const [openAll, setOpenAll] = useState(false);
   const phone = useSyncExternalStore(subscribe, isPhone);
   const tabs = useRef([]);
-  const stacked = openAll || phone;
+  const everyOpen = phone ? open.length === record.length : openAll;
+  const toggleAll = () => {
+    setOpen(everyOpen ? [0] : record.map((_, index) => index));
+    setOpenAll(!everyOpen);
+  };
+  const toggle = index => setOpen(now => (now.includes(index) ? now.filter(i => i !== index) : [...now, index]));
 
   const onKeyDown = event => {
     const last = record.length - 1;
@@ -46,14 +53,23 @@ export default function FullRecord({ record }) {
           <h2 id="full-record-heading">The full record</h2>
           <p>Everything I did on this project, filed by phase.</p>
         </div>
-        {phone ? null : (
-          <button type="button" className="casefile-record__toggle" onClick={() => setOpenAll(open => !open)}>
-            {openAll ? "Show one at a time" : "Open all"}
-          </button>
-        )}
+        <button type="button" className="casefile-record__toggle" onClick={toggleAll}>
+          {everyOpen ? "Show one at a time" : "Open all"}
+        </button>
       </header>
 
-      {stacked ? (
+      {phone ? (
+        record.map(({ phase, tone, ...sheet }, index) => (
+          <article className={`casefile-record__file casefile-record__file--${tone}`} key={phase}>
+            <h3 className="casefile-record__heading">
+              <button type="button" className="casefile-record__tab" aria-expanded={open.includes(index)} aria-controls={panelId(phase)} onClick={() => toggle(index)}>
+                {phase}<Icon name="arrow-down" size={18} />
+              </button>
+            </h3>
+            <div className="casefile-record__sheet" id={panelId(phase)} hidden={!open.includes(index)}><Sheet {...sheet} /></div>
+          </article>
+        ))
+      ) : openAll ? (
         record.map(({ phase, tone, ...sheet }) => (
           <article className={`casefile-record__file casefile-record__file--${tone}`} key={phase}>
             <h3 className="casefile-record__tab">{phase}</h3>
