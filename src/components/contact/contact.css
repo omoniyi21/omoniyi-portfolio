@@ -5,7 +5,7 @@
   gap: var(--space-12);
   grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
   isolation: isolate;
-  padding-block: var(--space-10) var(--space-20);
+  padding-block: var(--space-10) var(--space-6);
   position: relative;
   width: 100%;
 }
@@ -88,7 +88,7 @@
   .write-me { gap: var(--space-8); grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .write-me { padding-block: var(--space-8) var(--space-10); }
+  .write-me { padding-block: var(--space-8) var(--space-6); }
   .write-me__stardust { height: 6rem; width: 6rem; }
   .contact-form { padding: var(--space-6) var(--space-5); }
   .contact-form__fields { gap: var(--space-6); grid-template-columns: 1fr; }

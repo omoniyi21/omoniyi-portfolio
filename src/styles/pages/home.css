@@ -1,6 +1,14 @@
-/* The page itself: Figma’s home glow, with the browned edge around it */
-html:has(.home-journal) { background-image:var(--page-gradient-home); }
-html:has(.home-journal) body { box-shadow:var(--page-burn); }
+/* The page itself: Figma’s home glow and browned edge, held to the screen
+   while the paper scrolls over it. A fixed layer, not background-attachment,
+   which iOS ignores; lvh so it doesn’t jump when a phone’s toolbar hides. */
+html:has(.home-journal) { background-image:none; }
+html:has(.home-journal)::before {
+ content:""; position:fixed; inset:0 0 auto; height:100vh; height:100lvh; z-index:-2; pointer-events:none;
+ background:var(--page-gradient-home); box-shadow:var(--page-burn);
+}
+/* the footer follows close behind the note card */
+.home-journal.section { padding-bottom:0; }
+html:has(.home-journal) .site-footer { margin-top:var(--space-8); }
 /* Homepage frame */
 .home-journal { padding-top:3.5rem; }
 .home-journal > .container { width:calc(100% - 11.4%); max-width:1500px; margin-inline:auto; }
