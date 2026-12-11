@@ -19,3 +19,16 @@ export const cardTones = {
   peach: tone("peach-100", "peach-500", fade("peach-700", 16), fade("peach-600", 28), fade("peach-500", 30)),
   butter: tone("butter-100", "butter-500", fade("butter-300", 16), fade("butter-400", 28), fade("butter-500", 30)),
 };
+
+// Each project keeps one tone: its Work page card and the lines on its case study.
+const projectTones = {
+  house: "lavender",
+  "library-of-congress": "pink",
+  "copyright-accounting": "sky",
+  usda: "peach",
+  athletico: "butter",
+  "sultry-tips": "pink",
+  "wedding-identity": "peach",
+  "portfolio-ecosystem": "lavender",
+};
+export const toneFor = slug => cardTones[projectTones[slug] ?? "lavender"];
