@@ -11,13 +11,13 @@
 .vouched__title {
   font: var(--font-regular) var(--text-display-xl)/var(--leading-display) var(--font-family-display);
   letter-spacing: var(--tracking-display);
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-2);
   text-align: center;
 }
 .vouched__intro {
   color: var(--text-secondary);
   font: var(--font-regular) var(--text-body)/var(--leading-body) var(--font-family-body);
-  margin: 0 auto var(--space-4);
+  margin: 0 auto var(--space-5);
   max-width: 46rem;
   padding-inline: var(--space-5);
   text-align: center;
@@ -38,13 +38,13 @@
 .vouched-row__window {
   align-items: center;
   display: flex;
-  height: 18rem;
+  height: 6.5rem;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   overflow: hidden;
 }
 .vouched-row__track {
-  animation: vouched-drift 48s linear infinite;
+  animation: vouched-drift 41s linear infinite;
   display: flex;
   flex: none;
 }
@@ -54,7 +54,7 @@
 @keyframes vouched-drift { to { transform: translateX(calc(-100% / var(--copies))); } }
 
 .vouched-row__set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
-.vouched-row__item { align-items: center; display: flex; margin: 0; padding-right: var(--space-32); }
+.vouched-row__item { align-items: center; display: flex; margin: 0; padding-right: var(--space-16); }
 .vouched-row__item.is-linked { padding-right: 0; }
 .vouched-row__connector { height: 1.1875rem; margin: 0 -.5rem; max-width: none; width: 5.4375rem; }
 .vouched-row__tile { background: none; border: 0; border-radius: 50%; display: block; padding: 0; }
@@ -65,7 +65,7 @@
 .vouched-row__tile--opens:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
 
 /* Motion off: one set, centred, wrapping where it needs to. */
-.vouched-row--still .vouched-row__window { height: auto; -webkit-mask-image: none; mask-image: none; min-height: 18rem; }
+.vouched-row--still .vouched-row__window { height: auto; -webkit-mask-image: none; mask-image: none; min-height: 0; padding-block: var(--space-3); }
 .vouched-row--still .vouched-row__track { animation: none; flex: 1; }
 .vouched-row--still .vouched-row__set { flex: 1; flex-wrap: wrap; gap: var(--space-6) 0; justify-content: center; padding-inline: var(--space-5); }
 .vouched-row--still .vouched-row__item:not(.is-linked) { padding-inline: var(--space-5); }
@@ -91,8 +91,9 @@
   left: 0;
   opacity: 0;
   position: absolute;
-  top: 9rem;
-  transform: translateY(-50%) translateX(-.75rem) scale(.97);
+  /* level with the top of its logo, so it never covers the subtitle */
+  top: .875rem;
+  transform: translateX(-.75rem) scale(.97);
   transition:
     opacity var(--motion-productive-long) var(--ease-productive),
     transform var(--motion-expressive-short) var(--ease-hand-placed),
@@ -101,8 +102,8 @@
   width: min(30.375rem, calc(100% - 2.5rem));
   z-index: var(--z-top);
 }
-.vouched-row__card[data-side="left"] { transform: translateY(-50%) translateX(.75rem) scale(.97); }
-.vouched-row__card.is-open { opacity: 1; transform: translateY(-50%); transition-delay: 0s; visibility: visible; }
+.vouched-row__card[data-side="left"] { transform: translateX(.75rem) scale(.97); }
+.vouched-row__card.is-open { opacity: 1; transform: none; transition-delay: 0s; visibility: visible; }
 .vouched-row__card:focus { outline: none; }
 .vouched-row__card:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 4px; }
 
@@ -136,15 +137,14 @@
 
 @media (max-width: 600px) {
   .vouched { padding-block: var(--space-8); }
-  .vouched__title { margin-bottom: var(--space-4); }
   .vouched-row__window, .vouched-row--still .vouched-row__window { height: auto; min-height: 0; padding-block: var(--space-3); }
-  .vouched-row__item { padding-right: var(--space-12); }
+  .vouched-row__item { padding-right: var(--space-8); }
 }
 
 /* ---------- reduced motion: the card appears in place ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .vouched-row__card { transform: translateY(-50%) !important; }
+  .vouched-row__card { transform: none !important; }
   .vouched-row__tile--opens .vouched-mark { scale: none !important; }
 }
-:root[data-motion="reduce"] .vouched-row__card { transform: translateY(-50%) !important; }
+:root[data-motion="reduce"] .vouched-row__card { transform: none !important; }
 :root[data-motion="reduce"] .vouched-row__tile--opens .vouched-mark { scale: none !important; }
