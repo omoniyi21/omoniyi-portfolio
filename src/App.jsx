@@ -83,6 +83,10 @@ export default function App() {
   const leavesStudioDomain = studioHost && !isStudioPath(pathname);
   const isDeckPage = /^\/skylight\/?$/.test(pathname);
   const hideChrome = isKitPage || isStudioPage || isDeckPage;
+  // The header travels with the reader on the homepage and case studies;
+  // everywhere else it is a masthead at the top of the page.
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const stickyHeader = cleanPath === "/" || CASE_STUDY_PATHS.has(cleanPath) || PROJECT_PATHS.has(cleanPath);
 
   // A link inside the app to a portfolio page, followed on the Studio
   // domain, finishes on the portfolio's own domain.
@@ -118,7 +122,7 @@ export default function App() {
       <PersonaProvider>
       <ScrollManager />
       <PageMetadata />
-      {!hideChrome && <Header />}
+      {!hideChrome && <Header sticky={stickyHeader} />}
 
       <Suspense fallback={<main className="route-loading" aria-busy="true" />}>
       {leavesStudioDomain ? <main className="route-loading" aria-busy="true" /> : <Routes>

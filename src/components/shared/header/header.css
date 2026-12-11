@@ -352,7 +352,8 @@
 .paper-pill.is-corner .paper-pill__menu { order: 2; }
 .paper-pill.is-corner.is-open .site-menu { grid-template-columns: 1fr; margin-right: 0; }
 .paper-pill.is-corner.is-open .reading-toggle { display: none; }
-.paper-pill.is-corner .site-menu__inner {
+.paper-pill.is-corner .site-menu__inner,
+.paper-pill.is-row .site-menu__inner {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -361,9 +362,21 @@
   overflow: hidden;
 }
 .paper-pill.is-corner .site-menu__pages,
-.paper-pill.is-corner .site-menu__spaces { flex-direction: row; flex: none; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
-.paper-pill.is-corner .site-menu a { padding: var(--space-2) var(--space-2); font: var(--font-medium) var(--text-caption) var(--font-family-body); }
-.paper-pill.is-corner .site-menu a:focus-visible { outline-offset: -2px; }
+.paper-pill.is-corner .site-menu__spaces,
+.paper-pill.is-row .site-menu__pages,
+.paper-pill.is-row .site-menu__spaces { flex-direction: row; flex: none; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
+.paper-pill.is-corner .site-menu a,
+.paper-pill.is-row .site-menu a { padding: var(--space-2) var(--space-2); font: var(--font-medium) var(--text-caption) var(--font-family-body); }
+.paper-pill.is-corner .site-menu a:focus-visible,
+.paper-pill.is-row .site-menu a:focus-visible { outline-offset: -2px; }
+
+/* ---------- masthead (every page but the homepage and case studies) ----------
+   The strip is set at the top of the page and scrolls away with it. On wide
+   screens it is long: the menu is always laid out in one row, so there is no
+   seal, and the right end gets the same padding as the left. */
+.paper-pill.is-masthead { position: absolute; }
+.paper-pill.is-row { padding-right: var(--pill-pad); }
+.paper-pill.is-row .site-menu { display: flex; align-self: stretch; }
 
 /* ---------- tablet ---------- */
 @media (max-width: 980px) {
