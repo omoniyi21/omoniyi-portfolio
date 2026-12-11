@@ -1,6 +1,7 @@
 import PenLink from "../shared/paper/PenLink";
 import { Icon } from "../shared/icons/Icon";
 import Stardust from "./Stardust";
+import FolderStack from "./FolderStack";
 import egg from "./art/sketch-egg.svg";
 import round from "./art/sketch-round.svg";
 import squat from "./art/sketch-squat.svg";
@@ -19,8 +20,8 @@ import "./show-your-work.css";
 const ORIGIN_STORY = "https://www.figma.com/design/ZdQgGWYa2JVXtn57IIMShQ/Stardust---Dust---Notebook-%E2%80%94-Theme-History---Foundations";
 
 // The folders at rest. They don't open yet, so the tabs are plain labels,
-// not buttons. Phones show a wide strip of each photo, larger screens a
-// tall slice.
+// not buttons. Wider screens fan them out with a tall slice of each photo;
+// phones stack them as cards with a wide strip (FolderStack).
 const FOLDERS = [
   { id: "discover", label: "Discover", tall: photoTv, strip: stripTv },
   { id: "design", label: "Design", tall: photoFirePit, strip: stripFirePit },
@@ -49,6 +50,17 @@ function DraftSheet() {
         </div>
         <p className="syw-cover__rule">my design mind + taste. AI follows, and I call the shots.</p>
       </div>
+    </div>
+  );
+}
+
+// On phones the draft sheet folds down to a note above the stacked folders.
+function SdNote() {
+  return (
+    <div className="syw-note">
+      <img src={sdFinal} alt="" />
+      <p className="syw-note__title">Stardust, before she was SD</p>
+      <p className="syw-note__rule">my design mind + taste. AI follows, and I call the shots.</p>
     </div>
   );
 }
@@ -82,10 +94,9 @@ export default function ShowYourWork() {
       <div className="syw__stage">
         <DraftSheet />
         {/* the key above already names the four folders */}
-        {FOLDERS.map(({ id, label, tall, strip }) => (
+        {FOLDERS.map(({ id, label, tall }) => (
           <div key={id} className={`syw-folder syw-folder--${id}`} aria-hidden="true">
             <picture className="syw-folder__photo">
-              <source media="(max-width: 600px)" srcSet={strip} />
               <img src={tall} alt="" loading="lazy" decoding="async" />
             </picture>
             <span className="syw-folder__spine" />
@@ -93,6 +104,13 @@ export default function ShowYourWork() {
           </div>
         ))}
       </div>
+
+      <FolderStack
+        className="syw__stack"
+        decorative
+        folders={FOLDERS.map(({ id, label, strip }) => ({ id, label, image: strip }))}
+        lead={<SdNote />}
+      />
     </section>
   );
 }

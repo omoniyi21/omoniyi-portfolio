@@ -5,7 +5,7 @@
    piece. --u is 1px on the 1440 frame.
      1201px and up: folders left, panel right
      601 to 1200px: folders edge to edge, panel under them
-     600px and down: panel first, then folders stacked with tabs on top */
+     600px and down: panel first, then the folders as a stack of cards */
 
 .syw {
   --syw-lilac: #f4eafb;
@@ -235,42 +235,27 @@
   .syw__bubble { bottom: 1rem; left: calc(100% + .375rem); right: auto; width: max-content; }
   .syw__body { font-size: var(--text-body-sm); line-height: 1.5; }
 
-  .syw__stage { display: flex; flex-direction: column; gap: .625rem; height: auto; margin-top: 1.25rem; }
-  .syw__stage > * { position: relative; }
-
-  .syw-cover { border-radius: 10px; box-shadow: none; height: auto; width: 100%; }
-  .syw-cover::before { display: none; }
-  .syw-cover__sheet { column-gap: .75rem; display: grid; grid-template-columns: 4rem 1fr; padding: .75rem 1rem; rotate: none; }
-  .syw-cover__sub, .syw-cover__sketches, .syw-cover__why, .syw-cover__circled img + img { display: none; }
-  .syw-cover__pick { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
-  .syw-cover__circled { height: auto; width: 4rem; }
-  .syw-cover__circled img { width: 100%; }
-  .syw-cover__title { align-self: end; font-size: 1.125rem; grid-column: 2; white-space: normal; }
-  .syw-cover__rule { align-self: start; font: var(--font-regular) .8125rem/1.4 var(--font-family-body); grid-column: 2; margin: 0 !important; max-width: none; text-align: left; }
-
-  .syw-folder { inset: auto; padding-top: 2.125rem; }
-  .syw-folder .syw-folder__photo {
-    background: var(--fill);
-    border: 1px solid var(--edge);
-    border-radius: 10px;
-    box-shadow: none;
-    display: block;
-    height: auto;
-    left: auto;
-    padding: .625rem;
-    position: relative;
-    top: auto;
-    width: 100%;
-  }
-  .syw-folder__photo img { aspect-ratio: 322 / 96; border-radius: 4px; height: auto; }
-  .syw-folder .syw-folder__spine, .syw-folder--deliver::before { display: none; }
-  .syw-folder .syw-folder__tab { background: var(--edge); border-radius: 10px 10px 0 0; height: 2.125rem; left: calc(var(--step) * 3.625rem); padding: 0 1rem; top: 0; width: auto; }
-  .syw-folder .syw-folder__tab > span { background: none; border: 0; box-shadow: none; font: var(--font-medium) .875rem/1 var(--font-family-body); height: auto; rotate: none; width: auto; writing-mode: horizontal-tb; }
-  .syw-folder--discover { --edge: var(--syw-lilac-edge); --fill: var(--syw-lilac); --step: 0; }
-  .syw-folder--design { --edge: var(--syw-pink-edge); --fill: var(--syw-pink); --step: 1; }
-  .syw-folder--develop { --edge: var(--syw-tan-edge); --fill: var(--syw-tan); --step: 2; }
-  .syw-folder--deliver { --edge: var(--syw-blue-edge); --fill: var(--syw-blue); --step: 3; }
+  /* the fanned folders give way to the stack (folder-stack.css) */
+  .syw__stage { display: none; }
+  .syw .syw__stack { display: flex; margin-top: 1.25rem; }
 }
+
+/* the stack only shows on phones here */
+.syw__stack { display: none; }
+.syw-note {
+  align-items: center;
+  background: #f4eafb;
+  border-radius: 10px;
+  color: var(--syw-ink);
+  column-gap: .75rem;
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  padding: .75rem 1rem;
+}
+.syw-note img { grid-row: 1 / span 2; height: auto; width: 100%; }
+.syw-note p { color: inherit; margin: 0; }
+.syw-note__title { align-self: end; font: var(--font-bold) 1.125rem/1.15 var(--font-family-personal); }
+.syw-note__rule { align-self: start; font: var(--font-regular) .8125rem/1.4 var(--font-family-body); }
 
 @media (prefers-reduced-motion: reduce) { .syw__sd-art { animation: none; } }
 :root[data-motion="reduce"] .syw__sd-art { animation: none; }
