@@ -76,6 +76,10 @@
 .syw__bubble::before { content: ""; inset: -.25rem; position: absolute; } /* 44px to tap */
 .syw__bubble:hover { border-color: var(--color-lavender-700); box-shadow: 0 2px 6px var(--shadow-tint-16); }
 .syw__bubble:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 3px; }
+.stardust-eyes__skin { fill: #fbf6e2; }
+.stardust-eyes__pupil { fill: #270a20; transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 140ms ease-out; }
+.stardust-eyes__glint { fill: #fff; }
+.stardust-eyes__lid { fill: none; stroke: #270a20; stroke-linecap: round; stroke-width: 9; }
 @keyframes syw-float { 50% { transform: translateY(-6px) rotate(2deg); } }
 
 /* ---------- the stage ---------- */

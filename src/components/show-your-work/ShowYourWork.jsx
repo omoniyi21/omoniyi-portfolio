@@ -1,6 +1,6 @@
 import PenLink from "../shared/paper/PenLink";
 import { Icon } from "../shared/icons/Icon";
-import stardust from "../../assets/branding/celestial/stardust-asteroid.webp";
+import Stardust from "./Stardust";
 import egg from "./art/sketch-egg.svg";
 import round from "./art/sketch-round.svg";
 import squat from "./art/sketch-squat.svg";
@@ -64,7 +64,7 @@ export default function ShowYourWork() {
               peek into figma <Icon name="arrow-up-right" size={14} strokeWidth={1.25} />
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
-            <img className="syw__sd-art" src={stardust} alt="Stardust, a small asteroid with a skeptical face" loading="lazy" decoding="async" />
+            <Stardust className="syw__sd-art" />
           </div>
         </div>
         <ul className="syw__key" aria-label="The four folders">

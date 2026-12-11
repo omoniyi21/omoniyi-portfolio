@@ -1,0 +1,45 @@
+/* Tinted paper. Each tone is the 50/100 step of a scale with burns from the
+   same family, as in Figma ("page / ..." cards). */
+.sheet {
+  --sheet-tint: var(--color-butter-50);
+  --sheet-line: #ae9134;
+  --burn-edge: #ae91344d;
+  --burn-mid: #c5ad5147;
+  --burn-wash: #dac87629;
+  background: var(--sheet-tint);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px var(--shadow-tint-10), 0 6px 14px var(--shadow-tint-16);
+  box-sizing: border-box;
+  isolation: isolate;
+  position: relative;
+}
+.sheet--lavender { --burn-edge: #7569e34d; --burn-mid: #685cd647; --burn-wash: #5b4fc929; --sheet-line: var(--color-lavender-500); --sheet-tint: #e9ebff; }
+.sheet--pink { --burn-edge: #da67974d; --burn-mid: #b4537b47; --burn-wash: #a8396b29; --sheet-line: #da6797; --sheet-tint: var(--color-pink-100); }
+.sheet--peach { --burn-edge: #be855b4d; --burn-mid: #9c6d4a47; --burn-wash: #7b553929; --sheet-line: #be855b; --sheet-tint: var(--color-peach-100); }
+.sheet--sky { --burn-edge: #4c3a5c38; --burn-mid: #1d688033; --burn-wash: #124c5f1f; --sheet-line: #31a2c5; --sheet-tint: var(--color-sky-100); }
+
+.sheet::before, .sheet::after { border-radius: inherit; content: ""; inset: 0; pointer-events: none; position: absolute; z-index: -1; }
+.sheet::before { background: url("../../../assets/textures/crumpled-paper.webp") center / cover; mix-blend-mode: multiply; opacity: .35; }
+.sheet::after { box-shadow: inset 0 0 2px var(--burn-edge), inset 0 0 26px var(--burn-mid), inset 0 0 90px var(--burn-wash); }
+
+/* a photo slot, outlined like a mount */
+.sheet__photo { border: 1px dashed var(--sheet-line); border-radius: 4px; box-sizing: border-box; display: block; object-fit: cover; width: 100%; }
+
+.sheet__pin { max-width: none; pointer-events: none; position: absolute; }
+.sheet__pin--clip { height: 4rem; top: -1.5rem; width: 2rem; }
+.sheet__pin--clip.is-left { left: 2.5rem; }
+.sheet__pin--clip.is-right { right: 3.25rem; }
+.sheet__pin--tape { filter: drop-shadow(0 1px 1px rgb(90 45 20 / 14%)); height: auto; opacity: .92; top: -1.375rem; width: 8.5rem; }
+.sheet__pin--tape.is-center { left: calc(50% - 4.25rem); }
+.sheet__pin--tape.is-left { left: -1.5rem; rotate: -28deg; top: -1.5rem; }
+.sheet__pin--tape.is-right { right: 2.5rem; rotate: 14deg; top: -1rem; }
+
+/* phones: flat paper, nothing behind the words */
+@media (max-width: 600px) {
+  .sheet::before { display: none; }
+  .sheet::after { box-shadow: inset 0 0 2px var(--burn-edge), inset 0 0 22px var(--burn-wash); }
+  .sheet__pin--tape { width: 6.5rem; }
+  .sheet__pin--tape.is-center { left: calc(50% - 3.25rem); top: -1.125rem; }
+  .sheet__pin--tape.is-left { left: -.75rem; top: -1.25rem; }
+  .sheet__pin--tape.is-right { right: 1rem; top: -1rem; }
+}
