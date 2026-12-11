@@ -1,0 +1,202 @@
+/* ==========================================================================
+   DISCOVER, OPEN (Discover.jsx)
+   Phone sizes first. On wider screens the page sits in the folder stage,
+   placed and sized in --u from the open frames at 1440, and the story fills
+   the panel. Type and color come from tokens:
+     page title   Caveat 700 · --text-h3 · --text-note
+     page notes   Caveat · --text-note-lg · --text-note
+     eyebrows     Satoshi 700 · --text-caption · .12em caps
+     body         Satoshi 400 · --text-body-sm · --leading-body
+     client name  Newsreader 500 · --text-h2
+   ========================================================================== */
+.dsc-sheet, .dsc-story { display: flex; flex-direction: column; }
+.dsc-sheet p, .dsc-story p { margin: 0; }
+
+/* ---------- the page ---------- */
+.dsc-sheet { color: var(--text-primary); gap: var(--space-4); }
+.dsc-sheet__title { color: var(--text-note); font: var(--font-bold) var(--text-h3)/var(--leading-heading) var(--font-family-personal); }
+.dsc-sheet__intro { color: var(--text-primary); font: var(--font-regular) var(--text-caption)/var(--leading-body) var(--font-family-body); }
+/* pin 1's opening line: the lead in bold caps, the rest in the same plum */
+.dsc-sheet__intro:has(strong) { color: var(--text-note); }
+.dsc-sheet__intro strong { display: block; font-weight: var(--font-bold); text-transform: uppercase; }
+.dsc-sheet__caption {
+  color: var(--text-note);
+  font: var(--font-regular) var(--text-note-lg)/var(--leading-heading) var(--font-family-personal);
+  margin-top: var(--space-4) !important;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* each artifact is a button into its pin */
+.dsc-visual__hit {
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  padding: 0;
+  position: relative;
+  text-align: inherit;
+  width: 100%;
+}
+.dsc-visual__hit > :is(svg, span):not(.dsc-pin, .dsc-ring) { transition: opacity var(--motion-productive-long) var(--ease-productive); }
+.dsc-visual__hit:hover > :is(svg, span):not(.dsc-pin, .dsc-ring) { opacity: .82; }
+.dsc-visual__hit:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 6px; }
+
+.dsc-pin {
+  background: var(--color-lavender-700);
+  border-radius: 50%;
+  color: #fff;
+  display: grid;
+  flex: none;
+  font: var(--font-medium) var(--text-caption)/1 var(--font-family-body);
+  height: var(--space-8);
+  place-items: center;
+  width: var(--space-8);
+}
+.dsc-visual__hit > .dsc-pin { left: calc(-1 * var(--space-3)); position: absolute; top: calc(-1 * var(--space-3)); z-index: 2; }
+
+/* sketch labels are drawn in the SVG's own units, so they scale with it */
+.dsc-payment { display: block; height: auto; width: 100%; }
+.dsc-payment__words { fill: var(--color-ink-900); font: var(--font-regular) 19px var(--font-family-personal); }
+.dsc-payment__words .dsc-payment__small { font-size: 14px; }
+
+.dsc-legacy { border: 1.5px dashed var(--color-lavender-500); display: block; padding: 3px; }
+.dsc-legacy img { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%); display: block; height: auto; width: 100%; }
+
+/* the hub: a concept box with lines out to the portals it links to */
+.dsc-hub {
+  --hub-line: #3d63c9;
+  border: 1.5px dashed var(--color-lavender-500);
+  display: grid;
+  font: var(--font-regular) var(--text-micro)/var(--leading-caption) var(--font-family-body);
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+.dsc-hub__tag { background: #e6f5fa; border-left: 3px solid #2a9fc6; color: var(--color-ink-900); justify-self: start; padding: 0 var(--space-2); }
+.dsc-hub__map { align-items: center; display: grid; grid-template-columns: minmax(0, 7rem) 1fr; }
+.dsc-hub__home {
+  background: #13294b;
+  color: #fff;
+  font-weight: var(--font-medium);
+  margin-right: var(--space-4);
+  padding: var(--space-3) var(--space-2);
+  position: relative;
+  text-align: center;
+}
+.dsc-hub__home::after { border-top: 1px solid var(--hub-line); content: ""; left: 100%; position: absolute; top: 50%; width: var(--space-4); }
+.dsc-hub__portals { display: grid; gap: var(--space-2); padding-left: var(--space-4); position: relative; }
+.dsc-hub__portals::before { border-left: 1px solid var(--hub-line); bottom: var(--space-4); content: ""; left: 0; position: absolute; top: var(--space-4); }
+.dsc-hub__portal {
+  align-items: center;
+  background: rgb(255 255 255 / 70%);
+  border: 1px solid var(--hub-line);
+  color: #2f55b8;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2);
+  position: relative;
+}
+.dsc-hub__portal::before { border-top: 1px solid var(--hub-line); content: ""; position: absolute; right: 100%; top: 50%; width: var(--space-4); }
+.dsc-hub__more { border-style: dashed; color: var(--color-ink-600); }
+
+/* ---------- the story ---------- */
+.dsc-story { gap: var(--space-5); }
+.dsc-story__sd { align-items: center; display: grid; gap: var(--space-3); grid-template-columns: 4.5rem 1fr; }
+.dsc-story__sd img { height: auto; width: 100%; }
+.dsc-bubble {
+  background: linear-gradient(120deg, var(--color-butter-100), var(--color-peach-200));
+  border: 1px solid var(--color-lavender-500);
+  border-radius: var(--space-5);
+  color: var(--color-plum-800);
+  font: var(--font-regular) var(--text-caption)/var(--leading-caption) var(--font-family-body);
+  padding: var(--space-3) var(--space-4);
+}
+.dsc-bubble__title { display: block; font: var(--font-regular) var(--text-note-sm)/var(--leading-heading) var(--font-family-personal); }
+.dsc-story__head { display: flex; flex-direction: column; gap: var(--space-2); }
+.dsc-story__eyebrow, .dsc-story__label {
+  color: var(--text-eyebrow);
+  font: var(--font-bold) var(--text-caption)/var(--leading-caption) var(--font-family-body);
+  letter-spacing: .12em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.dsc-story__client { color: var(--text-primary); font: var(--font-medium) var(--text-h2)/var(--leading-heading) var(--font-family-display); letter-spacing: normal; margin: 0; }
+.dsc-story__section { display: flex; flex-direction: column; gap: var(--space-2); }
+.dsc-story__text { color: var(--text-secondary); font: var(--font-regular) var(--text-body-sm)/var(--leading-body) var(--font-family-body); }
+.dsc-story__pin { align-items: start; display: grid; gap: var(--space-3); grid-template-columns: var(--space-8) 1fr; }
+.dsc-story__pin > div { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-1); }
+.dsc-story__arrows { display: flex; gap: var(--space-3); justify-content: center; }
+.dsc-story__link { align-self: flex-start; font-size: var(--text-body-sm); }
+
+/* phones: the page and the story share one card in the folder */
+.dsc-card { display: flex; flex-direction: column; gap: var(--space-6); }
+.dsc-card .dsc-story__link { align-self: center; }
+
+/* ==========================================================================
+   IN THE FOLDER STAGE (wider screens). From the open frames at 1440:
+   the page runs from x -114 (off the left edge) to 528, from y 72 to 895,
+   with its text column at x 112 to 494. A loose sheet peeks out above it.
+   ========================================================================== */
+.syw__stage .dsc-sheet {
+  background: linear-gradient(rgb(255 252 242 / 72%), rgb(255 252 242 / 72%)), url("../../assets/textures/crumpled-paper.webp") center / cover, var(--color-butter-50);
+  border-right: calc(10 * var(--u)) solid var(--color-lavender-500);
+  border-top: calc(12 * var(--u)) solid var(--color-lavender-500);
+  bottom: calc(9 * var(--u));
+  box-shadow: 4px 6px 16px var(--shadow-tint-6), 0 12px 32px var(--shadow-tint-10), inset 0 0 64px rgb(224 186 96 / 24%);
+  box-sizing: border-box;
+  gap: clamp(var(--space-2), calc(20 * var(--u)), var(--space-5));
+  left: calc(-114 * var(--u));
+  padding: calc(40 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)) calc(226 * var(--u));
+  position: absolute;
+  right: 0;
+  top: calc(72 * var(--u));
+}
+.syw__stage .dsc-sheet::before {
+  background: var(--color-butter-100);
+  box-shadow: 0 1px 3px var(--shadow-tint-16);
+  content: "";
+  height: calc(40 * var(--u));
+  left: calc(154 * var(--u));
+  position: absolute;
+  right: calc(16 * var(--u));
+  rotate: -.6deg;
+  top: calc(-36 * var(--u));
+  z-index: -1;
+}
+.syw__stage .dsc-sheet__title { padding-right: calc(80 * var(--u)); } /* clear of the logo */
+.syw__stage .dsc-visual { align-self: center; }
+.syw__stage .dsc-visual--payment { width: calc(280 * var(--u)); }
+.syw__stage .dsc-visual--legacy { width: calc(280 * var(--u)); }
+.syw__stage .dsc-visual--workspace { width: calc(288 * var(--u)); }
+.syw__stage .dsc-hub { gap: var(--space-2); padding: var(--space-2); }
+.syw__stage .dsc-hub__portals { gap: var(--space-1); }
+.syw__stage .dsc-hub__home { padding: var(--space-2); }
+
+/* the Library of Congress badge, top right of the page */
+.dsc-logo { display: grid; height: calc(56 * var(--u)); place-items: center; position: absolute; right: calc(46 * var(--u)); top: calc(26 * var(--u)); width: calc(59 * var(--u)); }
+.dsc-logo > * { grid-area: 1 / 1; }
+.dsc-logo svg { fill: none; height: 100%; overflow: visible; stroke: var(--color-ink-900); stroke-linecap: round; stroke-width: 1.25; width: 100%; }
+.dsc-logo img { height: auto; width: 74%; }
+
+/* the pen ring around the pinned artifact, with its number on the ring */
+.dsc-ring { fill: none; height: 128%; left: -8%; overflow: visible; pointer-events: none; position: absolute; top: -14%; width: 116%; z-index: 1; }
+.dsc-ring path {
+  stroke: var(--color-lavender-600);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  transition: stroke-dashoffset 700ms var(--ease-expressive);
+  vector-effect: non-scaling-stroke;
+}
+@starting-style { .dsc-ring path { stroke-dashoffset: 1; } }
+.syw__stage .dsc-visual__hit > .dsc-pin { left: -12%; top: 56%; }
+
+/* ---------- the story in the open panel ---------- */
+.syw__panel .dsc-story__sd { grid-template-columns: 7.8125rem minmax(0, 17.8125rem); }
+
+@media (prefers-reduced-motion: reduce) { .dsc-ring path, .dsc-visual__hit > * { transition: none; } }
+:root[data-motion="reduce"] :is(.dsc-ring path, .dsc-visual__hit > *) { transition: none; }

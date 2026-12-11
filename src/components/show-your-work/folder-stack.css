@@ -25,7 +25,7 @@
   border-radius: 10px 10px 0 0;
   color: var(--text-primary);
   display: flex;
-  font: var(--font-regular) .875rem/1 var(--font-family-body);
+  font: var(--font-medium) var(--text-caption)/1 var(--font-family-body);
   height: var(--folder-tab);
   left: calc(var(--step) * var(--folder-step));
   padding: 0 1rem;
@@ -40,9 +40,46 @@
   display: block;
   padding: var(--folder-pad);
 }
-.folder-stack__card img { aspect-ratio: 322 / 96; border-radius: 4px; display: block; height: auto; object-fit: cover; width: 100%; }
+.folder-stack__card > img { aspect-ratio: 322 / 96; border-radius: 4px; display: block; height: auto; object-fit: cover; width: 100%; }
 
 .folder-stack__folder--discover { --folder-edge: #e9ccf9; --folder-fill: #f4eafb; }
 .folder-stack__folder--design { --folder-edge: #f2cfdc; --folder-fill: #fff0f5; }
 .folder-stack__folder--develop { --folder-edge: #f2e0cf; --folder-fill: #fbf5ee; }
 .folder-stack__folder--deliver { --folder-edge: #9ad5fe; --folder-fill: #d1ebfc; }
+
+/* a folder with something filed in it: its tab opens it */
+button.folder-stack__tab {
+  border: 0;
+  cursor: pointer;
+  font-weight: var(--font-medium);
+  transition: background-color var(--motion-productive-long) var(--ease-productive), color var(--motion-productive-long) var(--ease-productive);
+}
+button.folder-stack__tab:hover { background: var(--color-lavender-200); }
+button.folder-stack__tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
+button.folder-stack__tab[aria-expanded="true"] { color: var(--color-plum-800); }
+button.folder-stack__tab::after { content: ""; inset: -.375rem 0; position: absolute; } /* 44px to tap */
+
+/* open: that folder's card holds its story, the others close to flat bars */
+.folder-stack--open .folder-stack__folder + .folder-stack__folder { margin-top: var(--space-3); }
+.folder-stack--open .folder-stack__folder:not(.is-open) { padding-top: 0; }
+.folder-stack__bar {
+  align-items: center;
+  background: var(--folder-edge);
+  border-radius: 8px;
+  color: var(--color-ink-900);
+  display: flex;
+  font: var(--font-bold) var(--text-caption)/var(--leading-caption) var(--font-family-body);
+  justify-content: space-between;
+  letter-spacing: .12em;
+  min-height: var(--space-12);
+  padding: var(--space-2) var(--space-4);
+  text-transform: uppercase;
+}
+.folder-stack__bar .icon { flex: none; }
+.folder-stack__folder.is-open .folder-stack__card { padding: var(--space-3); }
+.folder-stack__folder.is-open .folder-stack__card > * {
+  background: var(--color-butter-50);
+  border: 1px solid var(--folder-edge);
+  border-radius: 4px;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}

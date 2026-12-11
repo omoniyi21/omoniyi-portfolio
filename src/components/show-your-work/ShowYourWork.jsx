@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState } from "react";
 import PenLink from "../shared/paper/PenLink";
-import { Icon } from "../shared/icons/Icon";
-import Stardust from "./Stardust";
 import FolderStack from "./FolderStack";
+import { DiscoverSheet, DiscoverStory } from "./Discover";
+import useMediaQuery from "../../lib/useMediaQuery";
+import { discoverFolder } from "../../data/showYourWork";
 import egg from "./art/sketch-egg.svg";
 import round from "./art/sketch-round.svg";
 import squat from "./art/sketch-squat.svg";
@@ -18,38 +20,38 @@ import stripBar from "./art/strip-bar.webp";
 import "./show-your-work.css";
 
 const ORIGIN_STORY = "https://www.figma.com/design/ZdQgGWYa2JVXtn57IIMShQ/Stardust---Dust---Notebook-%E2%80%94-Theme-History---Foundations";
+const STORY_ID = "syw-discover";
 
-// The folders at rest. They don't open yet, so the tabs are plain labels,
-// not buttons. Wider screens fan them out with a tall slice of each photo;
-// phones stack them as cards with a wide strip (FolderStack).
+// The four folders. Only Discover has its story filed so far, so only it
+// opens; the others keep plain labels until theirs are ready. Wider screens
+// fan them out with a tall slice of each photo; phones stack them as cards
+// with a wide strip (FolderStack), cropped to keep each subject in view.
 const FOLDERS = [
-  { id: "discover", label: "Discover", tall: photoTv, strip: stripTv },
-  { id: "design", label: "Design", tall: photoFirePit, strip: stripFirePit },
-  { id: "develop", label: "Develop", tall: photoGreenJuice, strip: stripGreenJuice },
-  { id: "deliver", label: "Deliver", tall: photoBar, strip: stripBar },
+  { id: "discover", label: "Discover", tall: photoTv, strip: stripTv, focus: "50% 80%" },
+  { id: "design", label: "Design", tall: photoFirePit, strip: stripFirePit, focus: "50% 60%" },
+  { id: "develop", label: "Develop", tall: photoGreenJuice, strip: stripGreenJuice, focus: "30% 40%" },
+  { id: "deliver", label: "Deliver", tall: photoBar, strip: stripBar, focus: "50% 70%" },
 ];
 
 // The sheet on the front folder: how SD was drawn before she was SD.
 function DraftSheet() {
   return (
-    <div className="syw-cover">
-      <div className="syw-cover__sheet">
-        <p className="syw-cover__title">Stardust, before she was SD</p>
-        <p className="syw-cover__sub">rocks, faces, several no’s</p>
-        <div className="syw-cover__sketches" aria-hidden="true">
-          <img src={egg} alt="" width="100" height="106" />
-          <img src={round} alt="" width="77" height="91" />
-          <img src={squat} alt="" width="100" height="106" />
-        </div>
-        <div className="syw-cover__pick">
-          <span className="syw-cover__circled" aria-hidden="true">
-            <img src={sdFinal} alt="" />
-            <img src={pickCircle} alt="" />
-          </span>
-          <p className="syw-cover__why">this one, because she already looks like she’s judging you</p>
-        </div>
-        <p className="syw-cover__rule">my design mind + taste. AI follows, and I call the shots.</p>
+    <div className="syw-cover__sheet">
+      <p className="syw-cover__title">Stardust, before she was SD</p>
+      <p className="syw-cover__sub">rocks, faces, several no’s</p>
+      <div className="syw-cover__sketches" aria-hidden="true">
+        <img src={egg} alt="" width="100" height="106" />
+        <img src={round} alt="" width="77" height="91" />
+        <img src={squat} alt="" width="100" height="106" />
       </div>
+      <div className="syw-cover__pick">
+        <span className="syw-cover__circled" aria-hidden="true">
+          <img src={sdFinal} alt="" />
+          <img src={pickCircle} alt="" />
+        </span>
+        <p className="syw-cover__why">this one, because she already looks like she’s judging you</p>
+      </div>
+      <p className="syw-cover__rule">my design mind + taste. AI follows, and I call the shots.</p>
     </div>
   );
 }
@@ -66,33 +68,80 @@ function SdNote() {
 }
 
 export default function ShowYourWork() {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+  const phone = useMediaQuery("(max-width: 600px)");
+  const section = useRef(null);
+  const toggle = () => {
+    setOpen((was) => !was);
+    setStep(0);
+  };
+  // the key word goes away once the folder opens, so focus moves to its tab
+  const openFromKey = () => {
+    toggle();
+    requestAnimationFrame(() => section.current?.querySelector(".syw-discover-tab")?.focus());
+  };
+
+  // Escape closes the folder and hands focus back to the tab that opened it.
+  useEffect(() => {
+    if (!open) return undefined;
+    const root = section.current;
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      setStep(0);
+      root?.querySelector(phone ? ".folder-stack__tab[aria-expanded]" : ".syw-discover-tab")?.focus();
+    };
+    root?.addEventListener("keydown", onKey);
+    return () => root?.removeEventListener("keydown", onKey);
+  }, [open, phone]);
+
+  const sheet = <DiscoverSheet folder={discoverFolder} step={step} onStep={setStep} wide={!phone} />;
+  const story = <DiscoverStory folder={discoverFolder} step={step} onStep={setStep} />;
+
   return (
-    <section className="syw" aria-labelledby="syw-title">
+    <section ref={section} className={`syw${open ? " syw--open" : ""}`} aria-labelledby="syw-title">
       <div className="syw__panel">
-        <div className="syw__opening">
-          <h2 id="syw-title" className="syw__title"><span>show </span><span>your </span><span>work</span></h2>
-          <div className="syw__sd">
-            <a className="syw__bubble" href={ORIGIN_STORY} target="_blank" rel="noopener noreferrer">
-              peek into figma <Icon name="arrow-up-right" size={14} strokeWidth={1.25} />
+        {!open && <p className="syw__eyebrow">Pick a tab</p>}
+        <h2 id="syw-title" className="syw__title"><span>show </span><span>your </span><span>work</span></h2>
+        {open ? (
+          !phone && <div id={STORY_ID}>{story}</div>
+        ) : (
+          <>
+            <ul className="syw__key" aria-label="The four folders">
+              {FOLDERS.map(({ id, label }) => (
+                <li key={id}>
+                  {id === "discover" ? (
+                    <button type="button" className="syw__key-open" aria-expanded={false} onClick={openFromKey}>{label}</button>
+                  ) : label}
+                </li>
+              ))}
+            </ul>
+            <p className="syw__body">
+              Meet Stardust, SD for short. She holds the story of how this site was made. Give SD a nudge to learn more about how I used AI for my portfolio or pick a folder to see the calls I made and why.
+            </p>
+            <PenLink className="syw__link" href={ORIGIN_STORY} target="_blank" rel="noopener noreferrer">
+              see my website’s origin story
               <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-            <Stardust className="syw__sd-art" />
-          </div>
-        </div>
-        <ul className="syw__key" aria-label="The four folders">
-          {FOLDERS.map(({ id, label }) => <li key={id}>{label}</li>)}
-        </ul>
-        <p className="syw__body">
-          Meet Stardust, SD for short. She holds the story of how this site was made. Give SD a nudge to learn more about how I used AI for my portfolio.
-        </p>
-        <PenLink className="syw__link" href={ORIGIN_STORY} target="_blank" rel="noopener noreferrer">
-          see my website’s origin story
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </PenLink>
+            </PenLink>
+          </>
+        )}
       </div>
 
       <div className="syw__stage">
-        <DraftSheet />
+        <div className="syw-cover">
+          {open && !phone ? sheet : <DraftSheet />}
+          <span className="syw-flap-stitch" aria-hidden="true" />
+        </div>
+        <button
+          type="button"
+          className="syw-folder__tab syw-discover-tab"
+          aria-expanded={open}
+          aria-controls={open ? STORY_ID : undefined}
+          onClick={toggle}
+        >
+          <span>Discover</span>
+        </button>
         {/* the key above already names the four folders */}
         {FOLDERS.map(({ id, label, tall }) => (
           <div key={id} className={`syw-folder syw-folder--${id}`} aria-hidden="true">
@@ -100,7 +149,8 @@ export default function ShowYourWork() {
               <img src={tall} alt="" loading="lazy" decoding="async" />
             </picture>
             <span className="syw-folder__spine" />
-            <span className="syw-folder__tab"><span>{label}</span></span>
+            {id === "design" && <span className="syw-folder__mark">show your work</span>}
+            {id !== "discover" && <span className="syw-folder__tab"><span>{label}</span></span>}
           </div>
         ))}
       </div>
@@ -108,7 +158,15 @@ export default function ShowYourWork() {
       <FolderStack
         className="syw__stack"
         decorative
-        folders={FOLDERS.map(({ id, label, strip }) => ({ id, label, image: strip }))}
+        openId={open ? "discover" : null}
+        onToggle={toggle}
+        folders={FOLDERS.map(({ id, label, strip, focus }) => ({
+          id,
+          label,
+          image: strip,
+          focus,
+          content: id === "discover" ? <div className="dsc-card">{sheet}{story}</div> : undefined,
+        }))}
         lead={<SdNote />}
       />
     </section>
