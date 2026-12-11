@@ -22,7 +22,7 @@
 .dsc-sheet__caption {
   color: var(--text-note);
   font: var(--font-regular) var(--text-note-lg)/var(--leading-heading) var(--font-family-personal);
-  margin-top: var(--space-4) !important;
+  min-height: 1lh; /* holds its place when the note moves */
   text-align: center;
   text-wrap: balance;
 }
@@ -60,35 +60,30 @@
 
 /* sketch labels are drawn in the SVG's own units, so they scale with it */
 .dsc-payment { display: block; height: auto; width: 100%; }
-.dsc-payment__words { fill: var(--color-ink-900); font: var(--font-regular) 19px var(--font-family-personal); }
-.dsc-payment__words .dsc-payment__small { font-size: 14px; }
+.dsc-payment__words { fill: var(--color-ink-900); font: var(--font-regular) 23px var(--font-family-personal); }
+.dsc-payment__words .dsc-payment__small { font-size: 17px; }
 
 .dsc-legacy { border: 1.5px dashed var(--color-lavender-500); display: block; padding: 3px; }
 .dsc-legacy img { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%); display: block; height: auto; width: 100%; }
 
-/* the hub: a concept box with lines out to the portals it links to */
+/* the hub: a concept box, with the workspace on the left and arrows out to
+   the portals it links to on the right */
 .dsc-hub {
   --hub-line: #3d63c9;
+  --hub-arrow: 1.25rem;
   border: 1.5px dashed var(--color-lavender-500);
-  display: grid;
+  display: block;
   font: var(--font-regular) var(--text-micro)/var(--leading-caption) var(--font-family-body);
-  gap: var(--space-3);
   padding: var(--space-3);
-}
-.dsc-hub__tag { background: #e6f5fa; border-left: 3px solid #2a9fc6; color: var(--color-ink-900); justify-self: start; padding: 0 var(--space-2); }
-.dsc-hub__map { align-items: center; display: grid; grid-template-columns: minmax(0, 7rem) 1fr; }
-.dsc-hub__home {
-  background: #13294b;
-  color: #fff;
-  font-weight: var(--font-medium);
-  margin-right: var(--space-4);
-  padding: var(--space-3) var(--space-2);
   position: relative;
-  text-align: center;
 }
-.dsc-hub__home::after { border-top: 1px solid var(--hub-line); content: ""; left: 100%; position: absolute; top: 50%; width: var(--space-4); }
-.dsc-hub__portals { display: grid; gap: var(--space-2); padding-left: var(--space-4); position: relative; }
-.dsc-hub__portals::before { border-left: 1px solid var(--hub-line); bottom: var(--space-4); content: ""; left: 0; position: absolute; top: var(--space-4); }
+.dsc-hub__tag { background: #e6f5fa; border-left: 3px solid #2a9fc6; color: var(--color-ink-900); left: var(--space-3); padding: 0 var(--space-1); position: absolute; top: var(--space-3); white-space: nowrap; }
+.dsc-hub__map { align-items: center; display: grid; grid-template-columns: minmax(0, 37%) minmax(var(--space-2), 1fr) auto; }
+.dsc-hub__home { background: #13294b; color: #fff; font-weight: var(--font-medium); margin-top: var(--space-5); padding: var(--space-2); text-align: center; }
+.dsc-hub__wire { border-top: 1px solid var(--hub-line); margin-top: var(--space-5); }
+.dsc-hub__portals { display: grid; gap: var(--space-2); padding-left: var(--hub-arrow); position: relative; width: calc(6.5rem + var(--hub-arrow)); }
+/* the trunk runs from the first portal's arrow to the last one's */
+.dsc-hub__portals::before { border-left: 1px solid var(--hub-line); bottom: .8rem; content: ""; left: 0; position: absolute; top: .8rem; }
 .dsc-hub__portal {
   align-items: center;
   background: rgb(255 255 255 / 70%);
@@ -99,8 +94,9 @@
   padding: var(--space-1) var(--space-2);
   position: relative;
 }
-.dsc-hub__portal::before { border-top: 1px solid var(--hub-line); content: ""; position: absolute; right: 100%; top: 50%; width: var(--space-4); }
-.dsc-hub__more { border-style: dashed; color: var(--color-ink-600); }
+.dsc-hub__portal::before { border-top: 1px solid var(--hub-line); content: ""; position: absolute; right: 100%; top: 50%; width: var(--hub-arrow); }
+.dsc-hub__portal::after { border: solid var(--hub-line); border-width: 1px 1px 0 0; content: ""; height: 5px; position: absolute; right: calc(100% + 1px); rotate: 45deg; top: calc(50% - 2.5px); width: 5px; }
+.dsc-hub__more { border-color: var(--color-ink-500); border-style: dashed; color: var(--color-ink-600); }
 
 /* ---------- the story ---------- */
 .dsc-story { gap: var(--space-5); }
@@ -144,15 +140,15 @@
   background: linear-gradient(rgb(255 252 242 / 72%), rgb(255 252 242 / 72%)), url("../../assets/textures/crumpled-paper.webp") center / cover, var(--color-butter-50);
   border-right: calc(10 * var(--u)) solid var(--color-lavender-500);
   border-top: calc(12 * var(--u)) solid var(--color-lavender-500);
-  bottom: calc(9 * var(--u));
+  bottom: calc(9 * var(--v));
   box-shadow: 4px 6px 16px var(--shadow-tint-6), 0 12px 32px var(--shadow-tint-10), inset 0 0 64px rgb(224 186 96 / 24%);
   box-sizing: border-box;
-  gap: clamp(var(--space-2), calc(20 * var(--u)), var(--space-5));
+  gap: calc(18 * var(--v));
   left: calc(-114 * var(--u));
-  padding: calc(40 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)) calc(226 * var(--u));
+  padding: calc(32 * var(--v)) calc(24 * var(--u)) calc(24 * var(--u)) calc(226 * var(--u));
   position: absolute;
   right: 0;
-  top: calc(72 * var(--u));
+  top: calc(72 * var(--v));
 }
 .syw__stage .dsc-sheet::before {
   background: var(--color-butter-100);
@@ -166,14 +162,24 @@
   top: calc(-36 * var(--u));
   z-index: -1;
 }
-.syw__stage .dsc-sheet__title { padding-right: calc(80 * var(--u)); } /* clear of the logo */
+/* Type on the page is sized from the frame (title 32, opening line 16,
+   notes 21) and scales with the page's height, held between two type
+   tokens. The note also follows the page's width so it stays on one line. */
+.syw__stage .dsc-sheet__title { font-size: clamp(var(--text-h4), calc(32 * var(--v)), var(--text-h2)); padding-right: calc(80 * var(--u)); } /* clear of the logo */
+.syw__stage .dsc-sheet__intro {
+  font-size: clamp(var(--text-caption), calc(16 * var(--v)), var(--text-body-sm));
+  line-height: var(--leading-caption);
+  margin-top: calc(-12 * var(--v));
+  max-width: max(calc(300 * var(--u)), 17rem);
+}
+.syw__stage .dsc-sheet__intro:has(strong) { max-width: none; }
+.syw__stage .dsc-sheet__caption { font-size: clamp(var(--text-body-sm), min(calc(21 * var(--v)), calc(22 * var(--u))), var(--text-note-lg)); }
 .syw__stage .dsc-visual { align-self: center; }
-.syw__stage .dsc-visual--payment { width: calc(280 * var(--u)); }
-.syw__stage .dsc-visual--legacy { width: calc(280 * var(--u)); }
-.syw__stage .dsc-visual--workspace { width: calc(288 * var(--u)); }
-.syw__stage .dsc-hub { gap: var(--space-2); padding: var(--space-2); }
-.syw__stage .dsc-hub__portals { gap: var(--space-1); }
-.syw__stage .dsc-hub__home { padding: var(--space-2); }
+.syw__stage .dsc-visual--payment { width: calc(288 * var(--u)); }
+.syw__stage .dsc-visual--legacy { margin-top: calc(12 * var(--v)); width: calc(284 * var(--u)); }
+.syw__stage .dsc-visual--workspace { max-width: 94%; width: max(calc(293 * var(--u)), 17.5rem); } /* never too narrow for its labels */
+/* the frame shows the left of the Siebel screen, close enough to read */
+.syw__stage .dsc-legacy img { aspect-ratio: 2.33; object-fit: cover; object-position: left top; }
 
 /* the Library of Congress badge, top right of the page */
 .dsc-logo { display: grid; height: calc(56 * var(--u)); place-items: center; position: absolute; right: calc(46 * var(--u)); top: calc(26 * var(--u)); width: calc(59 * var(--u)); }

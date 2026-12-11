@@ -3,32 +3,36 @@
    others wait for their stories.
 
    The folder stage is drawn in Figma pixels times --u, so it scales as one
-   piece. Two scales, because opening Discover hands the panel more room:
+   piece. Two scales, because opening Discover splits the section in half:
      --u-rest   the rest frame (folders 970 wide, panel 20rem)
-     --u-open   the open frames (stage 911 wide, panel up to 30rem)
+     --u-open   the open frames (stage 911 wide) fitted to half the screen
    The stage keeps one height in both states, so nothing below it moves
-   when the folder opens or a pin changes.
+   when the folder opens or a pin changes. Open, the folders get narrower
+   but not shorter: widths use --u and heights use --v.
+   Folder colors are the bento tones from the Work page (cardTints.js):
+   lavender, pink, peach and sky, each with its burned edge.
      1201px and up: folders left, panel right
      601 to 1200px: folders edge to edge, panel under them
      600px and down: panel first, then the folders as a stack of cards */
 
 .syw {
-  --syw-lilac: #f4eafb;
-  --syw-lilac-edge: #e9ccf9;
-  --syw-pink: #fff0f5;
-  --syw-pink-edge: #f2cfdc;
-  --syw-tan: #fbf5ee;
-  --syw-tan-edge: #f2e0cf;
-  --syw-blue: #d1ebfc;
-  --syw-blue-edge: #9ad5fe;
+  --syw-lilac: var(--color-lavender-100);
+  --syw-lilac-edge: var(--color-lavender-200);
+  --syw-pink: var(--color-pink-100);
+  --syw-pink-edge: var(--color-pink-200);
+  --syw-tan: var(--color-peach-100);
+  --syw-tan-edge: var(--color-peach-200);
+  --syw-blue: var(--color-sky-100);
+  --syw-blue-edge: var(--color-sky-200);
   --syw-ink: var(--color-plum-800);
 
   --panel-rest: 20rem;
-  --panel-open: clamp(24rem, 33.4vw, 30rem);
   --u-rest: min(calc((100vw - var(--panel-rest) - 4.5rem) / 975), .075rem);
-  --u-open: min(calc((100vw - var(--panel-open) - 3.125rem) / 911), .075rem);
+  --u-open: min(calc(50vw / 911), .075rem);
   --u: var(--u-rest);
-  --stage-h: max(calc(815 * var(--u-rest)), calc(904 * var(--u-open)));
+  --v: var(--u);
+  /* never shorter than the open page needs for its three artifacts */
+  --stage-h: max(calc(815 * var(--u-rest)), calc(904 * var(--u-open)), 47rem);
 
   align-items: center;
   display: grid;
@@ -43,10 +47,12 @@
   padding-block: var(--space-12);
   width: 100vw;
 }
+/* open: folders and story share the section half and half */
 .syw--open {
   --u: var(--u-open);
-  gap: 1.875rem;
-  grid-template-columns: calc(911 * var(--u)) var(--panel-open);
+  --v: calc(var(--stage-h) / 904);
+  gap: 0;
+  grid-template-columns: 50vw 50vw;
 }
 
 /* ---------- the panel at rest ---------- */
@@ -99,48 +105,57 @@
 .syw-folder--deliver { z-index: 1; }
 .syw-folder > * { box-sizing: border-box; position: absolute; }
 
-.syw-folder__photo { border-radius: 4px; box-shadow: 0 2px 4px var(--shadow-tint-6), 0 12px 28px -4px var(--shadow-tint-16); height: calc(701 * var(--u)); left: calc(var(--px) * var(--u)); overflow: hidden; top: calc(var(--py, 51) * var(--u)); width: calc(var(--pw) * var(--u)); }
+.syw-folder__photo { border-radius: 4px; box-shadow: 0 2px 4px var(--shadow-tint-6), 0 12px 28px -4px var(--shadow-tint-16); height: calc(701 * var(--v)); left: calc(var(--px) * var(--u)); overflow: hidden; top: calc(var(--py, 51) * var(--v)); width: calc(var(--pw) * var(--u)); }
 .syw-folder__photo img { display: block; height: 100%; object-fit: cover; width: 100%; }
 .syw-folder--discover .syw-folder__photo { --px: 136; --py: 54; --pw: 316; }
 .syw-folder--design .syw-folder__photo { --px: 416; --pw: 219; }
 .syw-folder--develop .syw-folder__photo { --px: 617; --pw: 190; }
-.syw-folder--deliver .syw-folder__photo { --px: 404; --py: 57; --pw: 573; border-radius: 0; height: calc(704 * var(--u)); }
+.syw-folder--deliver .syw-folder__photo { --px: 404; --py: 57; --pw: 573; border-radius: 0; height: calc(704 * var(--v)); }
 
 /* the visible edge of each folder, with a cream sheet just inside it */
 .syw-folder__spine {
   background: var(--fill);
   border-radius: 0 calc(10 * var(--u)) calc(10 * var(--u)) 0;
-  box-shadow: 4px 6px 16px var(--shadow-tint-6), inset 0 0 96px var(--burn-c), inset 0 0 20px var(--burn-b), inset 0 0 20px 5px var(--burn-a);
-  height: calc(751 * var(--u));
+  box-shadow: 4px 6px 16px var(--shadow-tint-6), inset 0 0 2px var(--burn-edge), inset 0 0 20px var(--burn-mid), inset 0 0 72px var(--burn-wash);
+  height: calc(751 * var(--v));
   left: calc(var(--x) * var(--u));
-  top: calc(30 * var(--u));
+  overflow: hidden; /* nothing printed on a folder runs off it */
+  top: calc(30 * var(--v));
   width: calc(var(--w) * var(--u));
 }
 .syw-folder__spine::before {
   background: var(--color-butter-100);
-  bottom: calc(19 * var(--u));
+  bottom: calc(19 * var(--v));
   box-shadow: 0 1px 3px var(--shadow-tint-16), inset 0 0 16px rgb(224 186 96 / 28%);
   content: "";
   left: 0;
   position: absolute;
   right: calc(var(--sheet) * var(--u));
-  top: calc(11 * var(--u));
+  top: calc(11 * var(--v));
   transition: opacity var(--motion-expressive) var(--ease-expressive);
 }
 .syw-folder--discover .syw-folder__spine { display: none; } /* the draft sheet's folder is its front */
-.syw-folder--design .syw-folder__spine { --burn-a: #b474d224; --burn-b: #c45a7d42; --burn-c: #d2748f24; --fill: var(--syw-pink); --sheet: 14; --w: 235; --x: 242; }
-.syw-folder--develop .syw-folder__spine { --burn-a: #b0684a4d; --burn-b: #c47a5c42; --burn-c: #d2967624; --fill: var(--syw-tan); --sheet: 19; --w: 194.6; --x: 469; }
-.syw-folder--deliver .syw-folder__spine { --burn-a: #8fc9fb; --burn-b: #b3d6f5; --burn-c: #35acff4d; --fill: var(--syw-blue); --sheet: 19; --w: 194.6; --x: 640.8; }
+/* each tone's burn, as on the Work page cards */
+.syw-folder--design { --burn-edge: color-mix(in srgb, var(--color-pink-500) 30%, transparent); --burn-mid: color-mix(in srgb, var(--color-pink-600) 28%, transparent); --burn-wash: color-mix(in srgb, var(--color-pink-700) 16%, transparent); }
+.syw-folder--develop { --burn-edge: color-mix(in srgb, var(--color-peach-500) 30%, transparent); --burn-mid: color-mix(in srgb, var(--color-peach-600) 28%, transparent); --burn-wash: color-mix(in srgb, var(--color-peach-700) 16%, transparent); }
+.syw-folder--deliver { --burn-edge: var(--shadow-tint-22); --burn-mid: color-mix(in srgb, var(--color-sky-700) 20%, transparent); --burn-wash: color-mix(in srgb, var(--color-sky-800) 12%, transparent); }
+.syw-folder--design .syw-folder__spine { --fill: var(--syw-pink); --sheet: 14; --w: 235; --x: 242; }
+.syw-folder--develop .syw-folder__spine { --fill: var(--syw-tan); --sheet: 19; --w: 194.6; --x: 469; }
+.syw-folder--deliver .syw-folder__spine { --fill: var(--syw-blue); --sheet: 19; --w: 194.6; --x: 640.8; }
 
-/* the faint title running up the pink folder; only shows while open */
+/* the faint title running up the pink folder, printed on its cover so it
+   stays inside the folder's edges; only shows while open */
 .syw-folder__mark {
-  bottom: calc(40 * var(--u));
+  bottom: 0;
   color: var(--color-pink-300);
   font: italic var(--font-bold) calc(76 * var(--u))/1 var(--font-family-display);
-  left: calc(var(--mx, 300) * var(--u));
+  left: calc(var(--mx, 58) * var(--u));
   opacity: 0;
+  position: absolute;
   rotate: 180deg;
+  text-align: center;
   text-transform: uppercase;
+  top: 0;
   transition: opacity var(--motion-expressive) var(--ease-expressive);
   white-space: nowrap;
   writing-mode: vertical-rl;
@@ -151,10 +166,10 @@
   background: var(--color-butter-50);
   box-shadow: 0 1px 3px var(--shadow-tint-16), 0 12px 24px var(--shadow-tint-10);
   content: "";
-  height: calc(718 * var(--u));
+  height: calc(718 * var(--v));
   left: calc(var(--lx, 704) * var(--u));
   position: absolute;
-  top: calc(46 * var(--u));
+  top: calc(46 * var(--v));
   transform: rotate(-3.38deg);
   width: calc(var(--lw, 262) * var(--u));
 }
@@ -164,21 +179,21 @@
   background: linear-gradient(90deg, transparent 18%, var(--edge) 32%);
   border-radius: 0 calc(10 * var(--u)) calc(10 * var(--u)) 0;
   display: flex;
-  height: calc(188 * var(--u));
+  height: calc(188 * var(--v));
   justify-content: flex-end;
   left: calc(var(--x) * var(--u));
   padding-right: calc(11 * var(--u));
-  top: calc(var(--y) * var(--u));
+  top: calc(var(--y) * var(--v));
   width: calc(63 * var(--u));
 }
 .syw-folder__tab > span {
   background: var(--color-butter-50);
-  border: 1px solid #c47a5c42;
-  box-shadow: 0 1px 2px var(--shadow-tint-16), inset 0 0 20px #c47a5c42, inset 0 0 5px #b0684a4d;
+  border: 1px solid color-mix(in srgb, var(--color-peach-500) 30%, transparent);
+  box-shadow: 0 1px 2px var(--shadow-tint-16), inset 0 0 20px color-mix(in srgb, var(--color-peach-500) 24%, transparent);
   color: var(--text-primary);
   display: grid;
   font: var(--font-medium) var(--text-caption)/1 var(--font-family-body);
-  height: calc(156 * var(--u));
+  height: calc(156 * var(--v));
   place-items: center;
   rotate: 180deg;
   width: calc(32 * var(--u));
@@ -192,8 +207,11 @@
 .syw-cover {
   background: var(--syw-lilac);
   border-radius: 0 calc(10 * var(--u)) calc(10 * var(--u)) 0;
-  box-shadow: 4px 6px 16px var(--shadow-tint-6), 0 12px 32px var(--shadow-tint-10), inset 0 0 96px #b474d224, inset 0 0 20px #9d5ac442, inset 0 0 20px 5px #8b4ab04d;
-  height: calc(815 * var(--u));
+  --burn-edge: color-mix(in srgb, var(--color-lavender-500) 30%, transparent);
+  --burn-mid: color-mix(in srgb, var(--color-lavender-600) 28%, transparent);
+  --burn-wash: color-mix(in srgb, var(--color-lavender-700) 16%, transparent);
+  box-shadow: 4px 6px 16px var(--shadow-tint-6), 0 12px 32px var(--shadow-tint-10), inset 0 0 2px var(--burn-edge), inset 0 0 26px var(--burn-mid), inset 0 0 90px var(--burn-wash);
+  height: calc(815 * var(--v));
   width: calc(278 * var(--u));
   z-index: 5;
 }
@@ -216,7 +234,7 @@
   position: relative;
   rotate: .84deg;
 }
-.syw-cover p { color: inherit; margin: 0; }
+.syw-cover__sheet p { color: inherit; margin: 0; }
 .syw-cover__title { font: var(--font-bold) var(--text-note-lg)/var(--leading-heading) var(--font-family-personal); }
 .syw-cover__sub { font: var(--font-regular) var(--text-caption)/var(--leading-caption) var(--font-family-body); }
 .syw-cover__sketches { align-items: center; display: flex; flex-direction: column; gap: calc(18 * var(--u)); margin-block: auto; }
@@ -260,18 +278,18 @@
     opacity var(--motion-expressive) var(--ease-expressive);
 }
 
-.syw--open .syw-cover { background: none; border-radius: 0; box-shadow: none; height: calc(904 * var(--u)); width: calc(528 * var(--u)); }
+.syw--open .syw-cover { background: none; border-radius: 0; box-shadow: none; height: calc(904 * var(--v)); width: calc(528 * var(--u)); }
 .syw--open .syw-cover::before { display: none; }
 /* the flap: a lilac sliver with a stitched edge, laid over the page */
 .syw--open .syw-cover::after {
   background: var(--syw-lilac);
   border-radius: 0 calc(8 * var(--u)) calc(8 * var(--u)) 0;
-  box-shadow: 2px 0 8px var(--shadow-tint-10), inset 0 0 20px 5px #8b4ab04d, inset -1px 0 0 var(--color-lavender-300);
+  box-shadow: 2px 0 8px var(--shadow-tint-10), inset 0 0 2px var(--burn-edge), inset 0 0 16px var(--burn-mid), inset -1px 0 0 var(--color-lavender-300);
   content: "";
-  height: calc(828 * var(--u));
+  height: calc(828 * var(--v));
   left: 0;
   position: absolute;
-  top: calc(60 * var(--u));
+  top: calc(60 * var(--v));
   width: calc(44 * var(--u));
   z-index: 2;
 }
@@ -281,36 +299,42 @@
   border-left: 0;
   border-radius: 0 calc(6 * var(--u)) calc(6 * var(--u)) 0;
   display: block;
-  height: calc(790 * var(--u));
+  height: calc(790 * var(--v));
   left: 0;
   opacity: .45;
   position: absolute;
-  top: calc(80 * var(--u));
+  top: calc(80 * var(--v));
   width: calc(26 * var(--u));
   z-index: 3;
 }
 .syw--open .syw-discover-tab { --x: 44; --y: 88; background: var(--syw-lilac-edge); padding-right: calc(6 * var(--u)); width: calc(40 * var(--u)); z-index: 8; }
-.syw--open .syw-discover-tab > span { color: var(--text-eyebrow); font-weight: var(--font-bold); height: calc(184 * var(--u)); letter-spacing: .12em; text-transform: uppercase; width: calc(28 * var(--u)); }
+.syw--open .syw-discover-tab > span { color: var(--text-eyebrow); font-weight: var(--font-bold); height: calc(184 * var(--v)); letter-spacing: .12em; text-transform: uppercase; width: calc(28 * var(--u)); }
 .syw--open .syw-folder--discover .syw-folder__photo { opacity: 0; }
 
-/* the other three fold down to slivers, a little lower on the page */
-.syw--open .syw-folder:not(.syw-folder--discover) { translate: 0 calc(56 * var(--u)); }
+/* the other three close up beside the page, a little lower. Each cover keeps
+   its full width and tucks behind the folder in front, so its top and
+   bottom edges run unbroken across the photo it sits behind. */
+.syw--open .syw-folder:not(.syw-folder--discover) { translate: 0 calc(56 * var(--v)); }
 .syw--open .syw-folder--design .syw-folder__spine { --w: 195; --x: 441; }
 .syw--open .syw-folder--design .syw-folder__spine::before { opacity: 0; } /* a plain pink face */
 .syw--open .syw-folder--design .syw-folder__photo { --px: 636; --pw: 70; }
 .syw--open .syw-folder--design .syw-folder__tab { --x: 616; --y: 180; }
-.syw--open .syw-folder--design .syw-folder__mark { --mx: 538; opacity: .28; }
-.syw--open .syw-folder--develop .syw-folder__spine { --w: 40; --x: 690; }
+.syw--open .syw-folder--design .syw-folder__mark { --mx: 97; opacity: .28; }
+.syw--open .syw-folder--develop .syw-folder__spine { --w: 170; --x: 560; }
 .syw--open .syw-folder--develop .syw-folder__photo { --px: 724; --pw: 64; }
 .syw--open .syw-folder--develop .syw-folder__tab { --x: 704; --y: 318; }
-.syw--open .syw-folder--deliver .syw-folder__spine { --w: 60; --x: 770; }
+.syw--open .syw-folder--deliver .syw-folder__spine { --w: 180; --x: 650; }
 .syw--open .syw-folder--deliver .syw-folder__photo { --px: 824; --pw: 70; }
 .syw--open .syw-folder--deliver .syw-folder__tab { --x: 804; --y: 552; }
-.syw--open .syw-folder--deliver { --lx: 830; --lw: 90; }
+.syw--open .syw-folder--deliver { --lx: 826; --lw: 76; }
 
 /* the panel: the heading stays for screen readers only, and the story is
-   centred on the stage, so SD settles at a different height for each pin */
-.syw--open .syw__panel { padding-inline: var(--space-5); }
+   centred in its half, so SD settles at a different height for each pin.
+   The space on top keeps SD below the site header when the folders are in
+   view. */
+.syw--open .syw__panel { padding: var(--nav-height) var(--space-8) 0; }
+.syw--open .syw__panel > div { margin-inline: auto; max-width: 34rem; width: 100%; }
+.syw--open .syw__stage { justify-self: end; width: calc(911 * var(--u)); }
 .syw--open .syw__title { clip: rect(0 0 0 0); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 
 /* very wide screens: the folders no longer touch the edge, so close them */
@@ -332,7 +356,8 @@
   .syw__stage { grid-row: 1; }
   .syw__panel { grid-column: 1; grid-row: 2; justify-self: center; width: min(30rem, 100% - 2 * var(--space-5)); }
   /* room for the longest pin, so stepping through them never resizes the page */
-  .syw--open .syw__panel { min-height: 45rem; padding-inline: 0; }
+  .syw--open .syw__panel { min-height: 45rem; padding: 0; }
+  .syw--open .syw__stage { justify-self: stretch; width: auto; }
 }
 
 /* ---------- phone: panel first, folders stacked with tabs on top ---------- */

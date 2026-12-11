@@ -20,6 +20,7 @@ export const discoverFolder = {
     {
       intro: { text: BEFORE_FIGMA },
       visual: "payment",
+      caption: "Three ways to pay. Each one breaks differently.", // shows on the desktop page only
       note: { title: "Discovery is vital.", text: "Understanding and meeting user & stakeholder requirements are the first step to a great final product." },
       sections: [
         { heading: "The brief", text: "The Copyright Office was replacing Siebel, the legacy system behind its registration accounting. Payments arrive three ways: card at the walk-in public records office, online through Pay.gov, and checks mailed with an application. Each path has its own handoffs, checks and failure points. Before anyone redesigned the screens, someone had to understand how money actually moves through the office. That was my job." },
@@ -32,7 +33,6 @@ export const discoverFolder = {
       sheetIntro: { lead: "So I followed the money.", text: "Demos with accounting helped to show how workflows work currently, and illustrated pain points from the disjointed connection of processes." },
       visual: "payment",
       caption: "Three ways to pay. Each one breaks differently.",
-      captionAfter: "legacy", // on the desktop page the note sits between the Siebel screen and the hub
       note: { title: "Follow the money.", text: "Three ways in meant three ways for a payment to go wrong." },
       pin: { heading: "Follow the money", text: "I traced every payment path through the legacy Siebel views: account summary, transaction history and payment allocation." },
     },
@@ -47,6 +47,7 @@ export const discoverFolder = {
       intro: { text: BEFORE_FIGMA },
       visual: "workspace",
       caption: "A hub that links to their portals. It takes nothing from them.",
+      captionUnder: "workspace", // on the desktop page this note sits under the hub, not above it
       note: { title: "Discovery is vital.", text: "Taking a little more time to review the history of the project led to a positive result." },
       pin: { heading: "Stakeholder management", text: "Accounting got its own workspace and a dedicated team, with a weekly design check-in." },
       proof: "The Copyright Office was not only looking to improve their workflows, they needed to find a new home dedicated to their team’s work. The system needed to be better understood and rejoined as it was fragmented across the 8 silos in the Copyright Office. I led meetings with teams across engineering, accounting staff, PMs, and the Product Owner in order to develop buy-in. Through demos and continued discussion the first task of accounting discovery yielded a goal the accounting staff had been advocating for, for over the past several years.",

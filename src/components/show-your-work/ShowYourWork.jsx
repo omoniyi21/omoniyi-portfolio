@@ -148,8 +148,9 @@ export default function ShowYourWork() {
             <picture className="syw-folder__photo">
               <img src={tall} alt="" loading="lazy" decoding="async" />
             </picture>
-            <span className="syw-folder__spine" />
-            {id === "design" && <span className="syw-folder__mark">show your work</span>}
+            <span className="syw-folder__spine">
+              {id === "design" && <span className="syw-folder__mark">show your work</span>}
+            </span>
             {id !== "discover" && <span className="syw-folder__tab"><span>{label}</span></span>}
           </div>
         ))}
