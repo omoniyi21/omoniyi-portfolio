@@ -10,7 +10,7 @@ export const tylerRecommendation = {
   relationship: "Managed me directly",
   org: "Aretum",
   logo: "/studio-logos/aretum.webp",
-  logoSize: [40, 40], // as placed in the Figma card
+  logoSize: [48, 48], // pixels inside its ring, as placed in Figma
 
   systems:
     "She’s shown ability to think and design at a high level of abstraction while leading a design system UX team, while also delivering UX for niche, business-logic heavy systems and feature teams.",
@@ -26,8 +26,8 @@ export const stephenRecommendation = {
   title: "Design Lead, U.S. Copyright Office",
   relationship: "Senior colleague",
   org: "Library of Congress",
-  logo: "/studio-logos/library-of-congress.png",
-  logoSize: [46, 34],
+  logo: "/studio-logos/library-of-congress-clear.webp",
+  logoSize: [54, 14],
   systems:
     "When we audited the search component, she ran the facilitation: she organized the sessions, kept a complex set of stakeholder opinions focused, and turned the findings into a clear redesign.",
   highlights: ["she ran the facilitation", "turned the findings into a clear redesign"],
