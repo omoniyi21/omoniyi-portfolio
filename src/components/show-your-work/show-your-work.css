@@ -12,7 +12,7 @@
    Folder colors are the bento tones from the Work page (cardTints.js):
    lavender, pink, peach and sky, each with its burned edge.
      1201px and up: folders left, panel right
-     601 to 1200px: folders edge to edge, panel under them
+     601 to 1200px: panel first, folders edge to edge under it
      600px and down: panel first, then the folders as a stack of cards */
 
 .syw {
@@ -343,7 +343,7 @@
   .syw-cover { border-radius: calc(10 * var(--u)); }
 }
 
-/* ---------- tablet: panel under the folders ---------- */
+/* ---------- tablet: panel first, folders under it ---------- */
 @media (max-width: 1200px) {
   .syw, .syw--open {
     --u: min(calc(100vw / 925), 1.1px);
@@ -353,8 +353,8 @@
     padding-block: var(--space-10);
     grid-template-rows: auto;
   }
-  .syw__stage { grid-row: 1; }
-  .syw__panel { grid-column: 1; grid-row: 2; justify-self: center; width: min(30rem, 100% - 2 * var(--space-5)); }
+  .syw__stage { grid-row: 2; }
+  .syw__panel { grid-column: 1; grid-row: 1; justify-self: center; width: min(30rem, 100% - 2 * var(--space-5)); }
   /* room for the longest pin, so stepping through them never resizes the page */
   .syw--open .syw__panel { min-height: 45rem; padding: 0; }
   .syw--open .syw__stage { justify-self: stretch; width: auto; }
