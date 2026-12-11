@@ -1,7 +1,7 @@
 import { flushSync } from "react-dom";
 import { isMotionReduced } from "./motionPreference";
 
-const HEROES = ".casefile__hero, .study-hero";
+const HEROES = ".casefile__hero";
 
 // Case studies load on demand, so the page can paint a beat after the route
 // changes. The browser takes its "after" picture when this resolves: wait for
