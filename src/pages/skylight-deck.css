@@ -1,8 +1,8 @@
 /* Skylight interview deck (/skylight). Stardust Notebook foundations:
    cream paper, ink, lavender accent, plum emphasis, Newsreader + Satoshi. */
 .deck {
-  --deck-paper: var(--background-page);
-  --deck-ink: var(--color-black);
+  --deck-paper: var(--bg-canvas);
+  --deck-ink: var(--text-primary);
   --deck-iris: var(--color-lavender-500);
   --deck-plum: var(--color-pink-800);
   --deck-rule: rgb(23 23 23 / 7%);

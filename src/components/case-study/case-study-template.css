@@ -30,7 +30,7 @@
 
 /* ---------- back link ---------- */
 .casefile__back { margin-bottom: var(--space-8); }
-.casefile__back a { align-items: center; color: inherit; display: inline-flex; font-size: var(--text-body-sm); gap: var(--space-2); min-height: 2.75rem; text-decoration: underline; text-underline-offset: 4px; }
+.casefile__back a { align-items: center; color: inherit; display: inline-flex; font-size: var(--text-body-sm); gap: var(--space-2); min-height: 2.75rem; }
 
 /* ---------- hero: the Work card morphs into this block ---------- */
 .casefile__hero {
@@ -40,22 +40,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   view-transition-name: case-card;
 }
-.casefile__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-6); padding: 0; }
-/* Tag: outlined pill */
-.casefile__tags li {
-  align-items: center;
-  background: var(--color-butter-50);
-  border: 1px solid var(--color-ink-900);
-  border-radius: var(--radius-pill);
-  display: inline-flex;
-  font: var(--font-bold) var(--text-micro)/1 var(--font-family-body);
-  letter-spacing: .06em;
-  margin: 0;
-  min-height: 2rem;
-  padding: 0 var(--space-3);
-  text-transform: uppercase;
-}
-.casefile__context { color: var(--text-secondary); font-size: var(--text-body-sm); line-height: 1.5; margin: 0 0 var(--space-2); }
+.casefile__tags { margin: 0 0 var(--space-6); }
+.casefile__context { text-transform: lowercase; color: var(--text-secondary); font-size: var(--text-body-sm); line-height: 1.5; margin: 0 0 var(--space-2); }
 .casefile h1 { font-size: var(--text-display-lg); font-weight: var(--font-regular); letter-spacing: var(--tracking-display); line-height: var(--leading-display); margin: 0 0 var(--space-6); }
 .casefile__summary { color: var(--text-secondary); font-size: var(--text-body); line-height: var(--leading-body); margin: 0; max-width: 52ch; }
 .casefile__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-6) 0; }
@@ -82,8 +68,6 @@
 }
 .casefile-evidence:nth-of-type(2) .casefile-evidence__card { rotate: -1.1deg; }
 .casefile-evidence:nth-of-type(3) .casefile-evidence__card { rotate: 1.4deg; }
-a.casefile-evidence__card:hover { box-shadow: var(--shadow-folder); }
-:is(a.casefile-evidence__card:hover .casefile-evidence__detail, a.casefile-evidence__detail:hover) { color: var(--link-default); text-decoration: underline; text-underline-offset: 3px; }
 .casefile-evidence__image { aspect-ratio: 4 / 1.15; object-fit: cover; object-position: left top; width: 100%; }
 /* the buttons and inputs sit a fifth of the way down the sheet */
 .casefile-evidence__image--house-component-sheet { object-position: left 23.5%; }
@@ -177,7 +161,7 @@ a.casefile-evidence__detail:focus-visible { outline-offset: -4px; }
 }
 h3.casefile-record__tab { margin-left: var(--space-6) !important; }
 button.casefile-record__tab { cursor: pointer; }
-button.casefile-record__tab[aria-selected="false"] { background: color-mix(in srgb, var(--tab) 60%, var(--background-page)); }
+button.casefile-record__tab[aria-selected="false"] { background: color-mix(in srgb, var(--tab) 60%, var(--bg-canvas)); }
 button.casefile-record__tab[aria-selected="false"]:hover { background: var(--tab); }
 .casefile button.casefile-record__tab:focus-visible { outline-offset: -4px; }
 .casefile-record__sheet {

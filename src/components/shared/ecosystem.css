@@ -1,9 +1,6 @@
 .ecosystem-signature{display:flex;align-items:flex-end;white-space:nowrap;color:inherit;line-height:1;--mark-zoom:.8}
 .ecosystem-signature--ui{--mark-zoom:.7}
 .ecosystem-signature .ecosystem-wordmark{display:inline-block;color:inherit;text-decoration:none;zoom:var(--mark-zoom)}
-.ecosystem-divider{opacity:.4;font-size:var(--text-body-sm)}
-.ecosystem-space{font-size:var(--text-caption);font-weight:400;letter-spacing:.01em}
-.ecosystem-signature--studio .ecosystem-space{font-family:var(--studio-serif);font-style:italic;font-size:var(--text-body-sm)}
 .ecosystem-switcher{display:flex;align-items:center;flex-wrap:wrap;gap:0;font-size:var(--text-micro);line-height:1.5}
 .ecosystem-switcher>span{display:inline-flex;align-items:center}
 .ecosystem-switcher a{display:inline-flex;align-items:center;gap:var(--space-1);color:inherit;text-decoration:none;opacity:.66;padding:var(--space-2) var(--space-1);white-space:nowrap}

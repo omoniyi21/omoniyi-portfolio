@@ -24,7 +24,7 @@ export default function Footer() {
             <GithubIcon size={16} />
           </a>
         </div>
-        <p>Issue No. 01<br />Phoenix • Arizona<br />Designed by Omoniyi</p>
+        <p>Issue No. 01<br />Phoenix, AZ<br />Designed by Omoniyi</p>
         <p className="site-footer__credit">
           Icons: <a href="https://github.com/webalys-hq/streamline-vectors" target="_blank" rel="noreferrer">Guidance by Streamline</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
         </p>
@@ -33,7 +33,6 @@ export default function Footer() {
       </div>
       <p>Omoniyi Alimi <span aria-hidden="true">©</span></p>
       </div>
-      <span className="site-footer__trail" aria-hidden="true">✦ · · · ✦</span>
       <img loading="lazy" decoding="async"
         className="site-footer__stardust"
         src={SleepingStardust}

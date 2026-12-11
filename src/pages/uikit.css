@@ -1,10 +1,10 @@
 .oui-page {
   --font-family-display: "IBM Plex Sans", sans-serif;
-  --oui-page: var(--background-page, var(--color-butter-100));
+  --oui-page: var(--bg-canvas, var(--color-butter-100));
   --oui-ink: var(--text-primary, var(--color-ink-900));
   --oui-muted: var(--color-ink-500);
-  --oui-surface: var(--surface-primary, #fff);
-  --oui-soft: var(--background-page-alt, var(--color-lavender-50));
+  --oui-surface: var(--color-white, #fff);
+  --oui-soft: var(--color-lavender-50, var(--color-lavender-50));
   --oui-accent: var(--color-plum-200);
   --oui-pink: var(--color-pink-100);
   --oui-border: var(--color-ink-200);

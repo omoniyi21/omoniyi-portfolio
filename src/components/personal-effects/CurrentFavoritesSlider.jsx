@@ -45,7 +45,6 @@ export default function CurrentFavoritesSlider() {
       <div className="favorites-slider__intro">
         <p id="favorites-slider-title" className="favorites-slider__eyebrow">
           <span>What’s On My Mind</span>
-          <span className="favorites-slider__glyph" aria-hidden="true">✦</span>
         </p>
         <span className="favorites-slider__count">
           {String(index + 1).padStart(2, "0")} / {String(artifacts.length).padStart(2, "0")}

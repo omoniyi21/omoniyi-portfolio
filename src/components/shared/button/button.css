@@ -76,7 +76,7 @@
     .button--primary {
 
       background: var(--gradient-brand-primary);
-      color: var(--text-on-brand);
+      color: var(--color-ink-900);
       border: 1.5px solid  var(--color-lavender-500);
       box-shadow:
       0 4px 8px rgba(119, 63, 247, 0.06),
@@ -124,7 +124,7 @@
   
     color: var(--text-primary);
   
-    border-color: var(--border-default);
+    border-color: var(--edge-default);
   }
   
   .button--secondary:hover {

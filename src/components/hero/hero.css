@@ -24,9 +24,7 @@
   --postcard-stock-portrait-size: 740px 1248px;
   --postcard-note-base: var(--color-butter-50);
   --postcard-note-paper: color-mix(in srgb, var(--postcard-note-base) 50%, var(--color-white));
-  --postcard-ghost-paper: var(--background-page-alt);
-  --postcard-airmail-lilac: oklch(from var(--color-lilac-300) calc(l - .1) calc(c * 1.35) h);
-  --postcard-airmail-peach: oklch(from var(--color-peach-300) calc(l - .08) calc(c * 1.5) h);
+  --postcard-ghost-paper: var(--color-lavender-50);
   --canyon-shadow: var(--color-pink-800);
   --canyon-sky: var(--color-sky-200);
   --canyon-light: var(--color-butter-200);
@@ -252,9 +250,12 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   min-height: 40px;
   font: var(--font-medium) 15px var(--font-family-body);
   color: var(--postcard-ink);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-productive-long) var(--ease-productive);
 }
-.hero-see-all:hover { color: #5B3FFF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.hero-see-all:hover { text-decoration-color: transparent; }
 .hero-arrow { flex: none; }
 
 /* ---------- buttons ---------- */

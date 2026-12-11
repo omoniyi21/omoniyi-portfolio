@@ -58,7 +58,7 @@ export function SeeAllLink({ className = "" }) {
   return (
     <Link to="/work" className={`hero-see-all ${className}`.trim()} data-track="hero_see_all_click">
       wish you were there? see all the work
-      <Icon name="arrow-right" size={16} strokeWidth={1.5} className="hero-arrow" />
+      <Icon name="arrow-right" size={16} className="hero-arrow" />
     </Link>
   );
 }
@@ -69,9 +69,9 @@ export function SeeAllLink({ className = "" }) {
 export function Squiggle({ className = "" }) {
   return (
     <svg className={`hero-squiggle ${className}`.trim()} viewBox="0 0 170 34" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <path d="M4 14 C 30 6, 62 20, 92 12 C 110 7, 122 4, 128 9 C 135 15, 124 24, 116 20 C 108 16, 118 6, 134 8 C 148 10, 156 16, 166 13" stroke="#5B3FFF" strokeWidth="1.8" />
-      <path d="M10 24 C 40 19, 70 27, 104 22" stroke="#FF3D7F" strokeWidth="1.4" strokeOpacity=".8" />
-      <circle cx="160" cy="24" r="2.2" fill="#F5B400" />
+      <path d="M4 14 C 30 6, 62 20, 92 12 C 110 7, 122 4, 128 9 C 135 15, 124 24, 116 20 C 108 16, 118 6, 134 8 C 148 10, 156 16, 166 13" stroke="var(--color-lavender-700)" strokeWidth="1.8" />
+      <path d="M10 24 C 40 19, 70 27, 104 22" stroke="var(--color-pink-400)" strokeWidth="1.4" strokeOpacity=".8" />
+      <circle cx="160" cy="24" r="2.2" fill="var(--color-butter-400)" />
     </svg>
   );
 }

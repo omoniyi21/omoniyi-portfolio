@@ -51,7 +51,7 @@
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
-.space-mark--studio.space-mark--light { background: var(--color-white); border-color: var(--color-lavender-50); color: #000000; }
+.space-mark--studio.space-mark--light { background: var(--color-white); border-color: var(--color-lavender-50); color: var(--color-ink-900); }
 .space-mark--studio.space-mark--dark { background: var(--color-pink-800); border-color: var(--color-pink-900); color: var(--color-peach-50); }
 
 /* 03 — The Foundations: omoniyi. + ui tag */

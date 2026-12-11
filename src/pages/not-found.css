@@ -61,7 +61,6 @@
   margin: 0;
 }
 
-.not-found__eyebrow span { color: var(--color-pink-500); font-size: var(--text-body-sm); margin-left: var(--space-1); }
 
 .not-found__stardust {
   align-self: center;

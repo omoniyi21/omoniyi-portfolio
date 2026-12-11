@@ -61,7 +61,7 @@
     padding: var(--space-6) var(--space-5) var(--space-5);
     border: 1px solid rgb(17 17 17 / 10%);
     border-radius: var(--radius-xl);
-    background: var(--surface-secondary);
+    background: var(--color-ink-50);
     transition: transform var(--motion-productive-long) cubic-bezier(.22, 1, .36, 1), box-shadow var(--motion-productive-long) ease, border-color var(--motion-productive-long) ease;
 }
 
@@ -118,7 +118,7 @@
 
 .process-card__note {
     font-style: normal;
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     font-family: var(--font-family-body);
     font-size: var(--text-micro);
 }
@@ -193,7 +193,7 @@
     z-index: var(--z-base);
     border: 1px solid rgb(17 17 17 / 10%);
     border-radius: inherit;
-    background: var(--surface-secondary);
+    background: var(--color-ink-50);
     transition: border-color var(--motion-productive-long) ease;
 }
 

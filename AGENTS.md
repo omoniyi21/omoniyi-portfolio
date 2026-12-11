@@ -42,8 +42,8 @@ code. On this site:
   renders on every page.
 
 **`craft-design-engineering`** (Craft). Use it when building or reviewing UI.
-Its rules hold here: instant hover, transitions (not keyframes) for anything
-a person can toggle, a faint inner outline on images, tabular numbers for
+Its rules hold here, except its "instant hover": on this site every hover
+state fades or glides. Use transitions (not keyframes) for anything a person can toggle, a faint inner outline on images, tabular numbers for
 changing digits, and spending motion only on rare moments.
 
 ## Design rules for this site
@@ -78,6 +78,11 @@ changing digits, and spending motion only on rare moments.
 
 ## Icon buttons, tags, glass
 
+- Tags use the shared `.tag` class (`src/components/shared/tag/tag.css`): an outlined lavender/700 pill, never filled.
+- Eyebrows use `--text-eyebrow` (lavender/700). Errors use `--error` (pink/700), never red.
+- Text links are Satoshi and underlined at rest. The underline fades out on hover.
+- No ✦ glyphs. The only star of that kind is printed in the hero's ink stamp.
+- Corners never get rounder than the sharp card they sit in.
 - Arrow-only controls use the shared `.icon-button` class (`src/components/shared/button/icon-button.css`) with `icon-button--prev` or `--next`, an `aria-label`, and an 18px icon at 1.25 stroke. At the end of a list they go disabled, never hidden.
 - Glass cards take their fill from `--glass-plain` or a `--glass-*` tint in `tokens/gradients.css`, with `--glass-blur`, a `--glass-edge` border and 16px corners. Text on a tint is ink/900, ink/700 or plum/800; lavender/700 and ink/500 go on plain glass only.
 - Recommendation highlights come from `highlights` in `src/data/recommendations.js`; the quotes stay verbatim.

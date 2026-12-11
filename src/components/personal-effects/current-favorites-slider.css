@@ -35,12 +35,6 @@
   text-transform: uppercase;
 }
 
-.favorites-slider__glyph {
-  color: var(--color-lavender-500);
-  font-size: var(--text-caption);
-  line-height: 1;
-}
-
 .favorites-slider .favorites-slider__count {
   font-variant-numeric: tabular-nums; /* digits stay put as the count changes */
   color: rgb(44 37 48 / 55%);

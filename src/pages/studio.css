@@ -7,7 +7,7 @@
    ========================================================================== */
 
 .studio-page {
-  --studio-cream: var(--background-page, var(--color-butter-100));
+  --studio-cream: var(--bg-canvas, var(--color-butter-100));
   --studio-parchment: var(--color-peach-100);
   --studio-parchment-deep: var(--color-butter-200);
   --studio-ink: var(--color-ink-900);

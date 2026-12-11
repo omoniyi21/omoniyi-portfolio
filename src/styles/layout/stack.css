@@ -14,11 +14,3 @@
   
     gap: var(--space-6);
   }
-  
-  .stack--sm {
-    gap: var(--space-3);
-  }
-  
-  .stack--lg {
-    gap: var(--space-12);
-  }

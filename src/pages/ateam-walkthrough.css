@@ -3,7 +3,7 @@
 
 .walkthrough {
   --wt-line: rgb(23 21 29 / 14%);
-  --wt-accent: var(--brand-primary);
+  --wt-accent: var(--color-lavender-700);
   color: var(--text-primary);
   font-family: var(--font-family-body);
   min-height: 100svh;
