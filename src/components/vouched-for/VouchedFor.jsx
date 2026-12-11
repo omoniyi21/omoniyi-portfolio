@@ -61,6 +61,7 @@ export default function VouchedFor() {
   return (
     <section className="vouched" aria-labelledby="vouched-title">
       <h2 id="vouched-title" className="vouched__title">vouched for</h2>
+      <p className="vouched__intro">The teams and agencies I’ve designed for + some of them left a note</p>
       <LogoRow interactive={!phone} />
       {phone && <SingleView />}
     </section>

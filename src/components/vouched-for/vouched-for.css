@@ -11,8 +11,17 @@
 .vouched__title {
   font: var(--font-regular) var(--text-display-xl)/var(--leading-display) var(--font-family-display);
   letter-spacing: var(--tracking-display);
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-4);
   text-align: center;
+}
+.vouched__intro {
+  color: var(--text-secondary);
+  font: var(--font-regular) var(--text-body)/var(--leading-body) var(--font-family-body);
+  margin: 0 auto var(--space-4);
+  max-width: 46rem;
+  padding-inline: var(--space-5);
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* ---------- a company mark: logo in a brush-stroke ring ---------- */
@@ -39,7 +48,9 @@
   display: flex;
   flex: none;
 }
-.vouched-row:is(:hover, :focus-within, .is-paused) .vouched-row__track { animation-play-state: paused; }
+.vouched-row:is(:focus-within, .is-paused) .vouched-row__track { animation-play-state: paused; }
+/* only where there is a real pointer: on touch screens hover sticks after a tap */
+@media (hover: hover) { .vouched-row__window:hover .vouched-row__track { animation-play-state: paused; } }
 @keyframes vouched-drift { to { transform: translateX(calc(-100% / var(--copies))); } }
 
 .vouched-row__set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
@@ -48,41 +59,18 @@
 .vouched-row__connector { height: 1.1875rem; margin: 0 -.5rem; max-width: none; width: 5.4375rem; }
 .vouched-row__tile { background: none; border: 0; border-radius: 50%; display: block; padding: 0; }
 .vouched-row__tile--opens { cursor: pointer; position: relative; }
-/* a lavender wash inside the ring says there is something to read */
-.vouched-row__tile--opens::before {
-  background: var(--color-lavender-100);
-  border-radius: 50%;
-  content: "";
-  inset: .25rem;
-  opacity: .6;
-  position: absolute;
-  transition: opacity var(--motion-productive-long) var(--ease-productive);
-}
-.vouched-row__tile--opens:is(:hover, :focus-visible, [aria-expanded="true"])::before { opacity: 1; }
+/* the ones with something to read lean in a little */
+.vouched-row__tile--opens .vouched-mark { transition: scale var(--motion-productive-long) var(--ease-productive); }
+.vouched-row__tile--opens:is(:hover, :focus-visible, [aria-expanded="true"]) .vouched-mark { scale: 1.08; }
 .vouched-row__tile--opens:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
-
-.vouched-row__pause {
-  background: none;
-  border: 0;
-  color: var(--link-default);
-  cursor: pointer;
-  display: block;
-  font: var(--font-medium) var(--text-caption)/1 var(--font-family-body);
-  margin-inline: auto;
-  min-height: 2.75rem;
-  min-width: 4rem;
-  text-decoration: underline 1px currentColor;
-  text-underline-offset: 4px;
-  transition: color var(--motion-productive-long) var(--ease-productive), text-decoration-color var(--motion-productive-long) var(--ease-productive);
-}
-.vouched-row__pause:hover { color: var(--link-hover); text-decoration-color: transparent; }
-.vouched-row__pause:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: -4px; }
 
 /* Motion off: one set, centred, wrapping where it needs to. */
 .vouched-row--still .vouched-row__window { height: auto; -webkit-mask-image: none; mask-image: none; min-height: 18rem; }
 .vouched-row--still .vouched-row__track { animation: none; flex: 1; }
 .vouched-row--still .vouched-row__set { flex: 1; flex-wrap: wrap; gap: var(--space-6) 0; justify-content: center; padding-inline: var(--space-5); }
 .vouched-row--still .vouched-row__item:not(.is-linked) { padding-inline: var(--space-5); }
+/* the line from the logo before has to reach this one */
+.vouched-row--still .vouched-row__item.is-linked + .vouched-row__item { padding-left: 0; }
 
 /* ---------- the business card ---------- */
 .vouched-card {
@@ -156,5 +144,7 @@
 /* ---------- reduced motion: the card appears in place ---------- */
 @media (prefers-reduced-motion: reduce) {
   .vouched-row__card { transform: translateY(-50%) !important; }
+  .vouched-row__tile--opens .vouched-mark { scale: none !important; }
 }
 :root[data-motion="reduce"] .vouched-row__card { transform: translateY(-50%) !important; }
+:root[data-motion="reduce"] .vouched-row__tile--opens .vouched-mark { scale: none !important; }
