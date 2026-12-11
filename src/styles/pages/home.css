@@ -1,10 +1,21 @@
 /* The page itself: Figma’s home glow and browned edge, held to the screen
    while the paper scrolls over it. A fixed layer, not background-attachment,
-   which iOS ignores; lvh so it doesn’t jump when a phone’s toolbar hides. */
-html:has(.home-journal) { background-image:none; }
-html:has(.home-journal)::before {
- content:""; position:fixed; inset:0 0 auto; height:100vh; height:100lvh; z-index:-2; pointer-events:none;
- background:var(--page-gradient-home); box-shadow:var(--page-burn);
+   which iOS ignores; lvh so it doesn’t jump when a tablet’s toolbar hides. */
+@media(min-width:601px) {
+ html:has(.home-journal) { background-image:none; }
+ html:has(.home-journal)::before {
+  content:""; position:fixed; inset:0 0 auto; height:100vh; height:100lvh; z-index:-2; pointer-events:none;
+  background:var(--page-gradient-home); box-shadow:var(--page-burn);
+ }
+}
+/* Phones keep the site's all-over butter (--page-gradient, globals.css), and
+   the graph paper builds instead of easing off: nothing at the top, clearest
+   by the time you reach let's chat, about four fifths of the way down. */
+@media(max-width:600px) {
+ html:has(.home-journal) body::before {
+  -webkit-mask-image:linear-gradient(transparent, #000 78%);
+  mask-image:linear-gradient(transparent, #000 78%);
+ }
 }
 /* the footer follows close behind the note card */
 .home-journal.section { padding-bottom:0; }
