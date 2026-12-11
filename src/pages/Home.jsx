@@ -5,6 +5,8 @@ import "../lib/reveal.css";
 import ObservationsNotebook from "../components/observations/ObservationsNotebook";
 import PersonalEffects from "../components/personal-effects/PersonalEffects";
 import Hero from "../components/hero/Hero";
+import ShowYourWork from "../components/show-your-work/ShowYourWork";
+import VouchedFor from "../components/vouched-for/VouchedFor";
 import WriteMe from "../components/contact/WriteMe";
 import LaunchKitPopup from "../components/popup/LaunchKitPopup";
 import { usePersona } from "../lib/personaContext";
@@ -24,11 +26,11 @@ function Home() {
           gap: "2rem",
         }}
       >
-        
-      <div className="home-journal__opening">
-        <Hero persona={persona} />
-
-      </div>
+        <div className="home-journal__opening">
+          <Hero persona={persona} />
+        </div>
+        <ShowYourWork />
+        <VouchedFor />
       <PersonalEffects>
       </PersonalEffects>
       <ObservationsNotebook />
