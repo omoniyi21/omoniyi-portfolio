@@ -12,7 +12,7 @@ import { isMotionReduced, onMotionPreferenceChange } from "./motionPreference";
 // moment keyboard focus lands inside a section.
 const SECTIONS = {
   ".vouched": ":scope > *",
-  ".process-section": ".process-section__opening, .process-section__grid > li",
+  ".syw": ":scope > *",
   ".personal-effects": ":scope > *",
   ".observations-notebook": ":scope > *",
   ".write-me": ":scope > *",
