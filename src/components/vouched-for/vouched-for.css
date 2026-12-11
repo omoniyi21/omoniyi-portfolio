@@ -1,241 +1,160 @@
-/* Vouched For: recommendations as business cards lying flat on the desk.
-   Values follow the Figma frame "recs" (Show Your Work · Editorial files).
-   The card keeps the site's cardstock and sharp corners, with the Figma's
-   burned edges on top and a hairline ink/200 edge. Names and roles are
-   plum/800, and a tight contact shadow keeps the card lying flat. */
+/* Vouched For: company marks on a slow loop, and the recommendations behind
+   two of them. Values follow the Figma frame "vouched for v4". Sizes are in
+   rem so the section grows with the page on very large screens. */
 
 .vouched {
-  --vouched-gap: clamp(2.5rem, 7vw, 6.5625rem); /* 105px between cards */
   --vouched-ink: var(--color-plum-800);
-  margin-inline: auto;
-  max-width: 75.25rem; /* two 549px cards and the 105px gap */
-  padding-block: clamp(1rem, 3vw, 2rem);
+  padding-block: var(--space-10);
   width: 100%;
 }
 
-.vouched__header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0 auto clamp(2rem, 4.5vw, 3.9rem);
+.vouched__title {
+  font: var(--font-regular) var(--text-display-xl)/var(--leading-display) var(--font-family-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-6);
   text-align: center;
 }
 
-.vouched__title {
-  color: var(--color-ink-900);
-  font: var(--font-regular) var(--text-display-lg)/var(--leading-display) var(--font-family-display);
-  margin: 0;
+/* ---------- a company mark: logo in a brush-stroke ring ---------- */
+.vouched-mark { display: grid; flex: none; height: 4.6875rem; place-items: center; position: relative; width: 4.9375rem; }
+.vouched-mark__ring { height: 4.625rem; max-width: none; position: absolute; rotate: .8deg; width: 4.875rem; }
+.vouched-mark__logo { height: var(--logo-h); max-width: none; object-fit: contain; position: relative; width: var(--logo-w); }
+
+/* ---------- the row ---------- */
+.vouched-row {
+  /* edge to edge: the marks come in from one side of the screen and leave by the other */
+  margin-inline: calc(50% - 50vw);
+  position: relative;
 }
-
-.vouched__subtitle {
-  color: var(--color-ink-600);
-  font: 400 clamp(1.05rem, 1.6vw, 1.25rem) / 1.35 var(--font-family-body);
-  margin: 0;
+.vouched-row__window {
+  align-items: center;
+  display: flex;
+  height: 18rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  overflow: hidden;
 }
+.vouched-row__track {
+  animation: vouched-drift 48s linear infinite;
+  display: flex;
+  flex: none;
+}
+.vouched-row:is(:hover, :focus-within, .is-paused) .vouched-row__track { animation-play-state: paused; }
+@keyframes vouched-drift { to { transform: translateX(calc(-100% / var(--copies))); } }
 
-/* ---------- the card ---------- */
+.vouched-row__set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+.vouched-row__item { align-items: center; display: flex; margin: 0; padding-right: var(--space-32); }
+.vouched-row__item.is-linked { padding-right: 0; }
+.vouched-row__connector { height: 1.1875rem; margin: 0 -.5rem; max-width: none; width: 5.4375rem; }
+.vouched-row__tile { background: none; border: 0; border-radius: 50%; display: block; padding: 0; }
+.vouched-row__tile--opens { cursor: pointer; position: relative; }
+/* a lavender wash inside the ring says there is something to read */
+.vouched-row__tile--opens::before {
+  background: var(--color-lavender-100);
+  border-radius: 50%;
+  content: "";
+  inset: .25rem;
+  opacity: .6;
+  position: absolute;
+  transition: opacity var(--motion-productive-long) var(--ease-productive);
+}
+.vouched-row__tile--opens:is(:hover, :focus-visible, [aria-expanded="true"])::before { opacity: 1; }
+.vouched-row__tile--opens:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
 
+.vouched-row__pause {
+  background: none;
+  border: 0;
+  color: var(--link-default);
+  cursor: pointer;
+  display: block;
+  font: var(--font-medium) var(--text-caption)/1 var(--font-family-body);
+  margin-inline: auto;
+  min-height: 2.75rem;
+  min-width: 4rem;
+  text-decoration: underline 1px currentColor;
+  text-underline-offset: 4px;
+  transition: color var(--motion-productive-long) var(--ease-productive), text-decoration-color var(--motion-productive-long) var(--ease-productive);
+}
+.vouched-row__pause:hover { color: var(--link-hover); text-decoration-color: transparent; }
+.vouched-row__pause:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: -4px; }
+
+/* Motion off: one set, centred, wrapping where it needs to. */
+.vouched-row--still .vouched-row__window { height: auto; -webkit-mask-image: none; mask-image: none; min-height: 18rem; }
+.vouched-row--still .vouched-row__track { animation: none; flex: 1; }
+.vouched-row--still .vouched-row__set { flex: 1; flex-wrap: wrap; gap: var(--space-6) 0; justify-content: center; padding-inline: var(--space-5); }
+.vouched-row--still .vouched-row__item:not(.is-linked) { padding-inline: var(--space-5); }
+
+/* ---------- the business card ---------- */
 .vouched-card {
-  aspect-ratio: 549 / 300;
   background: var(--color-butter-50) url("../../assets/textures/cardstock.webp") center / 100% 100% no-repeat;
-  border: 0.5px solid var(--color-ink-200);
-  border-radius: 3px;
+  border: .5px solid var(--color-ink-200);
+  border-radius: 0;
   box-shadow:
     /* the Figma's burned paper edges */
     inset 0 0 96px rgb(236 208 140 / 14%),
     inset 0 0 20px rgb(224 186 96 / 28%),
     inset 0 0 20px 5px rgb(180 116 210 / 14%),
-    /* lying flat: a tight contact shadow, darker along the bottom edge */
-    0 1px 1px rgb(17 17 17 / 10%),
-    0 2px 3px -1px rgb(17 17 17 / 14%);
-  color: var(--color-ink-900);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin: 0; /* overrides the site's li + li spacing */
-  padding: var(--space-6) var(--space-8) var(--space-8) var(--space-6);
-  /* keeps the screen-reader-only text inside the card */
-  position: relative;
-  scroll-snap-align: start;
+    /* lying flat: a tight contact shadow */
+    0 1px 2px var(--shadow-tint-16),
+    0 2px 4px -1px var(--shadow-tint-16);
+  padding: var(--space-5) var(--space-6);
 }
-
-.vouched-card__figure {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin: 0;
-}
-
-.vouched-card__from {
-  align-items: center;
-  display: flex;
-  gap: var(--space-4);
-}
-
-.vouched-card__mark {
-  display: grid;
-  flex: none;
-  height: 61px;
-  place-items: center;
-  position: relative;
-  width: 64px;
-}
-
-/* the brush-stroke ring from Figma, tilted the same -0.8° */
-.vouched-card__ring {
-  height: 55px;
+.vouched-row__card {
+  left: 0;
+  opacity: 0;
   position: absolute;
-  rotate: -0.8deg;
-  width: 57px;
+  top: 9rem;
+  transform: translateY(-50%) translateX(-.75rem) scale(.97);
+  transition:
+    opacity var(--motion-productive-long) var(--ease-productive),
+    transform var(--motion-expressive-short) var(--ease-hand-placed),
+    visibility 0s var(--motion-productive-long);
+  visibility: hidden;
+  width: min(30.375rem, calc(100% - 2.5rem));
+  z-index: var(--z-top);
 }
+.vouched-row__card[data-side="left"] { transform: translateY(-50%) translateX(.75rem) scale(.97); }
+.vouched-row__card.is-open { opacity: 1; transform: translateY(-50%); transition-delay: 0s; visibility: visible; }
+.vouched-row__card:focus { outline: none; }
+.vouched-row__card:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 4px; }
 
-.vouched-card__logo {
-  height: auto;
-  object-fit: contain;
-  position: relative;
-}
-
-.vouched-card__who {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.vouched-card__name {
-  color: var(--vouched-ink);
-  font: 700 var(--text-note-lg) / 1.05 var(--font-family-personal); /* note/lg, 22 */
-}
-
-.vouched-card__role {
-  color: var(--vouched-ink);
-  font: 400 var(--text-body-sm) / 1.05 var(--font-family-body);
-}
-
-/* Compact card: the quote sits 20px behind a soft lavender rule, and the
-   link lines up with the quote's text. Resets the site's blockquote rule. */
-.vouched-card {
-  --vouched-rule: 3px;
-  --vouched-indent: calc(var(--vouched-rule) + var(--space-5));
-}
-
+.vouched-card__figure { margin: 0; }
+.vouched-card__from { align-items: center; display: flex; gap: var(--space-4); }
+.vouched-card__who { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.vouched-card__name { color: var(--vouched-ink); font: var(--font-bold) var(--text-note-lg)/1.05 var(--font-family-personal); }
+.vouched-card__role { color: var(--vouched-ink); font: var(--font-regular) var(--text-body-sm)/1.2 var(--font-family-body); }
 .vouched-card__quote {
   border: 0;
-  border-left: var(--vouched-rule) solid color-mix(in srgb, var(--color-lavender-500) 28%, transparent);
+  border-left: 3px dashed color-mix(in srgb, var(--color-lavender-500) 28%, transparent);
   font-style: normal;
-  margin: 0;
+  margin: var(--space-4) 0 0;
   padding: 0 0 0 var(--space-5);
 }
+.vouched-card__quote p { color: var(--text-primary); font: var(--font-regular) var(--text-body-sm)/1.45 var(--font-family-body); margin: 0; }
+.vouched-card__quote strong { font-weight: var(--font-bold); }
+.vouched-card__link { font-size: var(--text-body-sm); margin: var(--space-1) 0 0 calc(var(--space-5) + 3px); }
 
-.vouched-card__quote p {
-  color: var(--color-ink-900);
-  font: 400 clamp(1rem, 1.3vw, var(--text-body)) / 1.45 var(--font-family-body);
-  margin: 0;
-  text-wrap: pretty;
+/* ---------- phone: no card, one at a time ---------- */
+.vouched__single { margin-top: var(--space-6); }
+.vouched__swipe { display: grid; touch-action: pan-y; }
+.vouched__slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--motion-productive-long) var(--ease-productive), visibility 0s var(--motion-productive-long);
+  visibility: hidden;
 }
+.vouched__slide.is-current { opacity: 1; transition-delay: 0s; visibility: visible; }
+.vouched__controls { display: flex; gap: var(--space-3); justify-content: center; margin-top: var(--space-5); }
 
-/* The highlighted lines: bold, on a highlighter band across the lower
-   half of the line, so the eye lands there first. */
-.vouched-card__quote strong {
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--color-butter-300) 45%, transparent) 50%,
-    transparent 50%
-  );
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  font-weight: 700;
-}
-
-/* the shared typed link, lined up with the quote */
-.vouched-card__link {
-  align-self: flex-start;
-  font-size: var(--text-body-sm);
-  margin-left: var(--vouched-indent);
-}
-
-.vouched-card__sr {
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}
-
-/* ---------- desktop: side by side ---------- */
-
-.vouched__row {
-  align-items: center;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-/* arrows only exist when the row scrolls */
-.vouched__row--scrolls {
-  column-gap: var(--space-3);
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-
-.vouched__track {
-  column-gap: var(--vouched-gap);
-  display: grid;
-  grid-auto-columns: calc((100% - var(--vouched-gap)) / 2);
-  grid-auto-flow: column;
-  list-style: none;
-  margin: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  /* room for the contact shadow, which a scroll box would otherwise clip */
-  padding: var(--space-1) var(--space-1) var(--space-2);
-  scroll-padding-inline: 0.25rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.vouched__track::-webkit-scrollbar { display: none; }
-
-.vouched__track:focus-visible {
-  border-radius: var(--radius-sm);
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: 2px;
-}
-
-/* ---------- tablet and phone: one at a time ---------- */
-
-.vouched__single {
-  align-items: center; /* the card and arrows centre under the heading */
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin-inline: auto;
-  max-width: 34.3125rem; /* one 549px card */
-}
-
-/* sideways drags come to us; up-and-down drags still scroll the page */
-.vouched__swipe {
-  touch-action: pan-y;
-  width: 100%;
-}
-
-.vouched__controls {
-  display: flex;
-  gap: var(--space-3);
-  justify-content: center;
-}
-
-/* Phones lose the card but keep its layout: no paper, border, glow or
-   shadow behind the text, and it grows to fit its words. */
 @media (max-width: 600px) {
-  .vouched-card--single {
-    aspect-ratio: auto;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
-  }
-
+  .vouched { padding-block: var(--space-8); }
+  .vouched__title { margin-bottom: var(--space-4); }
+  .vouched-row__window, .vouched-row--still .vouched-row__window { height: auto; min-height: 0; padding-block: var(--space-3); }
+  .vouched-row__item { padding-right: var(--space-12); }
 }
+
+/* ---------- reduced motion: the card appears in place ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vouched-row__card { transform: translateY(-50%) !important; }
+}
+:root[data-motion="reduce"] .vouched-row__card { transform: translateY(-50%) !important; }

@@ -312,3 +312,6 @@ html[data-motion="reduce"] *::after {
 ::view-transition-new(case-card) { height: 100%; object-fit: cover; object-position: top left; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: var(--motion-productive-long); }
+
+/* Text for screen readers only */
+.visually-hidden { clip: rect(0 0 0 0); height: 1px; overflow: hidden; position: absolute !important; white-space: nowrap; width: 1px; }
