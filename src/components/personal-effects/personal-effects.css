@@ -10,7 +10,8 @@
 .effects__link { font-size: var(--text-body-sm); }
 
 .effects__aside { align-items: flex-end; display: flex; flex: none; flex-direction: column; gap: var(--space-1); margin-bottom: calc(var(--space-5) * -1); }
-.effects__sd { height: 9.375rem; object-fit: contain; width: 9.375rem; }
+/* mirrored, as in Figma: the screen on the left, the popcorn on the right */
+.effects__sd { height: 9.375rem; object-fit: contain; transform: scaleX(-1); width: 9.375rem; }
 .effects__note { align-items: flex-end; color: var(--text-note); display: flex; font: var(--font-regular) 1.625rem/1.2 var(--font-family-personal); gap: var(--space-2); padding-right: var(--space-10); position: relative; rotate: -4deg; z-index: var(--z-raised); }
 .effects__note svg { height: 3rem; margin-bottom: -2rem; width: 3.25rem; }
 

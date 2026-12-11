@@ -1,0 +1,48 @@
+/* ==========================================================================
+   FOLDER STACK: the folders as stacked cards (FolderStack.jsx)
+   Each card overlaps the one before it, so a folder's tab sits over the
+   foot of the photo above. The tabs step across from left to right.
+   ========================================================================== */
+.folder-stack {
+  --folder-tab: 2.125rem;
+  --folder-pad: .625rem;
+  --folder-step: 3.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.folder-stack__list { list-style: none; margin: 0; padding: 0; }
+.folder-stack__folder {
+  margin: 0;
+  padding-top: var(--folder-tab);
+  position: relative;
+}
+/* tuck under the card above: its padding and the foot of its photo */
+.folder-stack__folder + .folder-stack__folder { margin-top: calc(-1 * (var(--folder-tab) + var(--folder-pad) + 1px)); }
+.folder-stack__tab {
+  align-items: center;
+  background: var(--folder-edge);
+  border-radius: 10px 10px 0 0;
+  color: var(--text-primary);
+  display: flex;
+  font: var(--font-regular) .875rem/1 var(--font-family-body);
+  height: var(--folder-tab);
+  left: calc(var(--step) * var(--folder-step));
+  padding: 0 1rem;
+  position: absolute;
+  top: 0;
+}
+.folder-stack__folder:first-child .folder-stack__tab { left: 0; }
+.folder-stack__card {
+  background: var(--folder-fill);
+  border: 1px solid var(--folder-edge);
+  border-radius: 10px;
+  display: block;
+  padding: var(--folder-pad);
+}
+.folder-stack__card img { aspect-ratio: 322 / 96; border-radius: 4px; display: block; height: auto; object-fit: cover; width: 100%; }
+
+.folder-stack__folder--discover { --folder-edge: #e9ccf9; --folder-fill: #f4eafb; }
+.folder-stack__folder--design { --folder-edge: #f2cfdc; --folder-fill: #fff0f5; }
+.folder-stack__folder--develop { --folder-edge: #f2e0cf; --folder-fill: #fbf5ee; }
+.folder-stack__folder--deliver { --folder-edge: #9ad5fe; --folder-fill: #d1ebfc; }
