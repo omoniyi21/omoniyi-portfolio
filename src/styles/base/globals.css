@@ -74,7 +74,7 @@
     mask-image: linear-gradient(#000 0, #000 20rem, rgb(0 0 0 / 50%) 125rem);
   }
   /* Plain pages: no graph paper. */
-  html:has(:is(.work-page, .casefile, .portfolio-study, .visual-page, .obs-page, .observation-post, .resume-page, .walkthrough)) body::before { content: none; }
+  html:has(:is(.work-page, .casefile, .visual-page, .obs-page, .observation-post, .resume-page, .walkthrough)) body::before { content: none; }
   
   
   /* ==========================================================================
@@ -303,7 +303,6 @@ html[data-motion="reduce"] *::after {
 /* ==========================================================================
    Work card → case-study header (View Transitions API)
    ========================================================================== */
-.study-hero { view-transition-name: case-card; }
 ::view-transition-group(case-card) {
   animation-duration: var(--motion-expressive);
   animation-timing-function: var(--ease-expressive);
