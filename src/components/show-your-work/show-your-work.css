@@ -1,8 +1,13 @@
-/* Show Your Work at rest: four closed folders with photos filed between
-   them, SD's draft sheet on the front, and the panel beside them.
+/* Show Your Work: four folders with photos filed between them, SD's draft
+   sheet on the front, and the panel beside them. Discover opens; the
+   others wait for their stories.
 
    The folder stage is drawn in Figma pixels times --u, so it scales as one
-   piece. --u is 1px on the 1440 frame.
+   piece. Two scales, because opening Discover hands the panel more room:
+     --u-rest   the rest frame (folders 970 wide, panel 20rem)
+     --u-open   the open frames (stage 911 wide, panel up to 30rem)
+   The stage keeps one height in both states, so nothing below it moves
+   when the folder opens or a pin changes.
      1201px and up: folders left, panel right
      601 to 1200px: folders edge to edge, panel under them
      600px and down: panel first, then the folders as a stack of cards */
@@ -17,73 +22,73 @@
   --syw-blue: #d1ebfc;
   --syw-blue-edge: #9ad5fe;
   --syw-ink: var(--color-plum-800);
-  --syw-shadow: drop-shadow(0 1px 1px var(--shadow-tint-6)) drop-shadow(0 12px 16px var(--shadow-tint-10));
 
-  --u: min(calc((100vw - 24.5rem) / 975), .075rem);
+  --panel-rest: 20rem;
+  --panel-open: clamp(24rem, 33.4vw, 30rem);
+  --u-rest: min(calc((100vw - var(--panel-rest) - 4.5rem) / 975), .075rem);
+  --u-open: min(calc((100vw - var(--panel-open) - 3.125rem) / 911), .075rem);
+  --u: var(--u-rest);
+  --stage-h: max(calc(815 * var(--u-rest)), calc(904 * var(--u-open)));
+
   align-items: center;
   display: grid;
   gap: 2.5rem;
-  grid-template-columns: calc(970 * var(--u)) 20rem;
+  grid-template-columns: calc(970 * var(--u)) var(--panel-rest);
+  /* tall enough for the longest pin where the panel is narrow (about 1200 to
+     1300 wide), so opening the folder or stepping pins never resizes it */
+  grid-template-rows: minmax(52rem, auto);
   justify-content: start; /* the folders come in from the edge of the page */
   margin-inline: calc(50% - 50vw);
   overflow: hidden;
   padding-block: var(--space-12);
   width: 100vw;
 }
+.syw--open {
+  --u: var(--u-open);
+  gap: 1.875rem;
+  grid-template-columns: calc(911 * var(--u)) var(--panel-open);
+}
 
-/* ---------- the panel ---------- */
-.syw__panel { display: flex; flex-direction: column; gap: 1.125rem; grid-column: 2; grid-row: 1; }
-.syw__opening { position: relative; }
-.syw__title { font: var(--font-regular) 6rem/1.05 var(--font-family-display); letter-spacing: normal; margin: 0; }
-.syw__title span { display: block; }
-.syw__key { display: flex; flex-wrap: wrap; gap: .25rem .5rem; list-style: none; margin: 0; padding: 0; }
-.syw__key li {
-  align-items: center;
+/* ---------- the panel at rest ---------- */
+.syw__panel { display: flex; flex-direction: column; gap: var(--space-5); grid-column: 2; grid-row: 1; }
+.syw__eyebrow, .syw__key li {
   color: var(--text-eyebrow);
-  display: flex;
-  font: var(--font-medium) .8125rem/1.35 var(--font-family-body);
-  gap: .375rem;
-  letter-spacing: .08em;
+  font: var(--font-bold) var(--text-caption)/var(--leading-caption) var(--font-family-body);
+  letter-spacing: .12em;
   margin: 0;
   text-transform: uppercase;
 }
+.syw__eyebrow { margin-bottom: calc(-1 * var(--space-2)); }
+/* sized like the "observations" header, set tighter */
+.syw__title { font: var(--font-regular) var(--text-display-xl)/.9 var(--font-family-display); letter-spacing: var(--tracking-display); margin: 0; }
+.syw__title span { display: block; }
+.syw__key { align-items: center; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); list-style: none; margin: 0; padding: 0; }
+.syw__key li { align-items: center; display: flex; gap: var(--space-2); }
 .syw__key li:not(:last-child)::after { background: var(--color-lavender-500); border-radius: 50%; content: ""; height: 5px; width: 5px; }
-.syw__body { color: var(--text-secondary); font: var(--font-regular) var(--text-body-lg)/1.35 var(--font-family-body); margin: 0; }
-.syw__link { align-self: flex-start; font-size: var(--text-body); }
-
-/* SD keeps her spot in the opening, with her bubble always showing */
-.syw__sd { bottom: .25rem; position: absolute; right: -.5rem; width: 6.5rem; }
-.syw__sd-art { animation: syw-float 5.5s ease-in-out infinite; display: block; height: auto; width: 100%; }
-.syw__bubble {
-  align-items: center;
-  background: linear-gradient(120deg, var(--color-butter-50), var(--color-peach-100));
-  border: 1px solid var(--color-lavender-500);
-  border-radius: 1.25rem;
-  bottom: calc(100% + .375rem);
-  color: var(--syw-ink);
-  display: inline-flex;
-  font: var(--font-medium) var(--text-caption)/1.2 var(--font-family-body);
-  gap: .25rem;
-  min-height: 2.25rem;
-  padding: .375rem .875rem;
-  position: absolute;
-  right: 0;
-  text-decoration: none;
-  transition: border-color var(--motion-productive-long) var(--ease-productive), box-shadow var(--motion-productive-long) var(--ease-productive);
-  white-space: nowrap;
+/* Discover in the key opens the folder, like its tab */
+.syw__key-open {
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-transform: inherit;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-productive-long) var(--ease-productive);
 }
-.syw__bubble .icon { flex: none; }
-.syw__bubble::before { content: ""; inset: -.25rem; position: absolute; } /* 44px to tap */
-.syw__bubble:hover { border-color: var(--color-lavender-700); box-shadow: 0 2px 6px var(--shadow-tint-16); }
-.syw__bubble:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 3px; }
-.stardust-eyes__skin { fill: #fbf6e2; }
-.stardust-eyes__pupil { fill: #270a20; transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 140ms ease-out; }
-.stardust-eyes__glint { fill: #fff; }
-.stardust-eyes__lid { fill: none; stroke: #270a20; stroke-linecap: round; stroke-width: 9; }
-@keyframes syw-float { 50% { transform: translateY(-6px) rotate(2deg); } }
+.syw__key-open:hover { text-decoration-color: currentColor; }
+.syw__key-open:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
+.syw__body { color: var(--text-secondary); font: var(--font-regular) var(--text-body-lg)/var(--leading-body) var(--font-family-body); margin: 0; }
+.syw .pen-link { color: var(--text-primary); }
+.syw__link { align-self: flex-start; font-size: var(--text-body-sm); }
 
 /* ---------- the stage ---------- */
-.syw__stage { grid-column: 1; grid-row: 1; height: calc(815 * var(--u)); position: relative; }
+.syw__stage { grid-column: 1; grid-row: 1; height: var(--stage-h); position: relative; }
 .syw__stage > * { position: absolute; }
 
 /* a folder is a layer across the whole stage; its parts are placed on it */
@@ -94,12 +99,12 @@
 .syw-folder--deliver { z-index: 1; }
 .syw-folder > * { box-sizing: border-box; position: absolute; }
 
-.syw-folder__photo { border-radius: 4px; box-shadow: 0 2px 4px var(--shadow-tint-6), 0 12px 28px -4px var(--shadow-tint-16); height: calc(701 * var(--u)); overflow: hidden; top: calc(51 * var(--u)); }
+.syw-folder__photo { border-radius: 4px; box-shadow: 0 2px 4px var(--shadow-tint-6), 0 12px 28px -4px var(--shadow-tint-16); height: calc(701 * var(--u)); left: calc(var(--px) * var(--u)); overflow: hidden; top: calc(var(--py, 51) * var(--u)); width: calc(var(--pw) * var(--u)); }
 .syw-folder__photo img { display: block; height: 100%; object-fit: cover; width: 100%; }
-.syw-folder--discover .syw-folder__photo { left: calc(136 * var(--u)); top: calc(54 * var(--u)); width: calc(316 * var(--u)); }
-.syw-folder--design .syw-folder__photo { left: calc(416 * var(--u)); width: calc(219 * var(--u)); }
-.syw-folder--develop .syw-folder__photo { left: calc(617 * var(--u)); width: calc(190 * var(--u)); }
-.syw-folder--deliver .syw-folder__photo { border-radius: 0; height: calc(704 * var(--u)); left: calc(404 * var(--u)); top: calc(57 * var(--u)); width: calc(573 * var(--u)); }
+.syw-folder--discover .syw-folder__photo { --px: 136; --py: 54; --pw: 316; }
+.syw-folder--design .syw-folder__photo { --px: 416; --pw: 219; }
+.syw-folder--develop .syw-folder__photo { --px: 617; --pw: 190; }
+.syw-folder--deliver .syw-folder__photo { --px: 404; --py: 57; --pw: 573; border-radius: 0; height: calc(704 * var(--u)); }
 
 /* the visible edge of each folder, with a cream sheet just inside it */
 .syw-folder__spine {
@@ -120,11 +125,26 @@
   position: absolute;
   right: calc(var(--sheet) * var(--u));
   top: calc(11 * var(--u));
+  transition: opacity var(--motion-expressive) var(--ease-expressive);
 }
 .syw-folder--discover .syw-folder__spine { display: none; } /* the draft sheet's folder is its front */
 .syw-folder--design .syw-folder__spine { --burn-a: #b474d224; --burn-b: #c45a7d42; --burn-c: #d2748f24; --fill: var(--syw-pink); --sheet: 14; --w: 235; --x: 242; }
 .syw-folder--develop .syw-folder__spine { --burn-a: #b0684a4d; --burn-b: #c47a5c42; --burn-c: #d2967624; --fill: var(--syw-tan); --sheet: 19; --w: 194.6; --x: 469; }
 .syw-folder--deliver .syw-folder__spine { --burn-a: #8fc9fb; --burn-b: #b3d6f5; --burn-c: #35acff4d; --fill: var(--syw-blue); --sheet: 19; --w: 194.6; --x: 640.8; }
+
+/* the faint title running up the pink folder; only shows while open */
+.syw-folder__mark {
+  bottom: calc(40 * var(--u));
+  color: var(--color-pink-300);
+  font: italic var(--font-bold) calc(76 * var(--u))/1 var(--font-family-display);
+  left: calc(var(--mx, 300) * var(--u));
+  opacity: 0;
+  rotate: 180deg;
+  text-transform: uppercase;
+  transition: opacity var(--motion-expressive) var(--ease-expressive);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
 
 /* a loose sheet sticking out past the last photo */
 .syw-folder--deliver::before {
@@ -132,11 +152,11 @@
   box-shadow: 0 1px 3px var(--shadow-tint-16), 0 12px 24px var(--shadow-tint-10);
   content: "";
   height: calc(718 * var(--u));
-  left: calc(704 * var(--u));
+  left: calc(var(--lx, 704) * var(--u));
   position: absolute;
   top: calc(46 * var(--u));
   transform: rotate(-3.38deg);
-  width: calc(262 * var(--u));
+  width: calc(var(--lw, 262) * var(--u));
 }
 
 .syw-folder__tab {
@@ -157,14 +177,13 @@
   box-shadow: 0 1px 2px var(--shadow-tint-16), inset 0 0 20px #c47a5c42, inset 0 0 5px #b0684a4d;
   color: var(--text-primary);
   display: grid;
-  font: var(--font-regular) max(calc(14 * var(--u)), .6875rem)/1 var(--font-family-body);
+  font: var(--font-medium) var(--text-caption)/1 var(--font-family-body);
   height: calc(156 * var(--u));
   place-items: center;
   rotate: 180deg;
   width: calc(32 * var(--u));
   writing-mode: vertical-rl;
 }
-.syw-folder--discover .syw-folder__tab { --edge: var(--syw-lilac-edge); --x: 258; --y: 28; }
 .syw-folder--design .syw-folder__tab { --edge: var(--syw-pink-edge); --x: 456; --y: 172; }
 .syw-folder--develop .syw-folder__tab { --edge: var(--syw-tan-edge); --x: 643; --y: 310; }
 .syw-folder--deliver .syw-folder__tab { --edge: var(--syw-blue-edge); --x: 815; --y: 548; }
@@ -174,7 +193,7 @@
   background: var(--syw-lilac);
   border-radius: 0 calc(10 * var(--u)) calc(10 * var(--u)) 0;
   box-shadow: 4px 6px 16px var(--shadow-tint-6), 0 12px 32px var(--shadow-tint-10), inset 0 0 96px #b474d224, inset 0 0 20px #9d5ac442, inset 0 0 20px 5px #8b4ab04d;
-  height: 100%;
+  height: calc(815 * var(--u));
   width: calc(278 * var(--u));
   z-index: 5;
 }
@@ -198,8 +217,8 @@
   rotate: .84deg;
 }
 .syw-cover p { color: inherit; margin: 0; }
-.syw-cover__title { font: var(--font-bold) max(calc(21 * var(--u)), .875rem)/1.05 var(--font-family-personal); white-space: nowrap; }
-.syw-cover__sub { font: var(--font-regular) max(calc(16 * var(--u)), .6875rem)/1.15 var(--font-family-body); }
+.syw-cover__title { font: var(--font-bold) var(--text-note-lg)/var(--leading-heading) var(--font-family-personal); }
+.syw-cover__sub { font: var(--font-regular) var(--text-caption)/var(--leading-caption) var(--font-family-body); }
 .syw-cover__sketches { align-items: center; display: flex; flex-direction: column; gap: calc(18 * var(--u)); margin-block: auto; }
 .syw-cover__sketches img { height: auto; width: calc(100 * var(--u)); }
 .syw-cover__sketches img:first-child { rotate: 9deg; }
@@ -208,8 +227,91 @@
 .syw-cover__circled { display: grid; flex: none; height: calc(112 * var(--u)); place-items: center; width: calc(118 * var(--u)); }
 .syw-cover__circled img { grid-area: 1 / 1; height: auto; max-width: none; width: calc(84 * var(--u)); }
 .syw-cover__circled img + img { width: 100%; }
-.syw-cover__why { font: var(--font-regular) max(calc(17 * var(--u)), .8125rem)/1.05 var(--font-family-personal); }
-.syw-cover__rule { align-self: center; font: var(--font-bold) max(calc(15 * var(--u)), .6875rem)/1.5 var(--font-family-body); margin-top: calc(34 * var(--u)) !important; max-width: calc(180 * var(--u)); text-align: center; text-wrap: balance; }
+.syw-cover__why { font: var(--font-regular) var(--text-note-sm)/1.1 var(--font-family-personal); }
+.syw-cover__rule { align-self: center; font: var(--font-medium) var(--text-caption)/var(--leading-caption) var(--font-family-body); margin-top: calc(34 * var(--u)) !important; max-width: calc(180 * var(--u)); text-align: center; text-wrap: balance; }
+
+/* the Discover tab is a button; at rest it sits where the others do */
+.syw-discover-tab {
+  --edge: var(--syw-lilac-edge);
+  --x: 258;
+  --y: 28;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  z-index: 6;
+}
+.syw-discover-tab > span { transition: background-color var(--motion-productive-long) var(--ease-productive); }
+.syw-discover-tab:hover > span { background: var(--color-lavender-50); }
+.syw-discover-tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 2px; }
+
+/* ==========================================================================
+   OPEN. Read from the open frames at 1440, where --u-open is 1px:
+     the lilac front flap folds back against the left edge, x 0 to 44,
+     with the Discover tab on it; the page (discover.css) runs off the left
+     edge to x 528; the pink Design cover shows a plain face to x 636; then
+     a thin strip of each photo with its tab, out to the loose sheet at 920.
+   ========================================================================== */
+.syw-folder { transition: translate var(--motion-expressive) var(--ease-expressive); }
+.syw-cover, .syw-folder > *, .syw-folder::before, .syw-discover-tab {
+  transition:
+    left var(--motion-expressive) var(--ease-expressive),
+    top var(--motion-expressive) var(--ease-expressive),
+    width var(--motion-expressive) var(--ease-expressive),
+    opacity var(--motion-expressive) var(--ease-expressive);
+}
+
+.syw--open .syw-cover { background: none; border-radius: 0; box-shadow: none; height: calc(904 * var(--u)); width: calc(528 * var(--u)); }
+.syw--open .syw-cover::before { display: none; }
+/* the flap: a lilac sliver with a stitched edge, laid over the page */
+.syw--open .syw-cover::after {
+  background: var(--syw-lilac);
+  border-radius: 0 calc(8 * var(--u)) calc(8 * var(--u)) 0;
+  box-shadow: 2px 0 8px var(--shadow-tint-10), inset 0 0 20px 5px #8b4ab04d, inset -1px 0 0 var(--color-lavender-300);
+  content: "";
+  height: calc(828 * var(--u));
+  left: 0;
+  position: absolute;
+  top: calc(60 * var(--u));
+  width: calc(44 * var(--u));
+  z-index: 2;
+}
+.syw-flap-stitch { display: none; }
+.syw--open .syw-flap-stitch {
+  border: 1px solid var(--color-lavender-700);
+  border-left: 0;
+  border-radius: 0 calc(6 * var(--u)) calc(6 * var(--u)) 0;
+  display: block;
+  height: calc(790 * var(--u));
+  left: 0;
+  opacity: .45;
+  position: absolute;
+  top: calc(80 * var(--u));
+  width: calc(26 * var(--u));
+  z-index: 3;
+}
+.syw--open .syw-discover-tab { --x: 44; --y: 88; background: var(--syw-lilac-edge); padding-right: calc(6 * var(--u)); width: calc(40 * var(--u)); z-index: 8; }
+.syw--open .syw-discover-tab > span { color: var(--text-eyebrow); font-weight: var(--font-bold); height: calc(184 * var(--u)); letter-spacing: .12em; text-transform: uppercase; width: calc(28 * var(--u)); }
+.syw--open .syw-folder--discover .syw-folder__photo { opacity: 0; }
+
+/* the other three fold down to slivers, a little lower on the page */
+.syw--open .syw-folder:not(.syw-folder--discover) { translate: 0 calc(56 * var(--u)); }
+.syw--open .syw-folder--design .syw-folder__spine { --w: 195; --x: 441; }
+.syw--open .syw-folder--design .syw-folder__spine::before { opacity: 0; } /* a plain pink face */
+.syw--open .syw-folder--design .syw-folder__photo { --px: 636; --pw: 70; }
+.syw--open .syw-folder--design .syw-folder__tab { --x: 616; --y: 180; }
+.syw--open .syw-folder--design .syw-folder__mark { --mx: 538; opacity: .28; }
+.syw--open .syw-folder--develop .syw-folder__spine { --w: 40; --x: 690; }
+.syw--open .syw-folder--develop .syw-folder__photo { --px: 724; --pw: 64; }
+.syw--open .syw-folder--develop .syw-folder__tab { --x: 704; --y: 318; }
+.syw--open .syw-folder--deliver .syw-folder__spine { --w: 60; --x: 770; }
+.syw--open .syw-folder--deliver .syw-folder__photo { --px: 824; --pw: 70; }
+.syw--open .syw-folder--deliver .syw-folder__tab { --x: 804; --y: 552; }
+.syw--open .syw-folder--deliver { --lx: 830; --lw: 90; }
+
+/* the panel: the heading stays for screen readers only, and the story is
+   centred on the stage, so SD settles at a different height for each pin */
+.syw--open .syw__panel { padding-inline: var(--space-5); }
+.syw--open .syw__title { clip: rect(0 0 0 0); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 
 /* very wide screens: the folders no longer touch the edge, so close them */
 @media (min-width: 1620px) {
@@ -219,43 +321,66 @@
 
 /* ---------- tablet: panel under the folders ---------- */
 @media (max-width: 1200px) {
-  .syw { --u: min(calc(100vw / 925), 1.1px); gap: var(--space-8); grid-template-columns: 100%; padding-block: var(--space-10); }
+  .syw, .syw--open {
+    --u: min(calc(100vw / 925), 1.1px);
+    --stage-h: calc(904 * var(--u));
+    gap: var(--space-8);
+    grid-template-columns: 100%;
+    padding-block: var(--space-10);
+    grid-template-rows: auto;
+  }
   .syw__stage { grid-row: 1; }
-  .syw__panel { grid-column: 1; grid-row: 2; justify-self: center; width: 20rem; }
+  .syw__panel { grid-column: 1; grid-row: 2; justify-self: center; width: min(30rem, 100% - 2 * var(--space-5)); }
+  /* room for the longest pin, so stepping through them never resizes the page */
+  .syw--open .syw__panel { min-height: 45rem; padding-inline: 0; }
 }
 
 /* ---------- phone: panel first, folders stacked with tabs on top ---------- */
 @media (max-width: 600px) {
-  .syw { display: block; margin-inline: 0; overflow: visible; padding-block: var(--space-8); width: 100%; }
-  .syw__panel { gap: 1.25rem; width: auto; }
-  .syw__title { font-size: 3.5rem; line-height: 1; }
+  .syw, .syw--open { display: block; margin-inline: 0; overflow: visible; padding-block: var(--space-8); width: 100%; }
+  .syw__panel, .syw--open .syw__panel { justify-self: stretch; min-height: 0; width: auto; }
+  /* "show your" on one line, "work" under it */
   .syw__title span { display: inline; }
-  /* SD takes her own line under the title */
-  .syw__sd { bottom: auto; margin-top: .75rem; position: relative; right: auto; width: 4.5rem; }
-  .syw__bubble { bottom: 1rem; left: calc(100% + .375rem); right: auto; width: max-content; }
-  .syw__body { font-size: var(--text-body-sm); line-height: 1.5; }
+  .syw__title span:last-child { display: block; }
+  .syw__key { display: none; } /* the folders say it below */
+  .syw__body { font-size: var(--text-body-sm); }
+
+  /* open: the heading steps back to an eyebrow over the folder */
+  .syw--open .syw__title {
+    clip: auto;
+    color: var(--text-eyebrow);
+    font: var(--font-bold) var(--text-caption)/var(--leading-caption) var(--font-family-body);
+    height: auto;
+    letter-spacing: .12em;
+    position: static;
+    text-transform: uppercase;
+    width: auto;
+  }
+  .syw--open .syw__title span { display: inline; }
 
   /* the fanned folders give way to the stack (folder-stack.css) */
   .syw__stage { display: none; }
-  .syw .syw__stack { display: flex; margin-top: 1.25rem; }
+  .syw .syw__stack { display: flex; margin-top: var(--space-6); }
 }
 
 /* the stack only shows on phones here */
 .syw__stack { display: none; }
 .syw-note {
   align-items: center;
-  background: #f4eafb;
+  background: var(--syw-lilac);
   border-radius: 10px;
   color: var(--syw-ink);
-  column-gap: .75rem;
+  column-gap: var(--space-3);
   display: grid;
   grid-template-columns: 4rem 1fr;
-  padding: .75rem 1rem;
+  padding: var(--space-3) var(--space-4);
 }
 .syw-note img { grid-row: 1 / span 2; height: auto; width: 100%; }
 .syw-note p { color: inherit; margin: 0; }
-.syw-note__title { align-self: end; font: var(--font-bold) 1.125rem/1.15 var(--font-family-personal); }
-.syw-note__rule { align-self: start; font: var(--font-regular) .8125rem/1.4 var(--font-family-body); }
+.syw-note__title { align-self: end; font: var(--font-bold) var(--text-note-lg)/var(--leading-heading) var(--font-family-personal); }
+.syw-note__rule { align-self: start; font: var(--font-regular) var(--text-caption)/var(--leading-caption) var(--font-family-body); }
 
-@media (prefers-reduced-motion: reduce) { .syw__sd-art { animation: none; } }
-:root[data-motion="reduce"] .syw__sd-art { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .syw-folder, .syw-cover, .syw-folder > *, .syw-folder::before, .syw-discover-tab, .syw-folder__spine::before { transition: none !important; }
+}
+:root[data-motion="reduce"] :is(.syw-folder, .syw-cover, .syw-folder > *, .syw-folder::before, .syw-discover-tab, .syw-folder__spine::before) { transition: none !important; }
