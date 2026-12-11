@@ -21,7 +21,9 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
   max-width: 100rem;
 }
 
-.work-page__header { margin-bottom: clamp(var(--space-10), 4vw, var(--space-16)); }
+.work-page__header { align-items: flex-end; display: flex; gap: var(--space-8); justify-content: space-between; margin-bottom: clamp(var(--space-10), 4vw, var(--space-16)); }
+.work-page__header .tag-filter { flex: 0 1 22rem; }
+.work-page__header .tag-list { justify-content: flex-end; }
 .work-page__header h1 {
   font: var(--font-regular) var(--text-display-xl)/var(--leading-display) var(--font-family-display);
   letter-spacing: var(--tracking-display);
@@ -40,6 +42,7 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
 .work-bento {
   display: grid;
   gap: var(--space-8);
+  grid-auto-flow: dense;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .work-group + .work-group { margin-top: clamp(var(--space-16), 7vw, var(--space-24)); }
@@ -66,9 +69,6 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
   min-height: 35rem;
   padding: var(--space-8);
   text-decoration: none;
-  transition:
-    box-shadow var(--motion-productive-long) var(--ease-productive),
-    transform var(--motion-productive-long) var(--ease-productive);
 }
 .work-card--feature {
   gap: var(--space-6);
@@ -131,6 +131,12 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
 .work-card__go .icon { transition: translate var(--motion-productive-long) var(--ease-productive); }
 :is(.work-card, .work-archive):is(:hover, :focus-visible) .work-card__go { background: var(--color-lavender-700); color: var(--color-white); }
 :is(.work-card, .work-archive):is(:hover, :focus-visible) .work-card__go .icon { translate: 3px 0; }
+
+.work-bento .work-card { position: relative; z-index: 1; }
+/* filtered out: the sheet settles back, its words stay readable */
+.work-card, .work-card__mat { transition: box-shadow var(--motion-productive-long) var(--ease-productive), filter var(--motion-expressive-short) var(--ease-expressive), opacity var(--motion-expressive-short) var(--ease-expressive), scale var(--motion-expressive-short) var(--ease-expressive), transform var(--motion-productive-long) var(--ease-productive); }
+.work-card.is-quiet:not(:hover, :focus-visible) { filter: saturate(.45); scale: .965; z-index: 0; }
+.work-card.is-quiet:not(:hover, :focus-visible) .work-card__mat { opacity: .55; }
 
 /* ---------- screenshot mat: hangs slightly wider than the text ---------- */
 .work-card__mat {
@@ -211,6 +217,9 @@ html:has(.work-page) body { box-shadow: var(--page-burn); }
 
 /* ---------- tablet: features take a full row, the rest pair up ---------- */
 @media (max-width: 1200px) {
+  .work-page__header { align-items: stretch; flex-direction: column; gap: var(--space-6); }
+  .work-page__header .tag-filter { flex: none; }
+  .work-page__header .tag-list { justify-content: flex-start; }
   .work-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-bento--studio .work-card--feature { grid-row: auto; min-height: 48rem; }
 }
