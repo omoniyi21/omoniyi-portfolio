@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import PenLink from "../shared/paper/PenLink";
 import { Icon } from "../shared/icons/Icon";
 import sdFinal from "./art/sd-final.webp";
@@ -19,7 +20,7 @@ const VISUALS = [
 // Accounting payment type, splitting three ways.
 function PaymentDiagram() {
   return (
-    <svg className="dsc-payment" viewBox="0 0 380 210" aria-hidden="true">
+    <svg className="dsc-payment" viewBox="0 0 380 216" aria-hidden="true">
       <defs>
         {[["pink", "#d6618f"], ["blue", "#2a9fc6"], ["lav", "#7a68e0"]].map(([id, color]) => (
           <marker key={id} id={`dsc-arrow-${id}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -27,23 +28,23 @@ function PaymentDiagram() {
           </marker>
         ))}
       </defs>
-      <g fill="none" strokeWidth="1.5" strokeLinecap="round">
+      <g fill="none" strokeWidth="2.5" strokeLinecap="round">
         <path d="M70 44 C66 6 118 4 120 28 C122 52 140 50 196 50" stroke="#d6618f" markerEnd="url(#dsc-arrow-pink)" />
         <path d="M146 108 H306" stroke="#2a9fc6" markerEnd="url(#dsc-arrow-blue)" />
         <path d="M72 170 C80 200 154 202 150 176 C147 156 124 160 130 172 C134 180 150 178 236 178" stroke="#7a68e0" markerEnd="url(#dsc-arrow-lav)" />
       </g>
-      <circle cx="80" cy="108" r="64" fill="#ecebfd" stroke="#7a68e0" strokeWidth="4" />
-      <circle cx="232" cy="50" r="33" fill="#fde5ee" stroke="#d6618f" strokeWidth="4" />
-      <circle cx="342" cy="108" r="33" fill="#e3f4fb" stroke="#2a9fc6" strokeWidth="4" />
-      <circle cx="272" cy="178" r="33" fill="#fbe7da" stroke="#bf7b4f" strokeWidth="4" />
+      <circle cx="80" cy="108" r="66" fill="#ecebfd" stroke="#7a68e0" strokeWidth="6" />
+      <circle cx="232" cy="50" r="33" fill="#fde5ee" stroke="#d6618f" strokeWidth="6" />
+      <circle cx="342" cy="108" r="33" fill="#e3f4fb" stroke="#2a9fc6" strokeWidth="6" />
+      <circle cx="272" cy="178" r="33" fill="#fbe7da" stroke="#bf7b4f" strokeWidth="6" />
       <g className="dsc-payment__words" textAnchor="middle">
-        <text x="80" y="88">Accounting</text>
+        <text x="80" y="86">Accounting</text>
         <text x="80" y="113">Payment</text>
-        <text x="80" y="138">Type</text>
-        <text x="232" y="55" className="dsc-payment__small">Currency</text>
-        <text x="342" y="104" className="dsc-payment__small">Credit</text>
-        <text x="342" y="120" className="dsc-payment__small">Card</text>
-        <text x="272" y="183" className="dsc-payment__small">Checks</text>
+        <text x="80" y="140">Type</text>
+        <text x="232" y="56" className="dsc-payment__small">Currency</text>
+        <text x="342" y="103" className="dsc-payment__small">Credit</text>
+        <text x="342" y="121" className="dsc-payment__small">Card</text>
+        <text x="272" y="184" className="dsc-payment__small">Checks</text>
       </g>
     </svg>
   );
@@ -56,6 +57,7 @@ function WorkspaceDiagram() {
       <span className="dsc-hub__tag">Concept, not shipped</span>
       <span className="dsc-hub__map">
         <span className="dsc-hub__home">Accounting workspace</span>
+        <span className="dsc-hub__wire" />
         <span className="dsc-hub__portals">
           {["Registration", "Recordation", "Licensing"].map((name) => (
             <span key={name} className="dsc-hub__portal">{name} <Icon name="arrow-up-right" size={12} strokeWidth={1.5} /></span>
@@ -106,15 +108,18 @@ function LogoBadge({ src }) {
   );
 }
 
-// The folder's page. On wider screens (`wide`) every artifact stays on the
-// page once a pin is picked, and the pinned one is ringed; on phones only
-// the pinned artifact shows. Each artifact is a button into its pin.
+// The folder's page. On wider screens (`wide`) all three artifacts are on
+// the page from the moment it opens, always in the same places; picking a
+// pin only rings one and changes the handwritten note. On phones only the
+// pinned artifact shows. Each artifact is a button into its pin.
 export function DiscoverSheet({ folder, step, onStep, wide = false }) {
   const current = folder.steps[step];
   const last = folder.steps.length - 1;
   const intro = (wide && current.sheetIntro) || current.intro;
-  const shown = wide && step > 0 ? VISUALS : VISUALS.filter(({ id }) => id === current.visual);
-  const captionAfter = (wide && current.captionAfter) || current.visual;
+  const shown = wide ? VISUALS : VISUALS.filter(({ id }) => id === current.visual);
+  // the note's place on the wide page: between the Siebel screen and the hub,
+  // unless the pin asks for it under its own artifact
+  const noteUnder = current.captionUnder ?? "legacy";
   return (
     <div className="dsc-sheet">
       {wide && folder.logo && <LogoBadge src={folder.logo} />}
@@ -126,21 +131,26 @@ export function DiscoverSheet({ folder, step, onStep, wide = false }) {
       {shown.map(({ id, pin }) => {
         const active = step > 0 && id === current.visual;
         const heading = folder.steps[pin].pin.heading;
+        const note = wide ? id === noteUnder : step > 0;
         return (
-          <div key={id} className={`dsc-visual dsc-visual--${id}${active ? " is-active" : ""}`}>
-            <button
-              type="button"
-              className="dsc-visual__hit"
-              aria-pressed={active}
-              aria-label={`Pin ${pin} of ${last}: ${heading}`}
-              onClick={() => onStep(pin)}
-            >
-              {active && <Pin number={pin} />}
-              {active && wide && <PenRing key={step} />}
-              <Visual id={id} legacy={folder.legacy} />
-            </button>
-            {step > 0 && id === captionAfter && current.caption && <p className="dsc-sheet__caption">{current.caption}</p>}
-          </div>
+          <Fragment key={id}>
+            <div className={`dsc-visual dsc-visual--${id}${active ? " is-active" : ""}`}>
+              <button
+                type="button"
+                className="dsc-visual__hit"
+                aria-pressed={active}
+                aria-label={`Pin ${pin} of ${last}: ${heading}`}
+                onClick={() => onStep(pin)}
+              >
+                {active && <Pin number={pin} />}
+                {active && wide && <PenRing key={step} />}
+                <Visual id={id} legacy={folder.legacy} />
+              </button>
+            </div>
+            {note && current.caption && <p className="dsc-sheet__caption">{current.caption}</p>}
+            {/* the note's place stays open when it moves, so nothing shifts */}
+            {wide && id === "legacy" && !note && <p className="dsc-sheet__caption" aria-hidden="true" />}
+          </Fragment>
         );
       })}
     </div>
