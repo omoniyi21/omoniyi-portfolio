@@ -4,5 +4,5 @@
   body { min-width: 0; }
   .section, .container { min-width: 0; }
   .hero, .write-me, .effects { min-width: 0; }
-  .about-page, .observations-page { padding-left:var(--space-5); padding-right:var(--space-5); }
+  .about-page { padding-left:var(--space-5); padding-right:var(--space-5); }
 }

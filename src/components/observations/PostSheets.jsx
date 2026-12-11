@@ -36,7 +36,7 @@ export function FeaturePost({ post, as: Heading = "h3", priority = false }) {
 export function PostSheet({ post, tone, clip = "left", cover = false, as: Heading = "h3" }) {
   return (
     <PaperSheet as="article" tone={tone} pins={[["clip", clip]]} className="post-sheet">
-      {cover && post.cardImage && <div className="post-sheet__cover sheet__photo"><ObservationCover post={post} /></div>}
+      {cover && post.cardImage && <div className="post-sheet__cover sheet__photo" style={{ "--cover-y": post.cardImageFocus }}><ObservationCover post={post} /></div>}
       <div className="post-sheet__meta post-sheet__meta--stacked">
         <span className="post-sheet__number">OBS. {post.number} · {post.dateLabel}</span>
         <TopicTag category={post.category} />
