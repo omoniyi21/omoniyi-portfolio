@@ -1,13 +1,16 @@
+import useMotionReduced from "../../lib/useMotionReduced";
 import PenLink from "../shared/paper/PenLink";
 import PaperSheet from "../shared/paper/PaperSheet";
 import { Icon } from "../shared/icons/Icon";
 import reading from "../../assets/images/on-my-mind/reading.webp";
 import movie from "../../assets/images/on-my-mind/movie.webp";
+import movieStill from "../../assets/images/on-my-mind/movie-still.webp";
 import podcast from "../../assets/images/on-my-mind/podcast.webp";
 import "./personal-effects.css";
 
 // A book, a movie and a podcast. The rest lives in the design dossier.
 export default function OnMyMind() {
+  const reduced = useMotionReduced();
   return (
     <section className="effects effects--mind" aria-labelledby="mind-title">
       <header className="effects__head">
@@ -25,7 +28,7 @@ export default function OnMyMind() {
           <p className="mind__detail">Julia Cameron</p>
         </PaperSheet>
         <PaperSheet as="article" tone="pink" pins={[["tape", "center"]]} className="mind__paper">
-          <img className="sheet__photo mind__photo" src={movie} alt="Two people holding each other in the ocean surf" loading="lazy" decoding="async" />
+          <img className="sheet__photo mind__photo" src={reduced ? movieStill : movie} alt="Two people holding each other in the ocean surf" loading="lazy" decoding="async" />
           <p className="effects__eyebrow">Current movie obsession</p>
           <p className="mind__detail">Theater 02 · Row D · Seat 07</p>
           <h3 className="mind__title">If I Go Will They Miss Me</h3>

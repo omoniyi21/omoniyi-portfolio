@@ -1,4 +1,13 @@
+/* ==========================================================================
+   AIRMAIL LABEL: the hero's primary button, a striped sticker.
+   Rest shows the BY OTA tag and no arrow. A press goes down 2px, folds the
+   tag away and slides the arrow in, then the postmark lands on the corner.
+   Only transforms and opacity move, so the label keeps its size and nothing
+   beside it shifts.
+   ========================================================================== */
 .airmail {
+  --airmail-tag: 60px;     /* the tag, its divider and the space around it */
+  --airmail-slide: -46px;  /* centers the words and the arrow once the tag is gone */
   position: relative;
   display: inline-flex;
   max-width: 100%;
@@ -8,10 +17,11 @@
   border: 0;
   border-radius: var(--radius-md);
   background: none;
-  color: var(--color-lavender-700);
+  color: var(--color-ink-900);
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: transform var(--motion-productive-short) var(--ease-productive);
 }
 .airmail__paper {
@@ -19,86 +29,116 @@
   display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: var(--space-2);
+  padding: 7px;
   border-radius: var(--radius-md);
-  background: repeating-linear-gradient(-45deg, var(--color-lavender-500) 0 9px, var(--color-butter-50) 9px 14px, var(--color-pink-400) 14px 23px, var(--color-butter-50) 23px 28px);
+  background: repeating-linear-gradient(-45deg, var(--color-lavender-500) 0 9px, var(--color-butter-50) 9px 13px, var(--color-pink-400) 13px 22px, var(--color-butter-50) 22px 26px);
   box-shadow: var(--shadow-sheet);
   transition: box-shadow var(--motion-productive-long) var(--ease-productive);
 }
 .airmail__label {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-5);
+  min-height: 58px;
+  padding: var(--space-2) var(--space-6);
   box-sizing: border-box;
   border-radius: var(--radius-sm);
   background: var(--color-butter-50);
   font: var(--font-medium) var(--text-body) / var(--leading-caption) var(--font-family-body);
-  color: var(--color-lavender-700);
   text-align: left;
 }
-.airmail__text { min-width: 0; }
-.airmail__badge {
-  position: relative;
-  flex: 0 0 36px;
-  min-height: 40px;
-  padding-right: var(--space-2);
-  border-right: 1px solid var(--color-lavender-300);
-}
 .airmail__tag {
-  display: block;
-  font: var(--font-medium) var(--text-caption) / var(--leading-caption) var(--font-family-body);
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--airmail-tag) - 15px);
+  margin-right: 15px;
+  padding-right: var(--space-4);
+  border-right: 1px solid var(--color-lavender-300);
+  color: var(--color-lavender-700);
+  font: var(--font-medium) 12px / 16px var(--font-family-body);
+  letter-spacing: .08em;
   text-align: center;
   transform-origin: left;
   transition: opacity var(--motion-expressive-short) var(--ease-productive), transform var(--motion-expressive-short) var(--ease-hand-placed);
 }
+.airmail__text {
+  position: relative;
+  min-width: 0;
+  text-transform: lowercase;
+  transition: transform var(--motion-expressive-short) var(--ease-hand-placed);
+}
 .airmail__arrow {
   position: absolute;
-  top: 10px;
-  left: 6px;
+  top: calc(50% - 10px);
+  left: calc(100% + var(--space-3));
   opacity: 0;
-  transform: translateX(-8px);
+  transform: translateX(-10px);
   transition: opacity var(--motion-expressive-short) var(--ease-productive), transform var(--motion-expressive-short) var(--ease-hand-placed);
 }
+/* a round rubber stamp, inked over the top right corner */
 .airmail__postmark {
   position: absolute;
-  top: -10px;
-  right: -6px;
+  top: -24px;
+  right: -16px;
   display: grid;
   place-content: center;
-  width: 58px;
-  height: 58px;
-  border: 2px double var(--color-lavender-700);
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  border: 1.5px solid currentColor;
   border-radius: var(--radius-pill);
-  color: var(--color-lavender-700);
-  background: var(--color-butter-50);
-  font: var(--font-medium) var(--text-micro) / 1.2 var(--font-family-body);
+  color: var(--color-plum-800);
+  font: var(--font-medium) 9px / 1.3 var(--font-family-body);
+  letter-spacing: .06em;
   text-align: center;
   opacity: 0;
   pointer-events: none;
-  transform: rotate(-14deg);
-  transition: opacity var(--motion-expressive-short) var(--ease-hand-placed);
+  transform: rotate(-12deg) scale(1.3);
+  /* leaving: the ink fades first, then the stamp resets out of sight */
+  transition: opacity var(--motion-productive-long) var(--ease-productive), transform 0s var(--motion-productive-long);
 }
+.airmail__postmark::before { content: ""; position: absolute; inset: 5px; border: 1px solid currentColor; border-radius: inherit; }
+.airmail__postmark small { font-size: 8px; }
+
 @media (hover: hover) {
   .airmail:hover:not(:disabled) { transform: translateY(-1px); }
   .airmail:hover:not(:disabled) .airmail__paper { box-shadow: var(--shadow-folder); }
 }
-.airmail:active:not(:disabled) { transform: translateY(2px) scale(.97); }
-.airmail:active:not(:disabled) .airmail__paper { box-shadow: var(--shadow-sheet); }
-.airmail:is(:active, .is-postmarked) .airmail__tag { opacity: 0; transform: rotateY(-90deg); }
-.airmail:is(:active, .is-postmarked) .airmail__arrow { opacity: 1; transform: translateX(0); }
-.airmail.is-postmarked .airmail__postmark { opacity: 1; }
+.airmail:is(:active, .is-sent):not(:disabled) { transform: translateY(2px); }
+.airmail:is(:active, .is-sent):not(:disabled) .airmail__paper { box-shadow: var(--shadow-sheet); }
+.airmail:is(:active, .is-sent):not(:disabled) .airmail__tag { opacity: 0; transform: perspective(200px) rotateY(-90deg); }
+.airmail:is(:active, .is-sent):not(:disabled) .airmail__text { transform: translateX(var(--airmail-slide)); }
+.airmail:is(:active, .is-sent):not(:disabled) .airmail__arrow { opacity: 1; transform: none; }
+.airmail.is-postmarked .airmail__postmark {
+  opacity: .8;
+  transform: rotate(-12deg);
+  transition: opacity var(--motion-productive-short) var(--ease-productive) 220ms, transform var(--motion-expressive-short) var(--ease-hand-placed) 220ms;
+}
 .airmail:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 3px; }
 .airmail:disabled { cursor: not-allowed; }
 .airmail:disabled .airmail__paper { box-shadow: none; }
 .airmail:disabled .airmail__label { background: var(--color-ink-100); color: var(--color-ink-500); }
 .airmail--block { display: flex; width: 100%; }
 .airmail--block .airmail__label { justify-content: center; padding-inline: var(--space-4); }
-html[data-motion="reduce"] .airmail,
-html[data-motion="reduce"] .airmail * { transition: none !important; transform: none !important; }
-html[data-motion="reduce"] .airmail__postmark { transition: opacity var(--motion-productive-long) var(--ease-productive) !important; }
+
+/* the copy that finishes a press after its page has gone (AirmailButton.jsx) */
+.airmail-carry {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  transition: opacity var(--motion-expressive-short) var(--ease-productive), translate var(--motion-expressive-short) var(--ease-productive);
+}
+.airmail-carry .airmail { width: 100%; }
+.airmail-carry.is-leaving { opacity: 0; translate: 0 -12px; }
+
+/* Reduced motion: no press and no slide. The tag and arrow simply swap, and
+   the ink fades in and out. */
+html[data-motion="reduce"] .airmail:is(.airmail, :active, :hover),
+html[data-motion="reduce"] .airmail:is(.airmail, :active, :hover) * { transition: none !important; }
+html[data-motion="reduce"] .airmail:is(.airmail, :active, :hover):not(:disabled) { transform: none; }
+html[data-motion="reduce"] .airmail.airmail .airmail__postmark { transform: rotate(-12deg); transition: opacity var(--motion-productive-long) linear !important; }
 @media (prefers-reduced-motion: reduce) {
-  .airmail, .airmail * { transition: none !important; transform: none !important; }
-  .airmail__postmark { transition: opacity var(--motion-productive-long) var(--ease-productive) !important; }
+  .airmail:is(.airmail, :active, :hover),
+  .airmail:is(.airmail, :active, :hover) * { transition: none !important; }
+  .airmail:is(.airmail, :active, :hover):not(:disabled) { transform: none; }
+  .airmail.airmail .airmail__postmark { transform: rotate(-12deg); transition: opacity var(--motion-productive-long) linear !important; }
 }

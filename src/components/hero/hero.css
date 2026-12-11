@@ -108,7 +108,23 @@
   font-family: var(--font-family-body);
   --burn-band: 26px;
   --burn-wide: 90px;
+  /* the card is drawn at one size and scaled whole, so its type stays put
+     when the rest of the site steps up on very wide screens */
+  --text-body: 18px;
+  --text-body-sm: 16px;
+  --text-caption: 14px;
+  --text-micro: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
 }
+.postcard .hero-pen { font-size: 18px; }
 .postcard p { margin: 0; }
 .card-paper__sheen,
 .card-paper__frame,
@@ -140,13 +156,6 @@
   letter-spacing: .22em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--color-ink-800);
-}
-.postcard__name p {
-  font-size: var(--text-micro);
-  font-weight: var(--font-medium);
-  letter-spacing: .22em;
-  text-transform: uppercase;
   color: var(--color-ink-800);
 }
 .hero-squiggle { display: block; overflow: visible; }
@@ -236,7 +245,6 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   height: 44px;
   padding-bottom: var(--space-1);
   gap: var(--space-2);
-  border-bottom: 1px solid var(--color-ink-300);
   font: var(--font-medium) 20px var(--font-family-body);
   white-space: nowrap;
   color: var(--postcard-ink);
@@ -362,8 +370,6 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
    ========================================================================== */
 .postcard--landscape { padding: 64px var(--space-12) var(--space-12); }
 .postcard--landscape .postcard__title { position: absolute; top: 40px; right: 0; left: 0; }
-.postcard--landscape .postcard__name { position: absolute; top: 80px; left: 48px; }
-.postcard--landscape .postcard__name .hero-squiggle { position: absolute; top: 20px; left: -4px; width: 170px; height: 34px; }
 /* the center divider, shorter than the card */
 .postcard__divider { position: absolute; top: 152px; bottom: 112px; left: 624px; width: 1px; background: var(--color-ink-300); }
 /* the small caption running up beside it; changes with the arrows */
@@ -380,11 +386,12 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
-.postcard__message { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 528px; height: 100%; padding-top: 64px; }
-.postcard--landscape .postcard__headline { margin-top: auto; max-width: 510px; font-size: 50px; line-height: 1; }
+/* the words sit in the middle of their half, level with the divider */
+.postcard__message { position: absolute; top: 152px; bottom: 112px; left: 64px; display: flex; flex-direction: column; justify-content: center; width: 528px; }
+.postcard--landscape .postcard__headline { max-width: 510px; font-size: 50px; line-height: 1; }
 .postcard--landscape .postcard__subtitle { margin-top: var(--space-8); max-width: 500px; font-size: var(--text-body); line-height: 1.55; }
-.postcard__actions { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-10); }
-.postcard--landscape .postcard__ps { max-width: 510px; margin-top: auto; }
+.postcard__actions { display: flex; align-items: center; gap: var(--space-5); margin-top: var(--space-10); white-space: nowrap; }
+.postcard--landscape .postcard__ps { max-width: 500px; margin-top: var(--space-12); }
 
 .postcard--landscape .postcard__stamp { top: 48px; right: 64px; width: 88px; height: 106px; }
 /* her site postmark, overlapping the stamp: only the star and the start of
@@ -409,9 +416,7 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .postcard--portrait .postcard__stamp { --perf-hole: 2.1px; --perf-edge: 2.4px; --perf-step: 7px; top: 40px; right: 44px; width: 72px; height: 88px; }
 .postcard--portrait .postcard__postmark { --date-size: 7.8px; top: 54px; right: 103px; width: 74px; height: 74px; }
 .postcard--portrait .postcard__title { margin-bottom: var(--space-10); padding-top: var(--space-1); font-size: var(--text-micro); }
-.postcard--portrait .postcard__name { height: 56px; }
-.postcard--portrait .postcard__name .hero-squiggle { position: absolute; top: 20px; left: -4px; width: 160px; height: 32px; }
-.postcard--portrait .postcard__headline { margin-top: var(--space-8); max-width: 560px; font-size: 44px; line-height: 1.02; }
+.postcard--portrait .postcard__headline { margin-top: auto; max-width: 560px; font-size: 44px; line-height: 1.02; }
 .postcard--portrait .postcard__subtitle { margin-top: var(--space-6); max-width: 540px; font-size: var(--text-body); line-height: 1.55; }
 .postcard--portrait .postcard__actions { margin-top: var(--space-8); }
 /* a short line, the case-study title, a short line */

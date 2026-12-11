@@ -19,6 +19,26 @@
         color-mix(in srgb, rgb(239 220 128) 56%, white) 100%
     );
 
+    /* The graph paper's lines, Figma's purple. Full strength at the top of
+       the page; globals.css eases them to Figma's 5% further down. */
+    --graph-line: rgb(166 128 205 / 10%);
+
+    /* Home has its own, from Figma (home / desktop 1440): butter glowing at
+       the top, paling through the middle, and warming to butter again at the
+       foot. Same 70% over white. It is fitted to the screen, not the page, so
+       the whole glow stays with you as you scroll (home.css), as it does in
+       the Figma prototype. */
+    --page-gradient-home: radial-gradient(
+        146.34% 146.34% at 48.96% 0%,
+        color-mix(in srgb, var(--color-butter-100) 70%, white) 0%,
+        color-mix(in srgb, var(--color-butter-200) 70%, white) 18.75%,
+        white 29.81%,
+        white 37.02%,
+        color-mix(in srgb, var(--color-butter-50) 70%, white) 45.67%,
+        color-mix(in srgb, rgb(255 251 227) 70%, white) 60%,
+        color-mix(in srgb, var(--color-butter-200) 70%, white) 64.42%
+    );
+
     /* -----------------------------------------------------------------------
        Primary Brand
        Used for:

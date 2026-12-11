@@ -54,25 +54,25 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* The graph paper, on Home, About, Observations and the 404 page. It rests
-     behind the hero, then fades and lifts away once the header slims
-     (html[data-header="slim"], set in Header.jsx). It sits just behind the
-     page content (z-index -1), so nothing is covered. */
+  /* The graph paper, on Home, About and the 404 page. It is printed on the
+     page: it runs the full length and scrolls with everything on it. It is
+     clearest at the top and eases to half strength over the first 2000px or
+     so, then stays there. It sits just behind the content (z-index -1), so
+     nothing is covered. */
+  body { position: relative; }
   body::before {
     content: "";
-    position: fixed;
+    position: absolute;
     inset: 0;
     z-index: var(--z-below);
     pointer-events: none;
     background-image:
-      linear-gradient(to right, rgb(117 105 227 / 4%) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(117 105 227 / 4%) 1px, transparent 1px);
+      linear-gradient(to right, var(--graph-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--graph-line) 1px, transparent 1px);
     background-size: 18px 18px;
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity .52s var(--ease-productive), transform var(--motion-expressive) var(--ease-hand-placed);
+    -webkit-mask-image: linear-gradient(#000 0, #000 20rem, rgb(0 0 0 / 50%) 125rem);
+    mask-image: linear-gradient(#000 0, #000 20rem, rgb(0 0 0 / 50%) 125rem);
   }
-  html[data-header="slim"] body::before { opacity: 0; transform: translateY(-8px); }
   /* Plain pages: no graph paper. */
   html:has(:is(.work-page, .casefile, .portfolio-study, .visual-page, .obs-page, .observation-post, .resume-page, .walkthrough)) body::before { content: none; }
   
