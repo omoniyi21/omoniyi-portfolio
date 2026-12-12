@@ -92,6 +92,8 @@
 .syw__body { color: var(--text-secondary); font: var(--font-regular) var(--text-body-lg)/var(--leading-body) var(--font-family-body); margin: 0; }
 .syw .pen-link { color: var(--text-primary); }
 .syw__link { align-self: flex-start; font-size: var(--text-body-sm); }
+/* building mode: a handwritten note on why the folders wear her photos */
+.syw__mood { color: var(--text-note); font: var(--font-regular) var(--text-note-lg)/1.25 var(--font-family-personal); margin: 0; max-width: 30ch; }
 
 /* ---------- the stage ---------- */
 .syw__stage { grid-column: 1; grid-row: 1; height: var(--stage-h); position: relative; }

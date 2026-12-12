@@ -332,8 +332,20 @@
 @media (prefers-reduced-transparency: reduce) {
   .paper-pill.is-corner { background: var(--material-pill-sky); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* the unselected slip darkens a step so it stays 4.5:1 on the glass */
-.paper-pill.is-corner .reading-toggle__slip:not(.is-active) { color: var(--text-secondary); }
+/* two shortcuts stand where the reading toggle was (see Header.jsx) */
+.paper-pill__shortcuts { display: flex; align-self: stretch; align-items: stretch; gap: var(--space-1); }
+.paper-pill__shortcuts a {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  color: inherit;
+  font: var(--font-medium) var(--text-caption) var(--font-family-body);
+  text-decoration: none;
+  transition: background-color 140ms ease-out;
+}
+.paper-pill__shortcuts a:hover { background: color-mix(in srgb, var(--color-lavender-500) 6%, transparent); }
+.paper-pill__shortcuts a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: -2px; }
 
 /* The row sits between the monogram and the seal. It is always there in the
    corner but 0 wide; opening grows its column from 0fr to 1fr, so the pill
@@ -351,7 +363,6 @@
 }
 .paper-pill.is-corner .paper-pill__menu { order: 2; }
 .paper-pill.is-corner.is-open .site-menu { grid-template-columns: 1fr; margin-right: 0; }
-.paper-pill.is-corner.is-open .reading-toggle { display: none; }
 .paper-pill.is-corner .site-menu__inner,
 .paper-pill.is-row .site-menu__inner {
   display: flex;

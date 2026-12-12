@@ -3,6 +3,7 @@ import PenLink from "../shared/paper/PenLink";
 import FolderStack from "./FolderStack";
 import { DiscoverSheet, DiscoverStory } from "./Discover";
 import useMediaQuery from "../../lib/useMediaQuery";
+import { usePersona } from "../../lib/personaContext";
 import { discoverFolder } from "../../data/showYourWork";
 import egg from "./art/sketch-egg.svg";
 import round from "./art/sketch-round.svg";
@@ -68,9 +69,22 @@ function SdNote() {
 }
 
 export default function ShowYourWork() {
-  const [open, setOpen] = useState(false);
-  const [step, setStep] = useState(0);
+  const { persona } = usePersona();
   const phone = useMediaQuery("(max-width: 600px)");
+  const desktop = useMediaQuery("(min-width: 981px)");
+  // Someone hiring on a desktop finds Discover already open, so client work
+  // is on the page without a click. Someone building, and anyone on a tablet
+  // or phone, starts with the folders closed. Switching the reading mode (or
+  // crossing the desktop width) resets to that start.
+  const startsOpen = persona === "hiring" && desktop;
+  const [open, setOpen] = useState(startsOpen);
+  const [step, setStep] = useState(0);
+  const [start, setStart] = useState(startsOpen);
+  if (start !== startsOpen) {
+    setStart(startsOpen);
+    setOpen(startsOpen);
+    setStep(0);
+  }
   const section = useRef(null);
   const toggle = () => {
     setOpen((was) => !was);
@@ -124,6 +138,11 @@ export default function ShowYourWork() {
               see my website’s origin story
               <span className="visually-hidden"> (opens in a new tab)</span>
             </PenLink>
+            {persona === "building" && (
+              <p className="syw__mood">
+                I shot the photos on these folders myself and picked one as the mood for each phase. I’d rather show you my eye than a stock image.
+              </p>
+            )}
           </>
         )}
       </div>
