@@ -124,7 +124,6 @@
   --space-10: 40px;
   --space-12: 48px;
 }
-.postcard .hero-pen { font-size: 18px; }
 .postcard p { margin: 0; }
 .card-paper__sheen,
 .card-paper__frame,
@@ -475,7 +474,6 @@ html[data-motion="reduce"] .hero-stamp__vector { transform: none !important; tra
 .hero-phone__ps { position: relative; max-width: 196px; }
 .hero-phone__ps .hero-ps__mark { font-size: 28px; }
 .hero-phone__ps .hero-ps__text { font-size: var(--text-caption); }
-.hero-phone__secondary { margin-top: var(--space-3); }
 
 /* ==========================================================================
    MOTION (LaunchKit rules: one easing, arrival plays once, rests after a

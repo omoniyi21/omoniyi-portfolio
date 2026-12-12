@@ -112,7 +112,6 @@ export const COPY = {
     headline: "I find where complex systems lose people, and design the way back.",
     subtitle: "See how it went for the U.S. House, the Library of Congress and Athletico.",
     primary: { label: "See the case studies", to: "/work" },
-    secondary: { label: "Read the résumé", to: "/resume" },
     ps: "Everything I make has the same goal: people should leave feeling more human.",
     addressee: "To: whoever's hiring",
   },
@@ -120,9 +119,8 @@ export const COPY = {
     title: "Creative director",
     headline: "Good design is good hospitality. Let me show you around.",
     subtitle: "For artists and businesses whose brand stopped fitting the work. Bring it in, and we'll find what's in the way.",
-    // These two cross into another space, through the space transition.
+    // This crosses into another space, through the space transition.
     primary: { label: "Tell me what isn't working", to: "/studio", tone: "studio" },
-    secondary: { label: "Browse LaunchKit UI", to: "/uikit", tone: "ui" },
     ps: "My greatest talent is world building. Bring me yours.",
     addressee: "To: whoever's building a world",
   },

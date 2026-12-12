@@ -3,7 +3,6 @@ import {
   AirmailLink,
   CanyonStamp,
   CardPaper,
-  HeroPenLink,
   HeroPostmark,
   PictureStack,
   PostScript,
@@ -12,8 +11,8 @@ import {
 } from "./HeroParts";
 
 // Phones get no postcard: the page itself, the fan of case studies, the
-// headline and the airmail button, all within the first screen. The P.S.,
-// stamp and secondary link follow on a small note card. The subtitle is
+// headline and the airmail button, all within the first screen. The P.S.
+// and stamp follow on a small note card. The subtitle is
 // left out here because the cards already name the clients.
 export default function HeroPhone({ persona, top, onPick }) {
   const copy = COPY[persona];
@@ -39,9 +38,7 @@ export default function HeroPhone({ persona, top, onPick }) {
         <CardPaper />
         <CanyonStamp className="hero-phone__stamp" />
         <HeroPostmark id={`pm-phone-${persona}`} className="hero-phone__postmark" />
-        <PostScript persona={persona} text={copy.ps} className="hero-phone__ps">
-          <HeroPenLink action={copy.secondary} className="hero-phone__secondary" track="hero_phone" />
-        </PostScript>
+        <PostScript persona={persona} text={copy.ps} className="hero-phone__ps" />
       </div>
     </div>
   );
