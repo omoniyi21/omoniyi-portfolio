@@ -4,7 +4,7 @@ import { Icon } from "../icons/Icon";
 import PaperAction from "./PaperAction";
 import "./airmail.css";
 
-// One press, start to finish: BY OTA folds away and the arrow slides in, the
+// One press, start to finish: BY ME folds away and the arrow slides in, the
 // postmark lands, holds about a second, fades, and the label goes back to rest.
 const INK_OUT_MS = 1500;
 const REST_MS = 1760;
@@ -99,7 +99,7 @@ export default function AirmailButton({ className = "", block = false, children,
     >
       <span className="airmail__paper">
         <span className="airmail__label">
-          <span className="airmail__tag" aria-hidden="true">BY<br />OTA</span>
+          <span className="airmail__tag" aria-hidden="true">BY<br />ME</span>
           <span className="airmail__text">
             {children}
             <Icon name="arrow-right" size={20} strokeWidth={1.25} className="airmail__arrow" />

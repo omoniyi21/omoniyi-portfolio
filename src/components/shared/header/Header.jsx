@@ -4,6 +4,8 @@ import "./header.css";
 
 import Navigation from "./Navigation";
 import ReadingToggle from "./ReadingToggle";
+import { SpaceLink } from "../SpaceTransition";
+import { usePersona } from "../../../lib/personaContext";
 import PaperTape from "./PaperTape";
 import WaxSeal from "./WaxSeal";
 import useTooltip from "../../../lib/useTooltip";
@@ -25,6 +27,15 @@ import monogram from "../../../assets/branding/marks/alimi.svg";
 // of the page, that scrolls away with it and never slims. On wide screens
 // the masthead is long, with the menu always laid out in one row and no
 // seal to open it; tablets and phones keep the seal and the vertical menu.
+//
+// In the corner the reading toggle gives its place to two shortcuts, picked
+// by who is reading: the work and the résumé for someone hiring, the visual
+// work and Studio for someone building. They step aside while the full menu
+// is unrolled, since the row already lists them.
+const SHORTCUTS = {
+  hiring: [["/work", "Work"], ["/resume", "Résumé"]],
+  building: [["/visual", "Visual"], ["/studio", "Studio", "studio"]],
+};
 const SLIM_AFTER = 0.6; // fraction of the window height
 const CORNER_QUERY = "(min-width: 981px)"; // matches the tablet breakpoint in header.css
 
@@ -38,6 +49,7 @@ export default function Header({ sticky = true }) {
   const tip = useTooltip();
   const { pathname } = useLocation();
   const onHome = pathname === "/";
+  const { persona } = usePersona();
   const wide = useMediaQuery(CORNER_QUERY);
   const slim = scrolled && sticky;
   const corner = slim && wide;
@@ -107,7 +119,7 @@ export default function Header({ sticky = true }) {
   return (
     <header
       ref={headerRef}
-      className={`paper-pill${slim ? " is-slim" : ""}${corner ? " is-corner" : ""}${open ? " is-open" : ""}${onHome ? " has-toggle" : ""}${sticky ? "" : " is-masthead"}${row ? " is-row" : ""}`}
+      className={`paper-pill${slim ? " is-slim" : ""}${corner ? " is-corner" : ""}${open ? " is-open" : ""}${onHome && !corner ? " has-toggle" : ""}${sticky ? "" : " is-masthead"}${row ? " is-row" : ""}`}
     >
       <span className="paper-pill__grain" aria-hidden="true" />
       {!slim && <PaperTape radius={radius} />}
@@ -117,7 +129,17 @@ export default function Header({ sticky = true }) {
         <img className="paper-pill__monogram" src={monogram} width="49" height="36" alt="" />
       </Link>
 
-      {onHome && <ReadingToggle />}
+      {onHome && !corner && <ReadingToggle />}
+
+      {corner && !open && (
+        <nav className="paper-pill__shortcuts" aria-label="Shortcuts">
+          {(SHORTCUTS[persona] ?? SHORTCUTS.hiring).map(([to, label, tone]) => (
+            tone
+              ? <SpaceLink key={to} to={to} tone={tone}>{label}</SpaceLink>
+              : <Link key={to} to={to}>{label}</Link>
+          ))}
+        </nav>
+      )}
 
       {!row && <button
         ref={triggerRef}

@@ -1,6 +1,6 @@
 /* ==========================================================================
    AIRMAIL LABEL: the hero's primary button, a striped sticker.
-   Rest shows the BY OTA tag and no arrow. A press goes down 2px, folds the
+   Rest shows the BY ME tag and no arrow. A press goes down 2px, folds the
    tag away and slides the arrow in, then the postmark lands on the corner.
    Only transforms and opacity move, so the label keeps its size and nothing
    beside it shifts.
