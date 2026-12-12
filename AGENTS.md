@@ -66,8 +66,9 @@ changing digits, and spending motion only on rare moments.
   secondary actions, with the secondary variant for outlines. Keep the
   Soft treatment scoped to that appearance so Studio/UI Kit themes remain
   intact. Ordinary inline/navigation links remain links.
-- Hero: airmail labels belong only in the hero; its secondary action stays
-  a typed `PenLink`. Preserve destinations, analytics and persona callbacks;
+- Hero: airmail labels belong only in the hero, and each hero has one
+  action. The résumé and LaunchKit live in the header shortcuts instead.
+  Preserve destinations, analytics and persona callbacks;
   decorative postmarks must never delay navigation or imply delivery.
 - Accessibility: visible focus on every control, decorative art
   `aria-hidden`, text contrast at WCAG AA, and nothing that moves for more

@@ -3,7 +3,6 @@ import {
   AirmailLink,
   CanyonStamp,
   CardPaper,
-  HeroPenLink,
   HeroPostmark,
   PictureStack,
   PostScript,
@@ -35,7 +34,6 @@ export function LandscapePostcard({ persona, onTop, top, onPick }) {
         <p className="postcard__subtitle">{copy.subtitle}</p>
         <div className="postcard__actions">
           <AirmailLink action={copy.primary} track="hero_postcard" />
-          <HeroPenLink action={copy.secondary} track="hero_postcard" />
         </div>
         <PostScript persona={persona} text={copy.ps} className="postcard__ps" />
       </div>
@@ -70,7 +68,6 @@ export function PortraitPostcard({ persona, onTop, top, onPick }) {
       <p className="postcard__subtitle">{copy.subtitle}</p>
       <div className="postcard__actions">
         <AirmailLink action={copy.primary} track="hero_postcard" />
-        <HeroPenLink action={copy.secondary} track="hero_postcard" />
       </div>
 
       <div className="postcard__rule">

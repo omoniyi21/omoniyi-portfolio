@@ -30,11 +30,12 @@ import monogram from "../../../assets/branding/marks/alimi.svg";
 //
 // In the corner the reading toggle gives its place to two shortcuts, picked
 // by who is reading: the work and the résumé for someone hiring, the visual
-// work and Studio for someone building. They step aside while the full menu
+// work, Studio and LaunchKit for someone building. The hero has one button,
+// so these are how the résumé and LaunchKit stay one click away. They step aside while the full menu
 // is unrolled, since the row already lists them.
 const SHORTCUTS = {
   hiring: [["/work", "Work"], ["/resume", "Résumé"]],
-  building: [["/visual", "Visual"], ["/studio", "Studio", "studio"]],
+  building: [["/visual", "Visual"], ["/studio", "Studio", "studio"], ["/uikit", "LaunchKit", "ui"]],
 };
 const SLIM_AFTER = 0.6; // fraction of the window height
 const CORNER_QUERY = "(min-width: 981px)"; // matches the tablet breakpoint in header.css

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../shared/icons/Icon";
-import PenLink from "../shared/paper/PenLink";
 import AirmailButton from "../shared/paper/AirmailButton";
 import { useSpaceTransition } from "../shared/spaceTransitionContext";
 import { WORK } from "./heroContent";
@@ -33,24 +32,6 @@ export function AirmailLink({ action, block = false, track }) {
       data-track="hero_cta_click" data-label={action.label} data-location={track}>
       {action.label}
     </AirmailButton>
-  );
-}
-
-// Secondary action uses the same typed link control as the personal pages.
-// Keep the persona transition and analytics attributes unchanged.
-export function HeroPenLink({ action, className = "", track }) {
-  const onClick = useSpaceClick(action.to, action.tone);
-  return (
-    <PenLink
-      to={action.to}
-      onClick={onClick}
-      className={`hero-pen ${className}`.trim()}
-      data-track="hero_secondary_click"
-      data-label={action.label}
-      data-location={track}
-    >
-      {action.label}
-    </PenLink>
   );
 }
 
