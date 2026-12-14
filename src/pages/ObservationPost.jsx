@@ -55,6 +55,12 @@ export default function ObservationPost() {
         <div className="observation-post__reading">
           {post.blocks?.map((block, index) => block.type === "heading"
             ? <h2 key={index}>{block.text}</h2>
+            : block.type === "entry"
+            ? <h2 className="observation-post__entry" key={index}>{block.text}</h2>
+            : block.type === "pair"
+            // Two loops side by side. Each one grows by its own shape
+            // (width / height), so both land on the same height uncropped.
+            ? <div className="observation-post__pair" key={index}>{block.images.map(image => <img key={image.src} src={reduced && image.stillSrc ? image.stillSrc : image.src} alt={image.alt} width={image.width} height={image.height} style={{ "--shape": image.width / image.height }} loading="lazy" />)}</div>
             : block.type === "image"
             ? <figure className="observation-post__media" key={index}><img src={reduced && block.stillSrc ? block.stillSrc : block.src} alt={block.alt} width={block.width} height={block.height} style={{ maxWidth: `min(100%, ${block.width}px)` }} loading="lazy" />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>
             : <p key={index}><InlineLinks text={block.text} /></p>)}
