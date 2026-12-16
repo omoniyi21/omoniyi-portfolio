@@ -18,14 +18,14 @@ export const resumes = {
     title: "Senior Product Designer",
     tagline: "I help people navigate complex systems.",
     summary:
-      "Senior Product Designer with nine years designing and building products for government, healthcare, and enterprise teams. I lead from discovery through delivery: researching how people actually work, turning dense legacy processes into clear workflows, and building the design systems that let engineering teams ship them consistently. Comfortable in code (HTML, CSS, JavaScript, React) and fluent with AI prototyping tools. Available for full-time roles, and for fractional and contract work through Omoniyi Studio.",
+      "Senior Product Designer with nine years designing and building products for government, healthcare, and enterprise teams. I lead from discovery through delivery: researching how people actually work, turning dense legacy processes into clear workflows, and building the design systems that let engineering teams ship them consistently. Comfortable in code (HTML, CSS, JavaScript, TypeScript, React) and fluent with AI prototyping tools. Available for full-time roles, and for fractional and contract work through Omoniyi Studio.",
     highlightsTitle: "Career Highlights",
     highlights: [
       { text: "Led end-to-end design of a new committee voting platform for the U.S. House, built to scale across all committees and in pilot with two when I left, partnering directly with House leadership from discovery to implementation-ready specs.", link: { label: "voting platform", to: "/house" } },
       { text: "Built and scaled design systems across three federal platforms (House, Library of Congress, USDA), including 30+ USWDS components with tokens, states, and documentation." },
       { text: "Designed permissions, user-management, and governance tools for the Enterprise Copyright System, serving 100,000+ users and application submissions.", link: { label: "Enterprise Copyright System", to: "/library-of-congress" } },
       { text: "Ran research from 80+ hours of stakeholder discovery to usability testing with about 100 participants, and turned findings into shipped product decisions." },
-      { text: "Designed to WCAG 2.1 AA and Section 508 across federal and healthcare products, validated with manual and tool-based testing." },
+      { text: "Designed to WCAG 2.2 AA and Section 508 across federal and healthcare products, validated with manual and tool-based testing." },
     ],
     experienceTitle: "Professional Experience",
     experience: [
@@ -83,8 +83,8 @@ export const resumes = {
     skills: [
       ["Product", "Product strategy, UX research, information architecture, interaction design, prototyping, dashboards, user stories & acceptance criteria"],
       ["Systems", "Design systems, component libraries, design tokens, Figma variables, USWDS, enterprise platforms, legacy modernization"],
-      ["Accessibility", "WCAG 2.1 AA, Section 508, keyboard & focus design, accessible forms, WAVE, Accessibility Insights, NVDA, JAWS"],
-      ["Build & tools", "Figma, FigJam, HTML, CSS, JavaScript, React, Blazor, Claude, ChatGPT, GitHub, Netlify, Azure DevOps"],
+      ["Accessibility", "WCAG 2.2 AA, Section 508, keyboard & focus design, accessible forms, WAVE, Accessibility Insights, NVDA, JAWS"],
+      ["Build & tools", "Figma, FigJam, HTML, CSS, JavaScript, TypeScript, React, Blazor, Claude Code, Claude, ChatGPT, GitHub, Netlify, Azure DevOps"],
     ],
     education: [["Florida State University", "Bachelor of Social Work, 2016"], ["BloomTech", "Software Development, 2018"]],
   },
@@ -153,8 +153,8 @@ export const resumes = {
     skills: [
       ["Experience design", "Interaction design, prototyping, world-building & narrative UX, journey mapping, multi-surface experiences"],
       ["Visual", "Visual systems, UI craft, typography, brand & graphic design, design systems as visual language"],
-      ["Build", "HTML, CSS, JavaScript, React, Blazor, WordPress, Netlify, GitHub, AI-assisted building (Claude, ChatGPT)"],
-      ["Research & inclusion", "Usability testing, interviews, inclusive and accessible design (WCAG 2.1 AA) for public audiences"],
+      ["Build", "HTML, CSS, JavaScript, TypeScript, React, Blazor, WordPress, Netlify, GitHub, AI-assisted building (Claude Code, Claude, ChatGPT)"],
+      ["Research & inclusion", "Usability testing, interviews, inclusive and accessible design (WCAG 2.2 AA) for public audiences"],
     ],
     education: [["Florida State University", "Bachelor of Social Work, 2016: human behavior, communities, and social systems"], ["BloomTech", "Software Development, 2018"]],
   },
