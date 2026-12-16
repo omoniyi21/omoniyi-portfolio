@@ -35,14 +35,14 @@
 .cover-hotspot__note {
   color: var(--color-white);
   font: var(--font-medium) var(--text-caption)/1.35 var(--font-family-body);
-  left: 46px;
+  left: 52px;
   opacity: 0;
   position: absolute;
   text-shadow: 0 1px 3px rgb(0 0 0 / 70%), 0 0 12px rgb(0 0 0 / 45%);
-  bottom: 26px;
+  bottom: 34px;
   transition: opacity var(--motion-productive) var(--ease-productive);
   width: max-content;
-  max-width: min(15rem, 60vw);
+  max-width: min(21rem, 64vw);
 }
 .cover-hotspot__tag { display: block; opacity: .85; }
 
@@ -53,10 +53,10 @@
 /* Near the right edge the callout points left; near the top it points down. */
 .cover-hotspot__callout[data-flip-x="true"] .cover-hotspot__line { transform: rotate(-145deg) scaleX(0); }
 .cover-hotspot__callout[data-flip-x="true"][data-shown="true"] .cover-hotspot__line { transform: rotate(-145deg) scaleX(1); }
-.cover-hotspot__callout[data-flip-x="true"] .cover-hotspot__note { left: auto; right: 46px; text-align: right; }
+.cover-hotspot__callout[data-flip-x="true"] .cover-hotspot__note { left: auto; right: 52px; text-align: right; }
 .cover-hotspot__callout[data-flip-y="true"] .cover-hotspot__line { transform: rotate(35deg) scaleX(0); }
 .cover-hotspot__callout[data-flip-y="true"][data-shown="true"] .cover-hotspot__line { transform: rotate(35deg) scaleX(1); }
-.cover-hotspot__callout[data-flip-y="true"] .cover-hotspot__note { bottom: auto; top: 26px; }
+.cover-hotspot__callout[data-flip-y="true"] .cover-hotspot__note { bottom: auto; top: 34px; }
 .cover-hotspot__callout[data-flip-x="true"][data-flip-y="true"] .cover-hotspot__line { transform: rotate(145deg) scaleX(0); }
 .cover-hotspot__callout[data-flip-x="true"][data-flip-y="true"][data-shown="true"] .cover-hotspot__line { transform: rotate(145deg) scaleX(1); }
 
