@@ -3,6 +3,7 @@ import { Icon } from "../shared/icons/Icon";
 import { topicIcon } from "../shared/icons/topics";
 import PaperSheet from "../shared/paper/PaperSheet";
 import ObservationCover from "./ObservationCover";
+import { playPageTurn } from "../../lib/sound";
 import BeehiivEmbed from "./BeehiivEmbed";
 import "../shared/tag/tag.css";
 import "./post-sheets.css";
@@ -25,7 +26,7 @@ export function FeaturePost({ post, as: Heading = "h3", priority = false }) {
         <span className="post-sheet__number">Latest Observation · OBS. {post.number}</span>
         <TopicTag category={post.category} />
       </div>
-      <Heading className="post-sheet__title"><Link to={`/observations/${post.slug}`}>{post.title}</Link></Heading>
+      <Heading className="post-sheet__title"><Link to={`/observations/${post.slug}`} onClick={playPageTurn}>{post.title}</Link></Heading>
       <p className="post-sheet__excerpt">{post.excerpt}</p>
       {post.cardImage && <div className="post-sheet__cover sheet__photo" style={{ "--cover-y": post.cardImageFocus }}><ObservationCover post={post} priority={priority} /></div>}
       <div className="post-sheet__foot"><span>{post.dateLabel}</span><Read /></div>
@@ -41,7 +42,7 @@ export function PostSheet({ post, tone, clip = "left", cover = false, as: Headin
         <span className="post-sheet__number">OBS. {post.number} · {post.dateLabel}</span>
         <TopicTag category={post.category} />
       </div>
-      <Heading className="post-sheet__title"><Link to={`/observations/${post.slug}`}>{post.title}</Link></Heading>
+      <Heading className="post-sheet__title"><Link to={`/observations/${post.slug}`} onClick={playPageTurn}>{post.title}</Link></Heading>
       <Read />
     </PaperSheet>
   );

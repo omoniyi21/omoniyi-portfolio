@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { isMotionReduced, onMotionPreferenceChange } from "../../lib/motionPreference";
+import { playBlink } from "../../lib/sound";
 import { SpaceTransitionContext, useSpaceTransition } from "./spaceTransitionContext";
 import { StudioMark, UIMark } from "./BrandMarks";
 import { Icon } from "./icons/Icon";
@@ -16,6 +17,9 @@ const IDLE = { phase: "idle", tone: "portfolio" };
 const COVER_MS = 360;
 const REVEAL_AT = 1460;
 const END_AT = 1900;
+// Dio blinks 780ms after the curtain opens, for 220ms (space-transition.css);
+// the blip lands as the lid shuts, halfway through.
+const BLINK_AT = 890;
 
 function DestinationCard({ tone }) {
   return (
@@ -78,8 +82,10 @@ export function SpaceTransitionProvider({ children }) {
 
   const goTo = useCallback((path, tone = "portfolio") => {
     if (pending.current) return;
-    if (isMotionReduced()) { navigate(path); return; }
     const target = ["portfolio", "studio", "ui"].includes(tone) ? tone : "portfolio";
+    // With motion off there is no curtain, so the blip plays on the click.
+    if (target === "studio") playBlink(isMotionReduced() ? 0 : BLINK_AT);
+    if (isMotionReduced()) { navigate(path); return; }
     pending.current = { path, navigated: false };
     setCurtain({ phase: "cover", tone: target });
     const at = (ms, fn) => timers.current.push(setTimeout(fn, ms));
