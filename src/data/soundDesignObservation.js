@@ -70,8 +70,7 @@ const blocks = soundDesignSource.trim().split(/\n\s*\n/).map(text => {
 
 export const soundDesignObservation = {
   slug: "sound-design-is-more-instrumental", number: "006", status: "published",
-  // Midnight in Arizona on Dec 16: the post appears from then on.
-  publishedAt: "2026-12-16T07:00:00Z", dateLabel: "December 2026", category: "Design / practice",
+  publishedAt: "2026-12-15T07:00:00Z", dateLabel: "December 2026", category: "Design / practice",
   title: "Sound Design Is More Instrumental Than I Thought",
   excerpt: "The Odyssey and If I Go Will They Miss Me build worlds you can’t see, and they changed how I use sound on my own site.",
   seoDescription: "How The Odyssey and If I Go Will They Miss Me use sound to build worlds beyond the visuals, and what that taught me about sound as a token in a design system.",
