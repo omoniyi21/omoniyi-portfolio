@@ -96,6 +96,6 @@ export const soundDesignObservation = {
   cardImageFocus: "80%", // keeps the burned-in "HOMER." in the wide crops
   cardImageWidth: 480, cardImageHeight: 480,
   // The OA nod: a dot pinned just after the burned-in "HOMER." on the post's cover.
-  coverHotspot: { x: 82, y: 79, note: "different Homer. same longing to get home.", tag: "#BringBackTheOA" },
+  coverHotspot: { x: 62, y: 84, note: "different Homer. same longing to get home.", tag: "#BringBackTheOA" },
   blocks,
 };
