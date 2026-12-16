@@ -1,6 +1,6 @@
 import PaperClip from "./PaperClip";
 import { usePersona } from "../../../lib/personaContext";
-import { playSnap } from "../../../lib/sound";
+import { playDash } from "../../../lib/sound";
 
 // "reading this as:" — the homepage's reading mode, in the header pill.
 // The active mode is a white slip of paper held by the paper clip: on the
@@ -15,7 +15,7 @@ export default function ReadingToggle() {
 
   const choose = (key) => {
     if (key === persona) return;
-    playSnap();
+    playDash();
     setPersona(key);
   };
 
