@@ -1,7 +1,11 @@
 /* The cover callout: a dot on the cursor, a line drawn out from it, and the
    note in plain Satoshi at the end. The dot is the cursor over the image. */
 .cover-hotspot { position: relative; }
-@media (hover: hover) { .cover-hotspot { cursor: none; } }
+/* On the cards the image sits inside a link, so the link takes the size. */
+.post-sheet__cover .cover-hotspot { height: 100%; }
+/* While the dot rides on it, the dot is the cursor. */
+.cover-hotspot[data-callout="on"],
+article:has(.cover-hotspot[data-callout="on"]) .post-sheet__title a::after { cursor: none; }
 
 .cover-hotspot__callout { height: 0; left: 0; pointer-events: none; position: absolute; top: 0; width: 0; z-index: 1; }
 

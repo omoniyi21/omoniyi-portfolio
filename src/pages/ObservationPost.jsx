@@ -9,7 +9,6 @@ import { getPublishedObservations } from "../data/observations";
 import { SubscribeSlip } from "../components/observations/PostSheets";
 import NotFound from "./NotFound";
 import ObservationCover from "../components/observations/ObservationCover";
-import CoverHotspot from "../components/observations/CoverHotspot";
 import useMotionReduced from "../lib/useMotionReduced";
 
 function InlineLinks({ text }) {
@@ -50,9 +49,7 @@ export default function ObservationPost() {
           <h1 ref={titleRef} tabIndex={-1}>{post.title}</h1>
           <p className="observation-post__dek">{post.subtitle && <><em>{post.subtitle}</em><br /></>}{post.excerptItalic ? <em>{post.excerpt}</em> : post.excerpt}</p>
           <p className="observation-post__byline">Words by Omoniyi Alimi</p>
-          {post.cardImage && <figure className="observation-post__cover" style={{ "--cover-y": post.cardImageFocus }}>{post.coverHotspot
-            ? <CoverHotspot {...post.coverHotspot}><ObservationCover post={post} priority /></CoverHotspot>
-            : <ObservationCover post={post} priority />}</figure>}
+          {post.cardImage && <figure className="observation-post__cover" style={{ "--cover-y": post.cardImageFocus }}><ObservationCover post={post} priority /></figure>}
         </header>
 
         <div className="observation-post__reading">
