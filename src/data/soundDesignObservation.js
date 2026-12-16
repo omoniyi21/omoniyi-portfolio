@@ -1,5 +1,5 @@
 // Approved essay from Omoniyi’s Blog Notes: wording and emphasis are hers.
-// A line "[[name]]" places a loop full width; "[[a + b]]" puts two side by side.
+// A line "[[name]]" places a loop across the reading column; "[[a + b]]" puts two side by side.
 export const soundDesignSource = `There are a couple of scenes this year that cinematically used sound in a way that felt so immersive I thought I had paid for the 4D! The Odyssey uses sound to transport you to a time that existed long before us. If I Go Will They Miss Me uses it to ground the audience in the emotional world of the characters on screen. Both use sound to build a world beyond visuals, and borrow the same techniques so the audience feels closer to the characters on screen.
 
 [[odyssey-raft + if-i-go-plane]]
@@ -10,6 +10,8 @@ The Odyssey’s anticipation was not unwarranted. The sound design was out of th
 
 This was the hero’s journey after all!
 
+[[odyssey-hooded]]
+
 And his myth was raised by sound in the stroke of his bow. It rang through your body like a harp, but it felt sharp like the arrow it threw. The sound department deserves all the flowers for the world-bending foundations of the sound they used, elevating the movie beyond the typical classic adaptation. They used real objects to get the sound in line with the world they were taking us to, even cracking knuckles for the body horror in Circe’s lair. Ludwig Göransson, on his third film with Nolan (okay besties), built the soundtrack from bronze gongs and literal scrap metal. Nolan himself said he shot The Odyssey on real seas “to capture how hard” Odysseus’ journey would have been, and it paid off. It felt like it would have been hard AF not to be seasick, let alone wrangle these men. It all takes you to a place thousands of years ago that feels grand.
 
 [[odyssey-ship]]
@@ -18,7 +20,7 @@ Side note: I know there are people who felt like it was an abomination to its li
 
 As the ultimate hero’s journey, the sound gave way for the audience to be on the hero’s journey with THE HERO. Beyond using sound effects to demonstrate place and time, sound and performance worked together to throw you into the characters’ emotional world, jarringly. Specifically in the broken promise scene, Odysseus is disoriented from all the fighting around him. He is disillusioned by the suffering he is witnessing and knowingly caused. In this exact moment, he realizes the agreement amongst men, that deep promise, has been broken. Everything has gone to muted fighting and swords cracking. As Odysseus approaches the steps, he sees Athena (Zendaya) crying and begging for mercy from the soldiers he brought to conquer. This is the vision of Athena that has been following him throughout his life. We are still muted, watching as he crumbles at the idea of what’s next. Then the men holding her strike Athena, the camera shifts, the fighting is no longer muted, and a sharp sword slice cuts through the now-statue version of Athena, landing at the foot of the steps. It drops you there, right beside Odysseus, in his disgust and shame. Among so much chaos, the muted tone puts you inside his head, realizing in real time this is the moment he isn’t returning home, at least not as the man he was before.
 
-[[odyssey-hooded]]
+[[odyssey-statue]]
 
 That scene taught me the hardest part of sound design is knowing when to shut up. The silence hit harder than any sword because they took the sound away and then gave it back right when it would hurt the most. On a website it’s the same thing. The most powerful sound decision you can make is when NOT to play one. Restraint isn’t the absence of design, it’s part of the system. If every click makes a noise, nothing means anything.
 
@@ -52,6 +54,7 @@ const loop = (file, alt, width, height) => ({ src: `${folder}/${file}.webp`, sti
 const loops = {
   "odyssey-raft": loop("odyssey-raft", "A gray-haired man lying on the wreckage of a raft as waves wash over it in The Odyssey", 540, 540),
   "odyssey-ship": loop("odyssey-ship", "A young man with curly hair crouched below deck by lamplight, gripping a sword, in The Odyssey", 540, 540),
+  "odyssey-statue": loop("odyssey-statue", "A stone statue of Athena's head lit by firelight in The Odyssey", 540, 540),
   "odyssey-hooded": loop("odyssey-hooded", "A bearded man in a rough hooded cloak walking through a firelit crowd in The Odyssey", 540, 540),
   "if-i-go-plane": loop("if-i-go-plane", "A boy standing small at the bottom of a wide pale sky as a plane passes overhead in If I Go Will They Miss Me", 540, 350),
   "if-i-go-bedroom": loop("if-i-go-bedroom", "A man in a white tank top sitting on a bed in a small bedroom, seen through a doorway, in If I Go Will They Miss Me", 540, 350),
@@ -65,7 +68,7 @@ const blocks = soundDesignSource.trim().split(/\n\s*\n/).map(text => {
   const names = media[1].split("+").map(name => name.trim());
   return names.length > 1
     ? { type: "pair", images: names.map(name => loops[name]) }
-    : { type: "image", ...loops[names[0]] };
+    : { type: "image", full: true, ...loops[names[0]] };
 });
 
 export const soundDesignObservation = {

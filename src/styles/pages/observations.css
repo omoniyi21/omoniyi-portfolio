@@ -73,6 +73,7 @@
 .observation-post__reading aside { border-left: 2px solid var(--accent-pink); color: var(--text-note); font: var(--font-regular) 1.5rem/1.25 var(--font-family-personal); margin: var(--space-6) 0 var(--space-6) var(--space-4); padding-left: var(--space-4); rotate: -1deg; }
 .observation-post__media { margin: var(--space-8) 0; }
 .observation-post__media img { border-radius: var(--radius-sm); display: block; height: auto; max-height: 44rem; object-fit: contain; width: auto; }
+.observation-post__media--full img { max-height: none; width: 100%; }
 .observation-post__media figcaption { color: var(--text-note); font: var(--font-regular) 1.375rem/1.3 var(--font-family-personal); margin: var(--space-3) 0 0; }
 /* A list entry's name: a heading that reads as a bold line of body text. */
 .observation-post__reading .observation-post__entry { font: var(--font-bold) var(--text-body)/1.7 var(--font-family-body); margin: var(--space-10) 0 var(--space-4); }
