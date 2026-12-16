@@ -3,6 +3,8 @@
 .cover-hotspot { position: relative; }
 /* On the cards the image sits inside a link, so the link takes the size. */
 .post-sheet__cover .cover-hotspot { height: 100%; }
+/* Phones: no callout on the cards, only on the post page. */
+@media (hover: none), (max-width: 600px) { .post-sheet__cover .cover-hotspot__callout { display: none; } }
 /* While the dot rides on it, the dot is the cursor. */
 .cover-hotspot[data-callout="on"],
 article:has(.cover-hotspot[data-callout="on"]) .post-sheet__title a::after { cursor: none; }

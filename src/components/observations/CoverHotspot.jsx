@@ -10,7 +10,7 @@ import "./cover-hotspot.css";
 // pointer is followed on the card (the nearest article) and the callout
 // shows while it is inside the image.
 //
-// Touch screens have no cursor, so there it rests at (`x`, `y`), in
+// Touch screens have no cursor, so on the post page it rests at (`x`, `y`), in
 // percent of the cover's box, and shows once the cover is fully on screen;
 // a tap moves it to the tapped spot.
 export default function CoverHotspot({ note, tag, x = 50, y = 60, children }) {
@@ -22,6 +22,10 @@ export default function CoverHotspot({ note, tag, x = 50, y = 60, children }) {
     const box = wrap.current, el = callout.current;
     if (!box || !el) return undefined;
     const host = box.closest("article") || box;
+    // On the cards (homepage, Observations) it is a desktop hover only:
+    // phones get the plain cover there, and the callout on the post itself.
+    const onCard = Boolean(box.closest(".post-sheet"));
+    const canHover = window.matchMedia("(hover: hover)").matches;
     let frame = 0;
 
     const moveTo = (left, top) => {
@@ -49,7 +53,7 @@ export default function CoverHotspot({ note, tag, x = 50, y = 60, children }) {
     };
     const onLeave = () => { box.dataset.callout = "off"; setShown(false); };
     const onDown = (event) => {
-      if (event.pointerType === "mouse") return;
+      if (event.pointerType === "mouse" || onCard) return;
       const spot = inside(event);
       if (spot) { moveTo(...spot); setShown(true); }
     };
@@ -61,7 +65,7 @@ export default function CoverHotspot({ note, tag, x = 50, y = 60, children }) {
     host.addEventListener("pointerdown", onDown);
 
     let seen;
-    if (!window.matchMedia("(hover: hover)").matches) {
+    if (!canHover && !onCard) {
       seen = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) { setShown(true); seen.disconnect(); }
       }, { threshold: 0.9 });
