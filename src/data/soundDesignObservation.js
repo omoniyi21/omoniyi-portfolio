@@ -93,6 +93,10 @@ export const soundDesignObservation = {
   // The cover is the HOMER. loop from The OA; reduced-motion visitors get its still.
   cardImage: `${folder}/homer.webp`, cardImageStill: `${folder}/homer-still.webp`,
   cardImageAlt: "A tearful woman in a nightshirt shouting, captioned “HOMER.”, in The OA",
+  cardImageFocus: "80%", // keeps the burned-in "HOMER." in the wide crops
   cardImageWidth: 480, cardImageHeight: 480,
+  // The OA nod: a callout that rides on the cursor over the post's cover.
+  // On touch screens it rests at (x, y), on Prairie's cheek.
+  coverHotspot: { x: 38, y: 48, note: "different Homer. same longing to get home.", tag: "#BringBackTheOA" },
   blocks,
 };

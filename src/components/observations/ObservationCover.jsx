@@ -1,4 +1,5 @@
 import useMotionReduced from "../../lib/useMotionReduced";
+import CoverHotspot from "./CoverHotspot";
 
 // A post's cover image. An animated cover loops; the footer's motion switch
 // is the way to stop it. With motion reduced, by device setting or that
@@ -6,7 +7,7 @@ import useMotionReduced from "../../lib/useMotionReduced";
 export default function ObservationCover({ post, priority = false }) {
   const reduced = useMotionReduced();
   const src = reduced && post.cardImageStill ? post.cardImageStill : post.cardImage;
-  return (
+  const image = (
     <img
       src={src}
       alt={post.cardImageAlt || ""}
@@ -15,4 +16,6 @@ export default function ObservationCover({ post, priority = false }) {
       {...(priority ? { fetchPriority: "high" } : { loading: "lazy" })}
     />
   );
+  // A post can pin a callout to its cover; it shows wherever the cover does.
+  return post.coverHotspot ? <CoverHotspot {...post.coverHotspot}>{image}</CoverHotspot> : image;
 }
