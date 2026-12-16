@@ -62,7 +62,8 @@ export default function ObservationPost() {
             // (width / height), so both land on the same height uncropped.
             ? <div className="observation-post__pair" key={index}>{block.images.map(image => <img key={image.src} src={reduced && image.stillSrc ? image.stillSrc : image.src} alt={image.alt} width={image.width} height={image.height} style={{ "--shape": image.width / image.height }} loading="lazy" />)}</div>
             : block.type === "image"
-            ? <figure className="observation-post__media" key={index}><img src={reduced && block.stillSrc ? block.stillSrc : block.src} alt={block.alt} width={block.width} height={block.height} style={{ maxWidth: `min(100%, ${block.width}px)` }} loading="lazy" />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>
+            // `full` stretches a loop to the reading column; otherwise it stays at its own size.
+            ? <figure className={`observation-post__media${block.full ? " observation-post__media--full" : ""}`} key={index}><img src={reduced && block.stillSrc ? block.stillSrc : block.src} alt={block.alt} width={block.width} height={block.height} style={block.full ? undefined : { maxWidth: `min(100%, ${block.width}px)` }} loading="lazy" />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>
             : <p key={index}><InlineLinks text={block.text} /></p>)}
           {paragraphs.map((paragraph, index) => (
             <Fragment key={paragraph}>
