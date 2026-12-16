@@ -93,6 +93,7 @@ export const soundDesignObservation = {
   // The cover is the HOMER. loop from The OA; reduced-motion visitors get its still.
   cardImage: `${folder}/homer.webp`, cardImageStill: `${folder}/homer-still.webp`,
   cardImageAlt: "A tearful woman in a nightshirt shouting, captioned “HOMER.”, in The OA",
+  cardImageFocus: "80%", // keeps the burned-in "HOMER." in the wide crops
   cardImageWidth: 480, cardImageHeight: 480,
   blocks,
 };
