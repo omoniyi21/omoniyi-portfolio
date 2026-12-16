@@ -1,10 +1,12 @@
 // Approved essay from Omoniyi’s Blog Notes: wording and emphasis are hers.
-// A line "[[name]]" places a loop across the reading column; "[[a + b]]" puts two side by side.
+// A "## " line is a section title. A line "[[name]]" places a loop across the reading column; "[[a + b]]" puts two side by side.
 export const soundDesignSource = `There are a couple of scenes this year that cinematically used sound in a way that felt so immersive I thought I had paid for the 4D! The Odyssey uses sound to transport you to a time that existed long before us. If I Go Will They Miss Me uses it to ground the audience in the emotional world of the characters on screen. Both use sound to build a world beyond visuals, and borrow the same techniques so the audience feels closer to the characters on screen.
 
 [[odyssey-raft + if-i-go-plane]]
 
 Sound design is an art form, and I know because working it into a website has been *interesting*. You want to ground your audience without taking them out of the world you’ve built, and I gotta say both of these films have taught me the power of sound in design.
+
+## Close Your Eyes, You’re on the Ship
 
 The Odyssey’s anticipation was not unwarranted. The sound design was out of this world. During the ship scenes, if you closed your eyes, you could hear the waves crashing against the boat’s edges as if you were sitting next to Odysseus and his doomed men. Since I left the theater, I keep returning to the ocean sounds, and not because they are calming. They actually serve a distinct purpose for me throughout the movie: a reminder. The backdrop of constant waves smashing against the hull of the boat... it’s something persistent that shows how much traveling they were actually doing and the odds stacked against them the entire time, beyond their control, something left to the Gods.
 
@@ -18,11 +20,17 @@ And his myth was raised by sound in the stroke of his bow. It rang through your 
 
 Side note: I know there are people who felt like it was an abomination to its literary source. I challenge that, because people fail to use imagination when it comes to their beloved favorite works. The magic of The Odyssey is that it’s the foundation so many of the greats are built on. The story survives whether the movie warps it or not, and an adaptation that brings a whole new look to a 3,000-year-old poem is doing the work the poem has always done.
 
+## The Silence Inside Him
+
 As the ultimate hero’s journey, the sound gave way for the audience to be on the hero’s journey with THE HERO. Beyond using sound effects to demonstrate place and time, sound and performance worked together to throw you into the characters’ emotional world, jarringly. Specifically in the broken promise scene, Odysseus is disoriented from all the fighting around him. He is disillusioned by the suffering he is witnessing and knowingly caused. In this exact moment, he realizes the agreement amongst men, that deep promise, has been broken. Everything has gone to muted fighting and swords cracking. As Odysseus approaches the steps, he sees Athena (Zendaya) crying and begging for mercy from the soldiers he brought to conquer. This is the vision of Athena that has been following him throughout his life. We are still muted, watching as he crumbles at the idea of what’s next. Then the men holding her strike Athena, the camera shifts, the fighting is no longer muted, and a sharp sword slice cuts through the now-statue version of Athena, landing at the foot of the steps. It drops you there, right beside Odysseus, in his disgust and shame. Among so much chaos, the muted tone puts you inside his head, realizing in real time this is the moment he isn’t returning home, at least not as the man he was before.
 
 [[odyssey-statue]]
 
+## Knowing When to Shut Up
+
 That scene taught me the hardest part of sound design is knowing when to shut up. The silence hit harder than any sword because they took the sound away and then gave it back right when it would hurt the most. On a website it’s the same thing. The most powerful sound decision you can make is when NOT to play one. Restraint isn’t the absence of design, it’s part of the system. If every click makes a noise, nothing means anything.
+
+## The Sound of the Rooms We Live In
 
 Now, in If I Go Will They Miss Me (IIGWYMM), the sounds are woven into the fabric of every scene in a very similar way to The Odyssey, but it’s distinct in the way it orients us as viewers.
 
@@ -31,6 +39,8 @@ We tend to forget that the rooms we live in make noise. The apartment complex yo
 [[if-i-go-bedroom]]
 
 I can’t remember the last time I saw a movie where the set felt like a real place. We talk about staging in design all the time. It’s the difference between a mockup full of lorem ipsum and one filled with real names, real content and real mess. Perfect never feels real. Lived-in does. IIGWYMM’s apartment works because it’s full of the noise of actual life, the same way a product feels real once you fill it with the stuff people actually use it for.
+
+## The Planes Know Before We Do
 
 This lends to the slice-of-life feel you get while you go through this honestly awkward transition with the family. A father coming home from jail is usually told from his POV, but the nature of the movie lets you see into the minds of everyone involved, with a particular focus on Lil’ Ant and Big Ant’s relationship. Lil’ Ant’s excitement for his father’s return is real, and you feel the tenseness through the atmosphere they’ve created with the airplane sounds. The airplanes overhead show the emotional chaos in each character’s mind, and the slow release when things return to the mundane helps drive home the emotional battles each of them is facing.
 
@@ -45,6 +55,8 @@ At one point, Big Ant is hype about Lil’ Ant’s Pegasus project, and then, af
 [[if-i-go-callout]]
 
 The film’s ending isn’t one of love and light (though it’s not lacking a real feeling of love and moving forward), but it’s tied to a real reality: letting go of what you love and letting them grow on their own so both you and them can be at your best. (srsly one of the most touching films of 2026. It made my top 5 movies of the year [here](https://omoniyialimi.com/observations/top-5-movies-2026))
+
+## Sound Is a Token Too
 
 So this week I’ve been treating sound like any other token in my design system, same as color, type or spacing. On my site, when you switch between building and hiring, you’ll hear a quick dash of air. When you walk into Studio, it blinks at you. When you flip through blog posts, you’ll hear a page turn. They’re small on purpose. They aren’t there to perform, they’re there to pull you a little deeper into my corner of the internet. And because sound can absolutely ruin a page for someone, you can turn it all off. Sound is presence, but respecting someone’s head is part of building a world too. The Odyssey takes you somewhere. IIGWYMM takes you into someone. I just want you to feel like you stepped into mine.`;
 
@@ -63,6 +75,7 @@ const loops = {
 };
 
 const blocks = soundDesignSource.trim().split(/\n\s*\n/).map(text => {
+  if (text.startsWith("## ")) return { type: "heading", text: text.slice(3) };
   const media = text.match(/^\[\[(.+)\]\]$/);
   if (!media) return { type: "paragraph", text };
   const names = media[1].split("+").map(name => name.trim());
