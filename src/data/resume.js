@@ -36,7 +36,7 @@ export const resumes = {
         { text: "Scoped, designed, and built a client portal for Omoniyi Studio with Claude and ChatGPT, owning requirements, prioritization, and the client workflow end to end." },
         { text: "Designed and built a Claude skill that audits small-business websites against a conversion rubric and returns prioritized fixes, used in the studio’s sales process." },
       ] }] },
-      { company: "Aretum", role: "UI/UX Designer", dates: "Mar 2024 – Jul 2026", projects: [
+      { company: "Aretum", role: "Lead UI/UX Designer", dates: "Mar 2024 – Jul 2026", projects: [
         { name: "Library of Congress", sub: "Enterprise Copyright System Modernization · Mar 2025 – Jul 2026", to: "/library-of-congress", bullets: [
           { text: "Led product discovery and UX research for the modernization of the Enterprise Copyright System, partnering with technical leadership and subject-matter experts across registration and financial operations." },
           { text: "Designed administration tools for role-based permissions, user management, and platform governance across a system processing 100,000+ users and submissions." },
@@ -113,7 +113,7 @@ export const resumes = {
         { text: "Designed and built client websites end-to-end, and a client portal shaped around how clients actually work with the studio, built with Claude and ChatGPT." },
         { text: "Built a Claude skill that audits small-business websites against a conversion rubric, used in the studio’s sales process." },
       ] }] },
-      { company: "Aretum", role: "UI/UX Designer", dates: "Mar 2024 – Jul 2026", projects: [
+      { company: "Aretum", role: "Lead UI/UX Designer", dates: "Mar 2024 – Jul 2026", projects: [
         { name: "U.S. House of Representatives", sub: "Voting Platform · Mar 2024 – Mar 2025", to: "/house", bullets: [
           { text: "Led end-to-end design of a new committee voting platform for the U.S. House, turning an intricate legislative process into a clear, confident interaction built to scale across all committees." },
           { text: "Ran recurring discovery with House leadership and used interactive prototypes to align stakeholders before anything was built." },
