@@ -11,9 +11,10 @@ import HeroAssembly from "../components/uikit/HeroAssembly";
 import AliHello from "../components/uikit/AliHello";
 import phoneFrame from "../assets/images/uikit/phone-frame.webp";
 
-const FREE_KIT = "https://www.figma.com/community/file/1679586204488729025";
+const FREE_KIT = "https://omoniyi3.gumroad.com/l/launchkitui";
+const FIGMA_COMMUNITY = "https://www.figma.com/community/file/1679586204488729025";
 const EDITIONS = [
-  { id: "free", name: "LaunchKit Free", badge: "Available now", description: "Warm by default, yours in three changes.", price: "$0", priceNote: "Free to get started", features: ["10 component sets, 101 variants", "3 patterns and a starter screen", "Light + dark, Soft + Depth", "Accessibility notes and 5 AI prompts"], note: "Duplicate it free on Figma." },
+  { id: "free", name: "LaunchKit Free", badge: "Available now", description: "Warm by default, yours in three changes.", price: "$0", priceNote: "Free to get started", features: ["10 component sets, 101 variants", "3 patterns and a starter screen", "Light + dark, Soft + Depth", "Accessibility notes and 5 AI prompts"], note: "A free Figma file, delivered through Gumroad." },
   { id: "pro", name: "LaunchKit Pro", badge: "In the making", description: "Everything in Free, plus more.", price: "$49", priceNote: "Planned founding price", features: ["Everything in LaunchKit Free", "Plus more, shaped by what you build", "First look for the release list", "Founding price for early sign-ups"], note: "Still taking shape. Join the list and hear first." },
 ];
 
@@ -55,8 +56,14 @@ function ThemeToggle({ theme, setTheme }) {
   return <ModeSwitch className="oui-page-theme" label="Dark mode" off="☀" on="☾" checked={theme === "dark"} onChange={dark => setTheme(dark ? "dark" : "light")} />;
 }
 
-function FreeLink() {
-  return <Button to={FREE_KIT} className="oui-button" target="_blank" rel="noopener noreferrer">Get LaunchKit Free</Button>;
+// A real link to Gumroad, so opening it in a new tab still works. A plain
+// click shows the listing in a dialog instead of leaving the page.
+function FreeLink({ onOpen }) {
+  return <Button to={FREE_KIT} className="oui-button" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" onClick={event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onOpen();
+  }}>Get LaunchKit Free</Button>;
 }
 
 function Playground() {
@@ -135,10 +142,9 @@ function PhonePreview() {
   </figure>;
 }
 
-function ReleaseDialog({ onClose }) {
+// Opens a native dialog, holds the page still behind it, and gives focus back.
+function useModalDialog() {
   const dialog = useRef(null);
-  const [status, setStatus] = useState("idle");
-  const [error, setError] = useState("");
   useEffect(() => {
     const element = dialog.current;
     const previousFocus = document.activeElement;
@@ -147,6 +153,30 @@ function ReleaseDialog({ onClose }) {
     document.body.style.overflow = "hidden";
     return () => { element.close(); document.body.style.overflow = previousOverflow; previousFocus?.focus(); };
   }, []);
+  return dialog;
+}
+
+function closeOnBackdrop(event, onClose) {
+  if (event.target !== event.currentTarget) return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
+}
+
+// Frames the listing directly. Gumroad's own overlay script can measure the
+// listing while it is hidden and open blank, and it doesn't close on Escape.
+function FreeDialog({ onClose }) {
+  const dialog = useModalDialog();
+  const [src] = useState(() => `${FREE_KIT}?${new URLSearchParams({ overlay: "true", referrer: window.location.href })}`);
+  return <dialog ref={dialog} className="oui-dialog oui-dialog--listing" aria-labelledby="oui-free-title" onCancel={onClose} onClick={event => closeOnBackdrop(event, onClose)}>
+    <div className="oui-dialog-top"><h2 id="oui-free-title">LaunchKit Free</h2><a href={FREE_KIT} target="_blank" rel="noopener noreferrer" data-track="launchkit_gumroad_tab">Open on Gumroad</a><button type="button" className="oui-close" aria-label="Close LaunchKit Free" onClick={onClose}>×</button></div>
+    <div className="oui-listing"><p>Loading the kit…</p><iframe src={src} title="LaunchKit Free on Gumroad" /></div>
+  </dialog>;
+}
+
+function ReleaseDialog({ onClose, onGetFree }) {
+  const dialog = useModalDialog();
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
   async function submit(event) {
     event.preventDefault();
@@ -165,9 +195,9 @@ function ReleaseDialog({ onClose }) {
     } catch (err) { setError(err.message); setStatus("error"); }
   }
 
-  return <dialog ref={dialog} className="oui-dialog" aria-labelledby="oui-release-title" onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose(); } }}>
+  return <dialog ref={dialog} className="oui-dialog" aria-labelledby="oui-release-title" onCancel={onClose} onClick={event => closeOnBackdrop(event, onClose)}>
     <div className="oui-dialog-top"><span>LaunchKit Pro</span><button type="button" className="oui-close" aria-label="Close release form" onClick={onClose}>×</button></div>
-    {status === "success" ? <div className="oui-dialog-body" role="status"><h2 id="oui-release-title">You’re on the list.</h2><p>I’ll let you know when LaunchKit Pro is ready. In the meantime, start building with Free.</p><FreeLink /></div> : <form data-analytics-form="launchkit_pro" onSubmit={submit} className="oui-dialog-body">
+    {status === "success" ? <div className="oui-dialog-body" role="status"><h2 id="oui-release-title">You’re on the list.</h2><p>I’ll let you know when LaunchKit Pro is ready. In the meantime, start building with Free.</p><FreeLink onOpen={onGetFree} /></div> : <form data-analytics-form="launchkit_pro" onSubmit={submit} className="oui-dialog-body">
       <h2 id="oui-release-title">Meet your next<br />starting point.</h2><p>Get an update when LaunchKit Pro is ready. Planned founding price: $49.</p>
       <label className="oui-field"><span>Email address</span><input type="email" name="email" placeholder="you@example.com" required maxLength={254} autoComplete="email" autoFocus disabled={status === "sending"} /></label>
       <label className="oui-honeypot" aria-hidden="true">Website<input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
@@ -181,6 +211,8 @@ function ReleaseDialog({ onClose }) {
 
 export default function UIKit() {
   const [showRelease, setShowRelease] = useState(false);
+  const [showFree, setShowFree] = useState(false);
+  const openFree = () => { setShowRelease(false); setShowFree(true); };
   const [theme, setTheme] = usePageTheme();
   const page = useRef(null);
   useEffect(() => {
@@ -191,17 +223,18 @@ export default function UIKit() {
   }, []);
   return <div className="oui-page" ref={page} data-theme={theme}>
     <a href="#oui-main" className="oui-skip">Skip to content</a>
-    <header className="oui-nav oui-container"><div className="ecosystem-lockup"><BrandSignature space="ui" /><SpaceSwitcher space="ui" /></div><nav aria-label="UI kit navigation"><a href="#kits">UI kits</a><a href="#playground">Playground</a><a href="#editions">Free vs Pro</a></nav><ThemeToggle theme={theme} setTheme={setTheme} /><div className="oui-nav-cta"><FreeLink /></div><a className="oui-mobile-nav" href="#editions">Kits ↓</a></header>
+    <header className="oui-nav oui-container"><div className="ecosystem-lockup"><BrandSignature space="ui" /><SpaceSwitcher space="ui" /></div><nav aria-label="UI kit navigation"><a href="#kits">UI kits</a><a href="#playground">Playground</a><a href="#editions">Free vs Pro</a></nav><ThemeToggle theme={theme} setTheme={setTheme} /><div className="oui-nav-cta"><FreeLink onOpen={openFree} /></div><a className="oui-mobile-nav" href="#editions">Kits ↓</a></header>
     <main id="oui-main">
-      <section className="oui-hero oui-container"><HeroAssembly theme={theme}><span className="oui-badge oui-badge--pink">Designed by Omoniyi / Built for your next idea</span><h1>Good ideas deserve<br /> a head start.</h1><p>Thoughtful Figma UI kits for getting version one out the door.<br className="oui-desktop-break" /> Reusable components. Clear systems. Room to make it yours.</p><div className="oui-actions"><FreeLink /><Button to="#editions" variant="secondary" className="oui-button" icon="arrow-down">Explore Pro</Button></div><p className="oui-small">Start with Free. Grow into Pro. Make something worth shipping.</p></HeroAssembly></section>
+      <section className="oui-hero oui-container"><HeroAssembly theme={theme}><span className="oui-badge oui-badge--pink">Designed by Omoniyi / Built for your next idea</span><h1>Good ideas deserve<br /> a head start.</h1><p>Thoughtful Figma UI kits for getting version one out the door.<br className="oui-desktop-break" /> Reusable components. Clear systems. Room to make it yours.</p><div className="oui-actions"><FreeLink onOpen={openFree} /><Button to="#editions" variant="secondary" className="oui-button" icon="arrow-down">Explore Pro</Button></div><p className="oui-small">Start with Free. Grow into Pro. Make something worth shipping.</p></HeroAssembly></section>
       <Playground />
-      <section className="oui-product oui-section" id="kits"><div className="oui-container" data-reveal><div className="oui-section-top"><p className="oui-eyebrow">01 / The first kit in the collection</p><span className="oui-eyebrow">Figma UI kit <Icon name="arrow-up-right" size={13} /></span></div><div className="oui-product-grid"><div className="oui-product-copy"><span className="oui-badge">LaunchKit UI</span><h2>Ship the first<br />believable version.</h2><p>Warm by default, yours in three changes. Duplicate the file, swap what makes it yours, and ship.</p><ol className="oui-feature-lines"><li>Swap the accent</li><li>Swap the type</li><li>Pick the feel: Soft or Depth</li></ol><Button to="#editions" className="oui-button" icon="arrow-down">Choose your LaunchKit</Button></div><PhonePreview /></div></div></section>
-      <section className="oui-editions oui-section oui-container" id="editions" data-reveal><p className="oui-eyebrow">02 / Find your starting point</p><div className="oui-editions-intro"><h2>Start free.<br />Go further with Pro.</h2><p>One system, two ways in. Start with Free today. Pro builds on it, shaped by what you make.</p></div><div className="oui-edition-grid">{EDITIONS.map(edition => <article key={edition.id} className={`oui-edition oui-edition--${edition.id}`}><span className={`oui-badge ${edition.id === "free" ? "oui-badge--green" : "oui-badge--white"}`}>{edition.badge}</span><h3>{edition.name}</h3><p>{edition.description}</p><div className="oui-price"><strong>{edition.price}</strong><span>{edition.priceNote}</span></div><ul>{edition.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>{edition.id === "free" ? <FreeLink /> : <Button className="oui-button" variant="secondary" onClick={() => setShowRelease(true)}>Notify me about Pro</Button>}<p className="oui-small oui-edition-note">{edition.note}</p></article>)}</div><p className="oui-small oui-collection-note">A growing collection, one useful kit at a time. More kits will live here as they’re ready.</p></section>
+      <section className="oui-product oui-section" id="kits"><div className="oui-container" data-reveal><div className="oui-section-top"><p className="oui-eyebrow">01 / The first kit in the collection</p><span className="oui-eyebrow">Figma UI kit <Icon name="arrow-up-right" size={13} /></span></div><div className="oui-product-grid"><div className="oui-product-copy"><span className="oui-badge">LaunchKit UI</span><h2>Ship the first<br />believable version.</h2><p>Warm by default, yours in three changes. Open the file, swap what makes it yours, and ship.</p><ol className="oui-feature-lines"><li>Swap the accent</li><li>Swap the type</li><li>Pick the feel: Soft or Depth</li></ol><Button to="#editions" className="oui-button" icon="arrow-down">Choose your LaunchKit</Button></div><PhonePreview /></div></div></section>
+      <section className="oui-editions oui-section oui-container" id="editions" data-reveal><p className="oui-eyebrow">02 / Find your starting point</p><div className="oui-editions-intro"><h2>Start free.<br />Go further with Pro.</h2><p>One system, two ways in. Start with Free today. Pro builds on it, shaped by what you make.</p></div><div className="oui-edition-grid">{EDITIONS.map(edition => <article key={edition.id} className={`oui-edition oui-edition--${edition.id}`}><span className={`oui-badge ${edition.id === "free" ? "oui-badge--green" : "oui-badge--white"}`}>{edition.badge}</span><h3>{edition.name}</h3><p>{edition.description}</p><div className="oui-price"><strong>{edition.price}</strong><span>{edition.priceNote}</span></div><ul>{edition.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>{edition.id === "free" ? <FreeLink onOpen={openFree} /> : <Button className="oui-button" variant="secondary" onClick={() => setShowRelease(true)}>Notify me about Pro</Button>}<p className="oui-small oui-edition-note">{edition.note}</p></article>)}</div><p className="oui-small oui-collection-note">A growing collection, one useful kit at a time. More kits will live here as they’re ready.</p></section>
       <section className="oui-maker oui-section"><div className="oui-container oui-maker-grid" data-reveal><div><p className="oui-eyebrow">A note from Omoniyi</p><h2>Deeply opinionated about the details.<br />So you can focus on the idea.</h2><p>I make complex systems feel clear, useful, and human. Omoniyi UI brings that same care to the components you use and reuse every day.</p><p className="oui-small">Omoniyi Alimi / Product designer & system thinker</p></div></div></section>
-      <section className="oui-faq oui-section"><div className="oui-container oui-faq-grid" data-reveal><h2>A few things<br />you might<br className="oui-desktop-break" /> be wondering.</h2><div>{[["Where do I start?", "Start with LaunchKit Free on Figma Community. Explore the foundations, then adapt them to your next idea."], ["Is LaunchKit Pro available?", "Pro is in the making. Join the release list for an update when it’s ready. The planned founding price is $49."], ["Can I make it feel like my brand?", "That’s the idea. Warm by default, yours in three changes: swap the accent, swap the type, pick the feel."]].map(([question, answer]) => <article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></div></section>
-      <section className="oui-closing oui-section"><div className="oui-container" data-reveal><h2>Make room for your next good idea.</h2><FreeLink /><p className="oui-small">Start small. Make it yours.</p></div></section>
+      <section className="oui-faq oui-section"><div className="oui-container oui-faq-grid" data-reveal><h2>A few things<br />you might<br className="oui-desktop-break" /> be wondering.</h2><div>{[["Where do I start?", "Get LaunchKit Free through Gumroad and open the file in Figma. Explore the foundations, then adapt them to your next idea."], ["Is LaunchKit Pro available?", "Pro is in the making. Join the release list for an update when it’s ready. The planned founding price is $49."], ["Can I make it feel like my brand?", "That’s the idea. Warm by default, yours in three changes: swap the accent, swap the type, pick the feel."]].map(([question, answer]) => <article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></div></section>
+      <section className="oui-closing oui-section"><div className="oui-container" data-reveal><h2>Make room for your next good idea.</h2><FreeLink onOpen={openFree} /><p className="oui-small">Start small. Make it yours.</p></div></section>
     </main>
-    <footer className="oui-footer oui-container"><Link className="oui-wordmark" to="/uikit" aria-label="Omoniyi UI home"><span className="oui-footer-word" aria-hidden="true" style={{ "--footer-wordmark": `url("${uiWordmark}")` }} /><AliHello className="oui-footer-ali" /></Link><Link to="/">Portfolio <Icon name="arrow-right" size={14} /></Link><a href={FREE_KIT} target="_blank" rel="noopener noreferrer">Figma Community <Icon name="arrow-up-right" size={14} /></a><span>Made with care in Phoenix, AZ</span></footer>
-    {showRelease && <ReleaseDialog onClose={() => setShowRelease(false)} />}
+    <footer className="oui-footer oui-container"><Link className="oui-wordmark" to="/uikit" aria-label="Omoniyi UI home"><span className="oui-footer-word" aria-hidden="true" style={{ "--footer-wordmark": `url("${uiWordmark}")` }} /><AliHello className="oui-footer-ali" /></Link><Link to="/">Portfolio <Icon name="arrow-right" size={14} /></Link><a href={FIGMA_COMMUNITY} target="_blank" rel="noopener noreferrer">Figma Community <Icon name="arrow-up-right" size={14} /></a><span>Made with care in Phoenix, AZ</span></footer>
+    {showRelease && <ReleaseDialog onClose={() => setShowRelease(false)} onGetFree={openFree} />}
+    {showFree && <FreeDialog onClose={() => setShowFree(false)} />}
   </div>;
 }
