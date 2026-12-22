@@ -1,5 +1,7 @@
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { pageMetadata, unlistedPages, getPageMetadata, metadataTags, faviconFor } from '../src/data/pageMetadata.js';
+import { insertStaticContent } from './static-content.mjs';
+import { renderRoute } from '../dist-ssr/entry-server.js';
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const template = (await readFile('dist/index.html', 'utf8'))
@@ -15,8 +17,13 @@ for (const route of prerenderRoutes) {
   const directory = `dist${route === '/' ? '' : route}`;
   await mkdir(directory, { recursive: true });
   const html = template.replaceAll('/favicons/portfolio.svg', faviconFor(route)).replaceAll('/favicons/portfolio-apple.png', faviconFor(route).replace('.svg', '-apple.png'));
-  await writeFile(`${directory}/index.html`, html.replace('</head>', `${head}\n${preload}\n</head>`));
+  const page = html.replace('</head>', () => `${head}\n${preload}\n</head>`);
+  // Unlisted pages keep an empty shell: their content is shared by link only.
+  await writeFile(`${directory}/index.html`, route in unlistedPages ? page : insertStaticContent(page, await renderRoute(route === '/uikits' ? '/uikit' : route)));
 }
+// Unknown URLs get their own page, so a wrong link never carries the homepage's text.
+const notFound = getPageMetadata('/404');
+await writeFile('dist/404.html', insertStaticContent(template.replace('</head>', () => `<title>${escape(notFound.title)}</title>\n<meta name="description" content="${escape(notFound.description)}" />\n<meta name="robots" content="noindex" />\n</head>`), await renderRoute('/404')));
 console.log(`Generated metadata for ${prerenderRoutes.length} routes.`);
 
 // Sitemap: one <url> per canonical route, reusing the same metadata used

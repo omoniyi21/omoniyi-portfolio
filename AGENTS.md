@@ -8,7 +8,10 @@ Omoniyi reviews and merges every change herself.
 - React 19 single-page app built with Vite 8 and React Router 7. Not Next.js.
 - Hosted on Netlify: functions in `netlify/functions`, edge functions in
   `netlify/edge-functions`. `scripts/build-metadata.mjs` writes each route's
-  static HTML head, sitemap and redirects at build time.
+  static HTML head, sitemap and redirects at build time, and fills each public
+  page with its real text (`src/entry-server.jsx`, `scripts/static-content.mjs`)
+  for readers that don't run JavaScript. So components must render without
+  `window`: read browser state in effects, or give it a build-time default.
 - Package manager is **npm**. Do not add pnpm, yarn or a second lockfile.
 - Content lives in `src/data` (case studies, observations, résumé).
 
