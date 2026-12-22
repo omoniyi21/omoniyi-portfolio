@@ -144,7 +144,9 @@ export function initializeAnalytics() {
     if (/\.pdf$/i.test(url.pathname) && /resume/i.test(decodeURIComponent(url.pathname))) {
       trackEvent("resume_click", parameters);
     } else if (url.hostname.endsWith("figma.com") && url.pathname === "/community/file/1679586204488729025") {
-      trackEvent("launchkit_free_click", parameters);
+      trackEvent("launchkit_free_click", { ...parameters, label: "figma" });
+    } else if (url.hostname.endsWith(".gumroad.com") && url.pathname === "/l/launchkitui") {
+      trackEvent("launchkit_free_click", { ...parameters, label: "gumroad" });
     } else if (url.origin === window.location.origin && url.pathname === "/studio/inquire") {
       trackEvent("studio_inquiry_click", parameters);
     } else if (url.protocol === "mailto:") {

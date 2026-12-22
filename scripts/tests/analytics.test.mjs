@@ -59,6 +59,12 @@ test('named outbound links and data-track elements send their own events',async(
  handlers.click({target:{closest:sel=>sel==='[data-track]'?{dataset:{track:'nav_click',label:'resume'}}:null}});
  const last=window.dataLayer.at(-1);assert.deepEqual([last[1],last[2]],['nav_click',{page_path:'/work',label:'resume'}]);
 });
+test('LaunchKit clicks keep one event name and say which store',async()=>{
+ const {analytics,handlers}=await setup('omoniyialimi.com');analytics.initializeAnalytics();
+ for(const [href,label] of [['https://omoniyi3.gumroad.com/l/launchkitui','gumroad'],['https://www.figma.com/community/file/1679586204488729025','figma']]){
+ handlers.click({target:{closest:sel=>sel==='[data-track]'?null:{href}}});const last=window.dataLayer.at(-1);assert.deepEqual([last[1],last[2]],['launchkit_free_click',{page_path:'/work',label}]);
+ }
+});
 test('the studio domain is tracked too',async()=>{
  const {analytics,nodes}=await setup('omoniyistudio.com');analytics.initializeAnalytics();
  assert.equal(nodes.length,1);assert.equal(analytics.pageTypeFor('/'),'studio');

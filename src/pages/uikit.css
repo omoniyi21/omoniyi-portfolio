@@ -140,6 +140,15 @@
 .oui-dialog::backdrop { background: #17171770; backdrop-filter: blur(4px); }
 .oui-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; font-size: 24px; }
 .oui-close { display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--oui-soft); width: 44px; height: 44px; flex-shrink: 0; font-size: 28px; }
+.oui-dialog.oui-dialog--listing { width: min(960px, calc(100% - 32px)); height: calc(100dvh - 48px); padding: 0; overflow: hidden; }
+.oui-dialog--listing[open] { display: flex; flex-direction: column; }
+.oui-dialog--listing .oui-dialog-top { margin: 0; padding: 12px 16px 12px 24px; border-bottom: 1px solid var(--oui-border); }
+.oui-dialog.oui-dialog--listing h2 { margin: 0 auto 0 0; font-size: 20px; line-height: 1.2; letter-spacing: normal; }
+.oui-dialog--listing .oui-dialog-top h2, .oui-dialog--listing .oui-dialog-top a { white-space: nowrap; }
+.oui-dialog--listing .oui-dialog-top a { font-size: 14px; }
+.oui-listing { position: relative; flex: 1; min-height: 0; }
+.oui-listing p { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--oui-muted); font-size: 14px; }
+.oui-listing iframe { position: relative; display: block; width: 100%; height: 100%; border: 0; }
 .oui-dialog-body { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .oui-dialog-body .oui-field input { background: var(--oui-soft); }
 .oui-consent { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
@@ -213,6 +222,8 @@
   .oui-closing .oui-container { align-items: flex-start; }
   .oui-dialog { padding: 24px; }
   .oui-dialog h2 { font-size: 36px; }
+  .oui-dialog--listing .oui-dialog-top { gap: 12px; padding: 8px 8px 8px 16px; }
+  .oui-dialog.oui-dialog--listing h2 { font-size: 18px; }
   .oui-dialog-top { font-size: 20px; }
   .oui-footer { font-size: 12px; }
 }
