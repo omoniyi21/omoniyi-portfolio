@@ -27,8 +27,9 @@ function Sheet({ note, points }) {
 export default function FullRecord({ record }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState([0]);
-  const [openAll, setOpenAll] = useState(false);
-  const phone = useSyncExternalStore(subscribe, isPhone);
+  // The build-time copy (src/entry-server.jsx) lays every phase out in full.
+  const [openAll, setOpenAll] = useState(typeof window === "undefined");
+  const phone = useSyncExternalStore(subscribe, isPhone, () => false);
   const tabs = useRef([]);
   const everyOpen = phone ? open.length === record.length : openAll;
   const toggleAll = () => {
