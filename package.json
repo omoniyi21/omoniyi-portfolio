@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/build-metadata.mjs",
+    "build": "vite build && node scripts/build-metadata.mjs && node scripts/build-brand-files.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "social": "node scripts/capture-social.mjs"

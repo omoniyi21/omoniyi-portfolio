@@ -32,6 +32,7 @@ const loaders = {
   post: () => import("./pages/ObservationPost"),
   resume: () => import("./pages/Resume"),
   visual: () => import("./pages/Visual"),
+  brandStardust: () => import("./pages/BrandStardust"),
 };
 const CASE_STUDY_PATHS = new Set(["/house", "/library-of-congress", "/copyright-accounting", "/usda", "/athletico"]);
 const PROJECT_PATHS = new Set(["/portfolio-ecosystem", "/wedding-identity", "/sultry-tips"]);
@@ -50,6 +51,7 @@ const loaderFor = (path) => {
   if (clean.startsWith("/observations/")) return loaders.post;
   if (clean.startsWith("/resume")) return loaders.resume;
   if (clean === "/visual") return loaders.visual;
+  if (clean === "/brand/stardust") return loaders.brandStardust;
   return null;
 };
 const preloadLink = (event) => {
@@ -72,6 +74,7 @@ const CaseStudy = lazy(loaders.caseStudy);
 const ProjectCaseStudy = lazy(loaders.project);
 const Resume = lazy(loaders.resume);
 const Visual = lazy(loaders.visual);
+const BrandStardust = lazy(loaders.brandStardust);
 // Unlisted interview deck: not linked anywhere, so it never preloads.
 const SkylightDeck = lazy(() => import("./pages/SkylightDeck"));
 const ATeamWalkthrough = lazy(() => import("./pages/ATeamWalkthrough"));
@@ -140,6 +143,7 @@ export default function App() {
         <Route path="/resume" element={<Resume variant="product" />} />
         <Route path="/resume/experience" element={<Resume variant="experience" />} />
         <Route path="/visual" element={<Visual />} />
+        <Route path="/brand/stardust" element={<BrandStardust />} />
         <Route path="/house" element={<CaseStudy studyKey="house" />} />
         <Route path="/usda" element={<CaseStudy studyKey="usda" />} />
         <Route path="/athletico" element={<CaseStudy studyKey="athletico" />} />

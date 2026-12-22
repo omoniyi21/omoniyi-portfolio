@@ -20,7 +20,8 @@ import stripGreenJuice from "./art/strip-green-juice.webp";
 import stripBar from "./art/strip-bar.webp";
 import "./show-your-work.css";
 
-const ORIGIN_STORY = "https://www.figma.com/design/ZdQgGWYa2JVXtn57IIMShQ/Stardust---Dust---Notebook-%E2%80%94-Theme-History---Foundations";
+// The Figma file is linked from that page.
+const ORIGIN_STORY = "/brand/stardust";
 const STORY_ID = "syw-discover";
 
 // The four folders. Only Discover has its story filed so far, so only it
@@ -134,9 +135,8 @@ export default function ShowYourWork() {
             <p className="syw__body">
               Meet Stardust, SD for short. She holds the story of how this site was made. Give SD a nudge to learn more about how I used AI for my portfolio or pick a folder to see the calls I made and why.
             </p>
-            <PenLink className="syw__link" href={ORIGIN_STORY} target="_blank" rel="noopener noreferrer">
+            <PenLink className="syw__link" to={ORIGIN_STORY} data-track="stardust_origin_click">
               see my website’s origin story
-              <span className="visually-hidden"> (opens in a new tab)</span>
             </PenLink>
             {persona === "building" && (
               <p className="syw__mood">
